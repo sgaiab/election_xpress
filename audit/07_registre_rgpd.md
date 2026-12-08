@@ -9,7 +9,7 @@
 | Base légale | intérêt légitime (recherche descriptive sur le débat public) ; pour les opinions politiques : messages rendus publics par leurs auteurs, et garanties propres à la recherche (minimisation, pseudonymisation, agrégation) |
 | Données collectées | posts publics (texte, date, compteurs) ; identifiant de compte remplacé par une **empreinte à clé secrète (HMAC-SHA-256)** dès la collecte, l'identifiant d'origine n'étant jamais stocké ; nom conservé seulement pour les acteurs publics de premier plan |
 | Clé de l'empreinte | conservée uniquement sur le poste de l'utilisateur, hors du dépôt (`secrets/`, exclu par `.gitignore` et refusé par le contrôle de sécurité) ; détruite en même temps que les données brutes, ce qui rend les empreintes restantes impossibles à relier à un compte |
-| Données sensibles | opinions politiques : classées **par message ou par réaction**, jamais rattachées à un compte ; contenu des comptes lus par l'IA effacé après décision |
+| Données sensibles | opinions politiques : classées **par message ou par réaction**, jamais rattachées à un compte ; aucun compte n'est lu pour en déduire une opinion (qualification manuelle des comptes météores limitée à des critères de comportement) |
 | Personnes concernées | auteurs de posts publics entrant dans les corpus |
 | Sources | X (échantillons, API), GDELT (métadonnées d'articles), flux RSS des médias, déclarations publiques |
 | Destinataires | personne ; publication de résultats agrégés uniquement, sans citation exacte d'un compte ordinaire |

@@ -180,22 +180,26 @@ But : mesurer la progression de l'amplification artificielle (propagande) **en m
 
 *Définition* : un compte d'apparence ordinaire, avec très peu d'abonnés, dont un ou plusieurs posts sont **anormalement mis en avant** (likes et reposts sans rapport avec sa taille) pendant une courte période, puis qui retombe dans l'anonymat. Au moment de la détection, on ne sait **pas** si c'est un particulier amplifié à son insu, un acteur du réseau ou un compte de propagande : seule l'étape 2 peut l'indiquer.
 
-*Étape 1, détection (sans jugement sur le compte)* :
+*Partage des rôles (décidé le 08/12/2026)* : l'**identification** (étape 1) est automatique ; la **qualification** (étape 2) est faite **à la main par l'utilisateur**, selon la grille figée ci-dessous. Aucune IA ne lit les comptes.
+
+*Étape 1, détection automatique (sans jugement sur le compte)* :
 - rapport réactions / abonnés très au-dessus de la normale (seuil fixé sur 2017, puis figé) ;
 - **pas de gros relais** en tête de diffusion (une citation ou un repost par un compte à forte audience expliquerait une viralité spontanée) ;
 - amplificateurs groupés : nombreux petits comptes qui repartagent directement l'original dans les premières minutes, par grappes, souvent récents, souvent les mêmes d'un météore à l'autre ;
 - contrôle au hasard : la coordination n'est retenue que si elle dépasse nettement ce que donnent des décalages aléatoires (un débat télévisé fait aussi réagir tout le monde en même temps).
 
-*Étape 2, qualification du météore (critères figés avant de regarder les comptes)* :
+*Étape 2, qualification manuelle du météore par l'utilisateur (grille figée avant de regarder les comptes)* :
+- seuls les critères ci-dessous sont relevés, tous de comportement ; **aucune opinion ni affiliation politique n'est notée**, même si elle est visible ;
+- chaque qualification est inscrite avec la date et le critère décisif ; un second passage sur un échantillon, quelques semaines plus tard, mesure la constance du jugement ;
 - histoire : ancienneté, activité avant la campagne, sujets variés ou seulement politiques, compte dormant réveillé juste avant le pic ;
 - liens avec les amplificateurs : interactions antérieures, présence dans d'autres opérations (amplificateur ailleurs) ;
 - trajectoire après le pic : vie normale, nouveaux pics, silence, renommé (on suit l'identifiant), passé en privé, suspendu, supprimé.
 - Catégories : **lambda amplifié** / **relais intégré** / **compte de façade** / **indéterminé**. « Indéterminé » est une réponse à part entière ; on publie la répartition, jamais un cas.
 
 *Les réactions des amplificateurs* : deux décisions séparées, prises par réaction et non par compte :
-- **partisane ou non** (contenu de la réaction et lecture du compte, mots-clés) ;
-- **coordonnée ou non** (critères de l'étape 1).
-Partisan ne veut pas dire prémédité : un soutien qui réagit vite à son candidat est spontané. L'amplification organisée = partisane **et** coordonnée. L'IA lit le compte, rend sa décision sur la réaction, puis le contenu lu est effacé : la base ne garde aucune opinion rattachée à un compte. Vérification : environ 200 réactions classées à la main à l'aveugle.
+- **partisane ou non**, d'après **le contenu de la réaction seulement** (texte d'une réponse ou d'une citation ; un repost sans texte reste « non déterminé ») ;
+- **coordonnée ou non** (critères de l'étape 1, comportement seulement).
+Partisan ne veut pas dire prémédité : un soutien qui réagit vite à son candidat est spontané. L'amplification organisée = partisane **et** coordonnée. **Les comptes ne sont pas lus** pour déduire une opinion : la politique développeurs de X interdit de déduire des informations sensibles, comme l'affiliation politique, sur un utilisateur, et le projet s'y tient. La base ne garde aucune opinion rattachée à un compte. Vérification : environ 200 réactions classées à la main à l'aveugle.
 
 *Données* : les likes sont privés depuis juin 2024 (seul leur nombre est public). Les amplificateurs sont identifiés par les **reposts, citations et réponses**, publics et horodatés. 2027 : relevés répétés des compteurs dans les premières heures. 2017 et 2022 : les archives donnent les abonnés et le compteur de reposts au moment de chaque repost ; le chemin de diffusion restera partiel.
 
