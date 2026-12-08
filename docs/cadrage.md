@@ -208,3 +208,14 @@ But : pouvoir défendre chaque résultat publié face à un contradicteur, preuv
 - Aucun profilage du public : on ne garde ni les noms de compte ordinaires (seulement une empreinte chiffrée), ni de classement politique des personnes. Seuls les comptes influents, acteurs publics, sont nommés et classés par catégorie de rôle (pas par opinion).
 - Aucune prédiction de résultat.
 - Rien de publié pendant la période de réserve électorale.
+- Aucune citation exacte d'un compte ordinaire dans les publications (une phrase recopiée permet de retrouver son auteur) : on paraphrase.
+
+## 11. Protection des données (ajouté le 08/12/2026)
+
+Détail et suivi dans le registre des traitements (`audit/07_registre_rgpd.md`).
+
+- **Empreinte à clé secrète** : l'identifiant de chaque compte est remplacé dès la collecte par une empreinte HMAC-SHA-256. Une empreinte simple ne suffit pas (n'importe qui pourrait recalculer celle d'un identifiant connu). La clé reste sur le poste de l'utilisateur, jamais dans le dépôt.
+- **Conservation** : données brutes gardées **12 mois au maximum** après le second tour de la dernière élection analysée (au plus tard le 02/05/2028). **Suppression anticipée** si le projet est abandonné ou si les données ne sont plus nécessaires. La clé de l'empreinte est détruite en même temps. Ensuite, seuls les agrégats publiés restent.
+- **Suppression à la source** : un post supprimé par son auteur disparaît de la base à la collecte suivante.
+- **Information** : notice publique sur la page de méthode, avec un contact pour exercer ses droits.
+- **Analyse d'impact** : rédigée avant la première collecte X.
