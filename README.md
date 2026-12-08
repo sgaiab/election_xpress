@@ -3,6 +3,7 @@
 **Analyse sémantique des présidentielles françaises 2017, 2022 et 2027, sur X et dans la presse.**
 
 [![Tests](https://github.com/sgaiab/election_xpress/actions/workflows/tests.yml/badge.svg)](https://github.com/sgaiab/election_xpress/actions/workflows/tests.yml)
+[![Sécurité](https://github.com/sgaiab/election_xpress/actions/workflows/securite.yml/badge.svg)](https://github.com/sgaiab/election_xpress/actions/workflows/securite.yml)
 [![Code : MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 
@@ -47,6 +48,14 @@ Europresse sert uniquement à vérifier un échantillon à la main : la fouille 
 ## Ce que ce dépôt ne contient pas
 
 Aucune donnée collectée, aucune base, aucune clé (voir [`.gitignore`](.gitignore)). Les données brutes ne sont pas publiées, conformément aux conditions des plateformes et à la protection des personnes.
+
+**Règle de sécurité des envois.** Un contrôle automatique ([`.githooks/verifier.sh`](.githooks/verifier.sh)) s'exécute avant chaque enregistrement et avant chaque envoi, puis à nouveau sur GitHub :
+- **liste blanche** : seuls les fichiers aux emplacements prévus (code, tests, configuration, docs, audit, articles) sont acceptés ;
+- **taille** : aucun fichier de plus de 1 Mo ;
+- **contenu** : aucune adresse e-mail, aucune adresse IP, aucun jeton ni clé secrète ;
+- **auteur** : chaque commit est signé avec une adresse masquée.
+
+Pour l'activer après avoir copié le dépôt : `git config core.hooksPath .githooks`.
 
 ## Utilisation (partie technique)
 

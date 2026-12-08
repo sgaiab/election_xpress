@@ -1,0 +1,17 @@
+#!/bin/sh
+# Avant chaque envoi : contrôle de chaque commit qui va partir sur GitHub,
+# y compris ceux enregistrés en contournant le contrôle pre-commit.
+racine=$(git rev-parse --show-toplevel)
+zero=0000000000000000000000000000000000000000
+while read -r ref_locale sha_local ref_distante sha_distant; do
+    [ "$sha_local" = "$zero" ] && continue          # suppression de branche : rien à vérifier
+    if [ "$sha_distant" = "$zero" ]; then
+        commits=$(git rev-list "$sha_local" --not --remotes)
+    else
+        commits=$(git rev-list "$sha_distant..$sha_local")
+    fi
+    for c in $commits; do
+        sh "$racine/.githooks/verifier.sh" commit "$c" || exit 1
+    done
+done
+exit 0

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Avant chaque commit : contrôle des fichiers prêts à être enregistrés.
+exec sh "$(git rev-parse --show-toplevel)/.githooks/verifier.sh" index
