@@ -1,0 +1,26 @@
+{
+  "_note": "Brouillon. Corpus A (cadrage §2), marqueurs de nuance (§5), listes de masquage (§6 bis). Les noms servent uniquement au MASQUAGE et au corpus B, traités à l'identique pour tous les candidats.",
+  "corpus_a_terms": [
+    "presidentielle", "presidentielles", "election presidentielle", "elections presidentielles",
+    "premier tour", "second tour", "1er tour", "2nd tour", "2d tour", "deuxieme tour",
+    "elysee", "programme presidentiel", "debat presidentiel", "entre-deux-tours", "entre deux tours",
+    "vote utile", "vote blanc", "abstention", "barrage", "front republicain",
+    "parrainages", "500 signatures"
+  ],
+  "corpus_a_conditional_terms": ["candidat", "candidate", "candidats", "candidature", "sondage", "sondages"],
+  "nuance_markers": [
+    "mais", "cependant", "pourtant", "toutefois", "neanmoins", "sauf si", "a condition que",
+    "en revanche", "d'un cote", "de l'autre", "nuancer", "ca depend", "pas forcement"
+  ],
+  "masking": {
+    "_candidates_format": "Prénom|Nom : on masque « Prénom Nom », puis « Nom » seul. Même règle pour tous.",
+    "candidates": {
+      "2017": ["Emmanuel|Macron", "Marine|Le Pen", "François|Fillon", "Jean-Luc|Mélenchon", "Benoît|Hamon", "Nicolas|Dupont-Aignan", "Jean|Lassalle", "Philippe|Poutou", "Nathalie|Arthaud", "François|Asselineau", "Jacques|Cheminade"],
+      "2022": ["Emmanuel|Macron", "Marine|Le Pen", "Éric|Zemmour", "Jean-Luc|Mélenchon", "Valérie|Pécresse", "Yannick|Jadot", "Anne|Hidalgo", "Fabien|Roussel", "Nicolas|Dupont-Aignan", "Jean|Lassalle", "Philippe|Poutou", "Nathalie|Arthaud"],
+      "2027": []
+    },
+    "parties": ["En Marche", "Renaissance", "Rassemblement national", "Front national", "Les Républicains", "La France insoumise", "Parti socialiste", "Europe Écologie Les Verts", "Les Écologistes", "Parti communiste", "Reconquête", "Debout la France", "Lutte ouvrière", "Nouveau Parti anticapitaliste", "Résistons", "UPR", "Solidarité et progrès", "LREM", "LR", "LFI", "PS", "EELV", "PCF", "RN", "FN", "NPA", "LO", "DLF"],
+    "campaign_hashtags": []
+  },
+  "stopwords": ["le", "la", "les", "un", "une", "des", "de", "du", "et", "ou", "a", "au", "aux", "en", "dans", "pour", "par", "sur", "avec", "sans", "que", "qui", "quoi", "ce", "cet", "cette", "ces", "il", "elle", "ils", "elles", "on", "nous", "vous", "je", "tu", "se", "sa", "son", "ses", "leur", "leurs", "est", "sont", "pas", "ne", "plus", "y", "l", "d", "qu", "n", "s", "c", "j", "m", "t"]
+}

@@ -1,0 +1,105 @@
+import datetime as dt
+import tempfile
+import unittest
+from pathlib import Path
+
+from electionxpress import config
+from electionxpress.sources import gdelt, rss, statements
+from electionxpress.text import TOKEN_CANDIDAT, TOKEN_PARTI, Masker, fold, tokens
+from tests.helpers import FIXTURES, gkg_row, temp_config, write_gkg
+
+
+class MaskingTest(unittest.TestCase):
+    def setUp(self):
+        self.lex = config.load_bundle(temp_config())["lexicons"]
+
+    def test_full_name_and_surname_get_one_token(self):
+        m = Masker(self.lex, "2017")
+        out = m.mask("Marine Le Pen répond à Le Pen et à Jean-Luc Mélenchon puis à melenchon")
+        self.assertEqual(out.count(TOKEN_CANDIDAT), 4)
+        self.assertNotIn("marine", out)
+        self.assertNotIn("melenchon", out)
+
+    def test_every_candidate_is_masked_identically(self):
+        # Neutralité : chaque candidat, quel qu'il soit, devient exactement le même jeton.
+        for year in ("2017", "2022"):
+            m = Masker(self.lex, year)
+            for c in self.lex["masking"]["candidates"][year]:
+                first, last = c.split("|")
+                self.assertEqual(m.mask(f"vote {first} {last} vote"), f"vote {TOKEN_CANDIDAT} vote", c)
+                self.assertEqual(m.mask(f"vote {last} vote"), f"vote {TOKEN_CANDIDAT} vote", c)
+
+    def test_acronyms_case_sensitive(self):
+        m = Masker(self.lex, "2022")
+        self.assertIn(TOKEN_PARTI, m.mask("Le PS et LFI"))
+        self.assertEqual(m.mask("les ps du texte"), "les ps du texte")
+        self.assertIn(TOKEN_PARTI, m.mask("le Rassemblement national"))
+
+    def test_tokens(self):
+        self.assertEqual(tokens(fold("L'entre-deux-tours, c'est l'été")), ["l'entre-deux-tours", "c'est", "l'ete"])
+
+
+class GdeltTest(unittest.TestCase):
+    def setUp(self):
+        self.cfg = config.load_bundle(temp_config())["sources"]
+        self.tmp = Path(tempfile.mkdtemp())
+        self.rows = [
+            gkg_row("1", "20170115083000", "https://www.lemonde.fr/a", "Présidentielle : le &amp; débat",
+                    themes="ELECTION,10;TAX_FNCACT,5;ELECTION,40", persons="emmanuel macron,3"),
+            gkg_row("2", "20170116083000", "https://journal.example.ch/b", "Article traduit", translation="srclc:fra;eng:GT-FRA 1.0"),
+            gkg_row("3", "20170117083000", "https://news.example.com/c", "English only"),
+            "ligne\tcourte",
+        ]
+
+    def test_filters_and_fields(self):
+        docs = list(gdelt.read_gkg([write_gkg(self.tmp / "x.gkg.csv", self.rows)], self.cfg))
+        self.assertEqual([d.external_id for d in docs], ["1", "2"])
+        d = docs[0]
+        self.assertEqual(d.outlet, "lemonde.fr")
+        self.assertEqual(d.title, "Présidentielle : le & débat")
+        self.assertEqual(d.published_at, dt.datetime(2017, 1, 15, 8, 30, tzinfo=dt.timezone.utc))
+        self.assertEqual(d.annotations["gdelt_themes"], "ELECTION;TAX_FNCACT")
+        self.assertEqual(d.annotations["gdelt_tone"], "-2.5")
+        self.assertEqual(d.text_kind, "title")
+        self.assertIsNone(d.body)  # jamais de texte d'article
+
+    def test_zip(self):
+        z = write_gkg(self.tmp / "y.gkg.csv.zip", self.rows, zipped=True)
+        self.assertEqual(len(list(gdelt.read_gkg([z], self.cfg))), 2)
+
+
+class RssStatementsTest(unittest.TestCase):
+    def setUp(self):
+        b = config.load_bundle(temp_config())
+        self.cfg, self.lex = b["sources"], b["lexicons"]
+
+    def test_rss(self):
+        docs = list(rss.read_feed_files([FIXTURES / "flux_exemple.xml"], self.cfg))
+        self.assertEqual(len(docs), 2)
+        self.assertEqual(docs[0].body, "Les prix du carburant et les salaires dominent les meetings.")
+        self.assertEqual(docs[0].published_at, dt.datetime(2027, 1, 11, 7, 30, tzinfo=dt.timezone.utc))
+        self.assertEqual(docs[0].outlet, "journal-fictif.fr")
+
+    def test_atom(self):
+        docs = list(rss.read_feed_files([FIXTURES / "atom_exemple.xml"], self.cfg))
+        self.assertEqual(docs[0].external_id, "urn:fictif:1")
+        self.assertEqual(docs[0].text_kind, "title_summary")
+
+    def test_jsonl(self):
+        docs = list(statements.read_jsonl(FIXTURES / "declarations_exemple.jsonl"))
+        self.assertEqual([d.actor_group for d in docs], ["candidats", "candidats"])
+        self.assertIn("déserts médicaux", docs[1].body)
+
+    def test_vie_publique_filters_on_candidates_same_rule(self):
+        tmp = Path(tempfile.mkdtemp()) / "vp.json"
+        tmp.write_text(
+            '[{"id": 1, "titre": "Entretien", "date": "2022-03-02", "url": "u1", "intervenants": "Valérie Pécresse"},'
+            ' {"id": 2, "titre": "Entretien", "date": "2022-03-02", "url": "u2", "intervenants": "Un ministre"},'
+            ' {"id": 3, "titre": "Meeting", "date": "2022-03-03", "url": "u3", "intervenants": ["Fabien Roussel"]}]',
+            encoding="utf-8")
+        docs = list(statements.read_vie_publique(tmp, self.cfg, self.lex, "2022"))
+        self.assertEqual([d.external_id for d in docs], ["1", "3"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,14 @@
+{
+  "_note": "Idées météores (cadrage §6 quater). Valeurs PROVISOIRES : à calibrer sur 2017, puis figer et appliquer à l'identique à 2022 et 2027.",
+  "unit": "ngram",
+  "ngram_min": 2,
+  "ngram_max": 4,
+  "min_total_docs": 5,
+  "peak_ratio": 5.0,
+  "median_floor": 0.0005,
+  "max_peak_days": 14,
+  "fall_ratio": 1.5,
+  "placebo_runs": 200,
+  "placebo_seed": 20261207,
+  "placebo_alpha": 0.05
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flux Atom fictif pour les tests. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Média fictif</title>
+  <entry>
+    <id>urn:fictif:1</id>
+    <title>Second tour : le débat de l'entre-deux-tours fixé</title>
+    <link href="https://media-fictif.fr/a1"/>
+    <published>2027-04-20T18:00:00Z</published>
+    <summary>Les deux finalistes débattront sur la retraite et l'énergie.</summary>
+  </entry>
+</feed>

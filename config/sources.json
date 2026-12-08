@@ -1,0 +1,30 @@
+{
+  "_note": "Sources retenues le 07/12/2026 : GDELT (fichiers bruts), RSS 2027, déclarations (vie-publique, débats, programmes), Arcom en contrôle. Europresse : vérification manuelle seulement, jamais d'ingestion automatique.",
+  "gdelt": {
+    "_note": "Un article est retenu si son domaine est dans la liste OU s'il vient du flux traduit avec langue source française. Liste de domaines : brouillon, même liste pour les trois élections.",
+    "french_domains": [
+      "lemonde.fr", "lefigaro.fr", "liberation.fr", "leparisien.fr", "lesechos.fr", "latribune.fr",
+      "francetvinfo.fr", "franceinter.fr", "franceculture.fr", "rfi.fr", "france24.com", "bfmtv.com",
+      "tf1info.fr", "lci.fr", "europe1.fr", "rtl.fr", "20minutes.fr", "ouest-france.fr", "sudouest.fr",
+      "ladepeche.fr", "lavoixdunord.fr", "leprogres.fr", "ledauphine.com", "nicematin.com", "laprovence.com",
+      "lexpress.fr", "lepoint.fr", "nouvelobs.com", "marianne.net", "valeursactuelles.com", "humanite.fr",
+      "la-croix.com", "mediapart.fr", "huffingtonpost.fr", "publicsenat.fr", "lcp.fr", "challenges.fr",
+      "lopinion.fr", "lejdd.fr", "cnews.fr", "slate.fr"
+    ],
+    "accept_translated_lang": "fra"
+  },
+  "rss": {
+    "_note": "Flux à interroger à partir de fin décembre 2026 (adresses à vérifier au moment de la collecte). On ne stocke que titre, résumé, date, lien.",
+    "summary_max_chars": 600
+  },
+  "statements": {
+    "_note": "Correspondance des champs du fichier vie-publique (vp_discours.json). Noms de champs SUPPOSÉS, à vérifier sur le vrai fichier avant la première ingestion.",
+    "vie_publique_fields": {
+      "id": "id",
+      "title": "titre",
+      "date": "date",
+      "url": "url",
+      "speakers": "intervenants"
+    }
+  }
+}

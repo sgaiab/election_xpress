@@ -1,0 +1,21 @@
+{
+  "_note": "Liste fermée (cadrage §3). Les mots-clés servent UNIQUEMENT au classement témoin par lexique (cadrage §9) ; brouillon à compléter avant figeage. Correspondance sur mots entiers, minuscules, accents retirés.",
+  "themes": {
+    "0":  {"label": "Hors thème", "keywords": []},
+    "1":  {"label": "Pouvoir d'achat et coût de la vie", "keywords": ["pouvoir d'achat", "prix", "salaire", "salaires", "carburant", "factures", "inflation", "cout de la vie"]},
+    "2":  {"label": "Travail et emploi", "keywords": ["chomage", "emploi", "assurance chomage", "conditions de travail", "travail"]},
+    "3":  {"label": "Retraites", "keywords": ["retraite", "retraites", "age de depart", "pensions"]},
+    "4":  {"label": "Impôts, dette et dépenses publiques", "keywords": ["impot", "impots", "fiscalite", "dette", "deficit", "depenses publiques"]},
+    "5":  {"label": "Économie et entreprises", "keywords": ["croissance", "industrie", "entreprises", "entreprise", "commerce", "agriculture", "agriculteurs"]},
+    "6":  {"label": "Immigration", "keywords": ["immigration", "migrants", "asile", "integration"]},
+    "7":  {"label": "Sécurité et justice", "keywords": ["securite", "delinquance", "terrorisme", "police", "prisons", "justice"]},
+    "8":  {"label": "Identité, laïcité et religion", "keywords": ["identite", "laicite", "islam", "religion", "valeurs"]},
+    "9":  {"label": "Santé", "keywords": ["sante", "hopital", "deserts medicaux", "epidemie", "covid"]},
+    "10": {"label": "Éducation et jeunesse", "keywords": ["ecole", "education", "universite", "jeunes", "jeunesse", "enseignants"]},
+    "11": {"label": "Environnement et énergie", "keywords": ["climat", "nucleaire", "renouvelables", "ecologie", "energie", "environnement"]},
+    "12": {"label": "Europe, international et défense", "keywords": ["europe", "union europeenne", "guerre", "diplomatie", "armee", "defense", "ukraine", "otan"]},
+    "13": {"label": "Institutions et démocratie", "keywords": ["49.3", "referendum", "institutions", "democratie", "abstention", "proportionnelle"]},
+    "14": {"label": "Logement", "keywords": ["logement", "loyers", "loyer", "logements"]},
+    "15": {"label": "La campagne elle-même", "keywords": ["sondage", "sondages", "meeting", "meetings", "parrainages", "alliance", "ralliement"]}
+  }
+}

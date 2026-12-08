@@ -1,0 +1,9 @@
+{
+  "_note": "Dates des tours. Les fenêtres F1/F2/F3 sont calculées par electionxpress.windows (J-105 → J-46, J-45 → veille du 1er tour, 1er tour → veille du 2nd).",
+  "elections": {
+    "2017": {"round1": "2017-04-23", "round2": "2017-05-07", "status": "officiel"},
+    "2022": {"round1": "2022-04-10", "round2": "2022-04-24", "status": "officiel"},
+    "2027": {"round1": "2027-04-18", "round2": "2027-05-02", "status": "fixé en Conseil des ministres le 2026-07-01, décret de convocation à vérifier"}
+  },
+  "window_rule": {"F1": [-105, -46], "F2": [-45, -1], "F3": [0, "round2-1"]}
+}

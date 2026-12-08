@@ -1,0 +1,5 @@
+# Fins de ligne LF partout, sous Windows comme sur GitHub :
+# l'empreinte SHA-256 d'un fichier (cadrage, protocole) doit être la même pour tout le monde.
+* text=auto eol=lf
+*.sqlite binary
+*.png binary

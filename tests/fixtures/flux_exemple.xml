@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flux fictif pour les tests : titres et résumés inventés. -->
+<rss version="2.0">
+  <channel>
+    <title>Journal fictif</title>
+    <item>
+      <title>Présidentielle : le pouvoir d'achat au cœur du premier tour</title>
+      <link>https://www.journal-fictif.fr/article-1</link>
+      <description>&lt;p&gt;Les prix du carburant et les salaires dominent les meetings.&lt;/p&gt;</description>
+      <pubDate>Mon, 11 Jan 2027 08:30:00 +0100</pubDate>
+      <guid>jf-1</guid>
+    </item>
+    <item>
+      <title>Météo : un hiver doux</title>
+      <link>https://www.journal-fictif.fr/article-2</link>
+      <description>Rien à voir avec la campagne.</description>
+      <pubDate>Tue, 12 Jan 2027 09:00:00 +0100</pubDate>
+      <guid>jf-2</guid>
+    </item>
+    <item>
+      <title>Sans date, ignoré</title>
+      <link>https://www.journal-fictif.fr/article-3</link>
+    </item>
+  </channel>
+</rss>

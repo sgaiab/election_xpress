@@ -1,0 +1,210 @@
+# election_xpress : analyse sémantique des présidentielles 2017, 2022, 2027, sur X et dans la presse
+## Brouillon des listes à figer (07/12/2026)
+
+> **Statut : brouillon à relire et à amender.** Une fois validées, ces listes sont figées par une empreinte SHA-256 et appliquées à l'identique aux trois élections. On ne les modifie plus après la première collecte, sinon les comparaisons ne valent plus rien. Un changement = une nouvelle version, datée, avec sa raison.
+
+---
+
+## 1. Fenêtres (comptées depuis le premier tour)
+
+| Fenêtre | Début | Fin | 2017 | 2022 | 2027 |
+|---|---|---|---|---|---|
+| F1 début de campagne | J-105 | J-46 | 08/01 → 08/03/2017 | 26/12/2021 → 23/02/2022 | 03/01 → 03/03/2027 |
+| F2 fin de campagne | J-45 | veille du 1er tour | 09/03 → 22/04/2017 | 24/02 → 09/04/2022 | 04/03 → 17/04/2027 |
+| F3 entre-deux-tours | jour du 1er tour | veille du 2nd tour | 23/04 → 06/05/2017 | 10/04 → 23/04/2022 | 18/04 → 01/05/2027 |
+
+Révisé le 07/12/2026 : l'ancienne fenêtre « 6 à 3 mois avant » est abandonnée, la collecte 2027 ne commençant qu'à la fin décembre. Dates 2027 mises à jour le 07/12/2026 : 1er tour le 18/04/2027, 2nd tour le 02/05/2027 (Conseil des ministres du 01/07/2026 ; décret de convocation encore à publier, à vérifier à sa parution). Événement extérieur à signaler : en 2022, F2 commence le jour de l'invasion de l'Ukraine.
+
+Les jours de vote eux-mêmes sont inclus dans F3 pour le 1er tour, exclus pour le 2nd (le résultat change la nature des posts).
+
+## 2. Deux corpus
+
+**Corpus A, « générique » (le cœur de la comparaison).** Aucun nom de candidat : les mêmes mots pour les trois élections, donc comparable d'une année à l'autre. Un post entre dans le corpus s'il contient au moins un terme de la liste, est en français, et n'est pas un retweet.
+
+- présidentielle, présidentielles, élection présidentielle, élections présidentielles
+- #Presidentielle{AAAA}, #Présidentielle{AAAA}, #Presidentielles{AAAA} (AAAA = l'année de l'élection)
+- premier tour, second tour, 1er tour, 2nd tour, 2d tour, deuxième tour
+- candidat, candidate, candidats, candidature (seulement avec un terme électoral dans le même post)
+- Élysée, Elysée, Elysee
+- programme présidentiel, débat présidentiel, débat de l'entre-deux-tours, entre-deux-tours
+- vote utile, vote blanc, abstention, barrage, front républicain
+- sondage, sondages (seulement avec un terme électoral dans le même post)
+- parrainages, 500 signatures
+
+**Corpus B, « candidats » (pour la polarisation par camp).** Les noms des candidats officiellement retenus par le Conseil constitutionnel. Il diffère d'une élection à l'autre par nature : il sert à mesurer l'attaque contre le débat et le langage « eux / nous », pas à comparer des volumes entre années.
+
+- 2017 (11) : Macron, Le Pen, Fillon, Mélenchon, Hamon, Dupont-Aignan, Lassalle, Poutou, Arthaud, Asselineau, Cheminade
+- 2022 (12) : Macron, Le Pen, Zemmour, Mélenchon, Pécresse, Jadot, Hidalgo, Roussel, Dupont-Aignan, Lassalle, Poutou, Arthaud
+- 2027 : la liste officielle n'existera qu'au printemps. Pour F1, on prend les candidatures déclarées à la date de collecte, avec leur date d'ajout, et on le signale comme une limite.
+
+Règle de neutralité : tous les candidats d'une élection sont traités pareil (mêmes variantes d'écriture, mêmes surnoms courants ou aucun).
+
+## 3. Thèmes (liste fermée)
+
+Chaque post reçoit **un thème principal** et au plus **un thème secondaire**.
+
+| # | Thème | Contient notamment |
+|---|---|---|
+| 1 | Pouvoir d'achat et coût de la vie | prix, salaires, carburant, factures, inflation au quotidien |
+| 2 | Travail et emploi | chômage, assurance chômage, conditions de travail |
+| 3 | Retraites | âge de départ, pensions, réforme |
+| 4 | Impôts, dette et dépenses publiques | fiscalité, déficit, services publics vus sous l'angle du coût |
+| 5 | Économie et entreprises | croissance, industrie, entreprises, commerce, agriculture |
+| 6 | Immigration | flux, asile, intégration |
+| 7 | Sécurité et justice | délinquance, terrorisme, police, prisons |
+| 8 | Identité, laïcité et religion | identité nationale, laïcité, islam, valeurs |
+| 9 | Santé | hôpital, déserts médicaux, épidémies |
+| 10 | Éducation et jeunesse | école, université, jeunes |
+| 11 | Environnement et énergie | climat, nucléaire, renouvelables, écologie |
+| 12 | Europe, international et défense | UE, guerres, diplomatie, armée |
+| 13 | Institutions et démocratie | vote, abstention, 49.3, référendum, médias, élus |
+| 14 | Logement | loyers, accès au logement |
+| 15 | La campagne elle-même | sondages, meetings, alliances, coulisses, petites phrases, attaques personnelles sans sujet de fond |
+| 0 | Hors thème | humour sans objet, spam, rien de politique |
+
+Le thème 15 est volontairement large : s'il grossit d'une élection à l'autre, c'est déjà un résultat (on parle de la course plus que des sujets).
+
+## 4. Ton
+
+- **Émotion dominante** : colère, peur, moquerie, espoir, neutre.
+- **Agressivité** : 0 = aucune, 1 = mépris ou sarcasme, 2 = insulte, menace ou déshumanisation.
+
+## 5. Forme de l'argument
+
+Mesure descriptive, sans hypothèse posée sur son résultat.
+
+| Code | Forme | Exemple type |
+|---|---|---|
+| P0 | Position sans argument | « Votez X. » « Jamais Y. » « X dégage. » |
+| P1 | Position avec un argument | une raison donnée |
+| P2 | Position nuancée | concession, condition, plusieurs aspects (« oui, mais… », « sauf si… ») |
+| I | Information ou question, sans position | lien vers un article, question ouverte |
+
+Mesures fixées à l'avance :
+- part de P0 parmi les posts qui prennent position (P0 + P1 + P2) ;
+- nombre de positions distinctes par thème (regroupement des positions, même règle pour les trois élections) ;
+- marqueurs de nuance pour 1 000 mots : mais, cependant, pourtant, toutefois, néanmoins, sauf si, à condition que, en revanche, d'un côté, de l'autre, nuancer, ça dépend, pas forcément.
+
+**Contrôle de longueur** : en 2017, les posts étaient limités à 140 caractères (280 à partir de novembre 2017, donc après l'élection). Toutes ces mesures sont aussi calculées sur les seuls posts de 140 caractères ou moins des trois élections.
+
+## 6. Polarisation (contenu seulement)
+
+- **Attaque contre débat** : un post qui vise une personne ou un camp, ou qui discute une idée.
+- **« Eux / nous »** : présence d'un « nous » collectif opposé à un « eux » (eux, ces gens-là, les autres, les bobos, les fachos, les gauchistes, les élites… : la liste exacte sera établie sur un échantillon, puis figée).
+- **Recouvrement des sujets entre camps** : dans le corpus B, quand on parle d'un candidat, à quel point la répartition des thèmes ressemble-t-elle à celle des autres ? Moins de recouvrement = des camps qui ne parlent plus des mêmes choses.
+
+## 6 bis. Cartographie des thèmes de campagne (ajouté le 07/12/2026)
+
+But : une carte des sujets de la campagne qui ne dit rien des candidats.
+
+- **Corpus A seulement**, et avant toute analyse, les noms de candidats, de partis, leurs surnoms et les mots-dièse de campagne (liste figée) sont remplacés par des jetons neutres ([CANDIDAT], [PARTI], [CAMPAGNE]). Sans ça, les regroupements se feraient autour des personnes plutôt que des sujets.
+- **Deux niveaux** :
+  1. *Carte fermée* : les 15 thèmes de la liste, chacun représenté par une bulle dont la taille est sa part des posts ; deux bulles sont proches quand les thèmes apparaissent souvent ensemble dans les mêmes posts.
+  2. *Carte ouverte* : regroupement automatique des posts par proximité de sens (représentation vectorielle calculée en local avec un modèle libre, gratuit), pour faire apparaître les sous-sujets et les sujets imprévus qui ne rentrent pas dans la liste (exemple type : un événement international qui surgit pendant la campagne). Chaque groupe est nommé à partir de ses mots distinctifs et d'exemples, puis rattaché, si possible, à un thème de la liste fermée.
+- **Évolution** : une carte par fenêtre (F1, F2, F3) et par élection, avec les mêmes réglages ; on suit les sujets qui naissent, grossissent, fusionnent ou disparaissent.
+- **Couleur des bulles** : le ton dominant ou la part de positions sans argument, jamais un candidat ou un camp.
+- **Garde-fous** : réglages du regroupement fixés avant de regarder les résultats ; vérification à la main d'un échantillon de chaque groupe ; un groupe trop petit (moins de 0,5 % des posts) n'est pas affiché.
+
+## 6 ter. Qui influence qui : les politiques ou le débat sur X ? (ajouté le 07/12/2026)
+
+Question : les responsables politiques imposent-ils les sujets et les mots du débat, ou reprennent-ils ce qui monte sur X ?
+
+- **Deux groupes, comparés en bloc** : les « politiques » (candidats, responsables de partis, parlementaires et membres du gouvernement : liste publique, figée avant la collecte) et le « public » (tous les autres comptes, sans les partages de posts politiques). Les politiques sont traités **comme une seule catégorie**, jamais candidat par candidat ni camp contre camp.
+- **Mesure 1, l'avance d'un groupe sur l'autre** : pour chaque thème, une courbe jour par jour de sa part chez les politiques et chez le public. On regarde si les variations d'un groupe annoncent celles de l'autre, avec un décalage de 1 à 7 jours, au-delà de ce que l'autre groupe faisait déjà.
+- **Mesure 2, qui dit le premier** : pour les sujets nouveaux (carte ouverte) et les expressions nouvelles (mots ou formules absents de la période précédente), qui les emploie en premier, et combien de temps l'autre groupe met à les reprendre. « Descente » quand le public reprend les politiques, « remontée » dans l'autre sens.
+- **Le piège principal, l'actualité** : un événement fait réagir les deux groupes en même temps, sans que l'un influence l'autre. Les médias et journalistes sont donc suivis comme troisième groupe, et un sujet que les médias lancent en premier n'est compté ni en descente ni en remontée.
+- **Contrôle au hasard, comme au labo** : on recommence le calcul avec les courbes décalées au hasard dans le temps. Une influence n'est retenue que si elle fait nettement mieux que ces faux décalages (seuil fixé à l'avance).
+- **Données** : pour 2027, un échantillon dédié des posts des comptes politiques. Pour 2017 et 2022, seulement si l'accès aux archives est obtenu, et à condition qu'il y ait assez de posts politiques dans l'échantillon à 1 % ; sinon, mesure faite sur 2027 seul.
+- **Statut : exploratoire.** Avec le budget de 200 €, les courbes quotidiennes par thème restent bruitées : seules les influences fortes seront visibles. Une absence de résultat ne prouvera pas une absence d'influence.
+
+## 6 quater. Idées météores (ajouté le 07/12/2026, brouillon)
+
+But : repérer les idées, propositions ou formules qui flambent pendant une courte période puis disparaissent du débat, sans juger de leur bien-fondé ni de leur camp.
+
+- **Unité suivie** : un sous-sujet de la carte ouverte (6 bis) ou une expression nouvelle (mot ou formule de 2 à 4 mots absente de la période précédente), noms de candidats et de partis masqués.
+- **Définition, fixée avant de regarder** : part quotidienne de l'idée au moins N fois sa médiane sur la fenêtre pendant au plus deux semaines, puis retombée sous un seuil bas sans y revenir avant la fin de l'élection. Valeurs de N et des seuils à fixer sur 2017, puis figées et appliquées à l'identique à 2022 et 2027.
+- **Mesures** : nombre de météores par fenêtre et par élection, durée de vie, hauteur et vitesse de retombée, thème de rattachement, ton dominant. Comparaison : la campagne de 2027 brûle-t-elle plus d'idées, plus vite, que celle de 2017 ?
+- **Contrôle** : un pic causé par un événement extérieur (attentat, guerre, catastrophe) est marqué comme tel ; même contrôle au hasard que pour l'influence (décalages aléatoires) pour vérifier que le nombre de météores dépasse ce que le bruit produirait.
+- **Second temps, traçage de la source** : pour chaque météore, qui l'emploie en premier parmi les déclarations des candidats (en bloc), la presse et plus tard X, et le délai de reprise par les autres. Même règle qu'en 6 ter : les candidats sont traités comme un seul groupe, une idée lancée d'abord par les médias n'est attribuée ni aux politiques ni au public. Les résultats publiés comptent les sources par groupe (candidats, presse, public), jamais candidat par candidat.
+
+## 7. Mots de chaque période
+
+- Les mots les plus fréquents (hors mots vides).
+- Surtout les **mots distinctifs** : ceux qui sont nettement plus fréquents dans une fenêtre que dans les autres (mesure de type log-odds, avec un seuil minimal d'occurrences).
+
+## 8. Comptes influents (ajouté le 07/12/2026)
+
+Le corpus couvre déjà tout le monde, pas seulement les politiques. Ce volet distingue les comptes qui pèsent dans le débat et mesure leur rôle.
+
+**Qui est « influent » : un critère objectif, fixé avant la collecte.**
+- Pour chaque fenêtre : les comptes qui cumulent le plus de partages et de réponses reçus sur les posts du corpus (par exemple les 1 % du haut). On n'utilise pas les vues, qui n'existent que depuis fin 2022, donc pas comparables avec 2017.
+- Le nombre d'abonnés au moment du post sert de contrôle, pas de critère principal.
+
+**Catégories (classement manuel des comptes influents seulement, grille figée à l'avance)** : responsable politique ou parti ; média ou journaliste ; éditorialiste ou intellectuel ; militant ou influenceur politique ; personnalité hors politique ; compte anonyme à forte audience ; compte suspect (comportement automatisé ou coordonné).
+
+**Mesures.**
+- **Concentration** : quelle part des partages va aux 1 % de comptes les plus relayés ? Le débat est-il plus concentré en 2027 qu'en 2017 ?
+- **Qui fixe l'agenda** : un thème apparaît-il d'abord chez les influents puis dans le reste du corpus, ou l'inverse ? (comparaison des courbes jour par jour, avec un décalage)
+- **Écart de ton et de forme** : agressivité, part de P0 (position sans argument), « eux / nous » chez les influents contre le reste.
+- **Poids de chaque catégorie** : les médias pèsent-ils moins et les militants ou anonymes plus d'une élection à l'autre ?
+- **Ce qui se diffuse** : les posts P0 ou agressifs sont-ils plus partagés que les posts argumentés, à audience égale ?
+
+**Les comptes « météores » : mise en avant anormale (redéfini le 08/12/2026).**
+
+But : mesurer la progression de l'amplification artificielle (propagande) **en masse**, jamais au niveau d'un individu.
+
+*Définition* : un compte d'apparence ordinaire, avec très peu d'abonnés, dont un ou plusieurs posts sont **anormalement mis en avant** (likes et reposts sans rapport avec sa taille) pendant une courte période, puis qui retombe dans l'anonymat. Au moment de la détection, on ne sait **pas** si c'est un particulier amplifié à son insu, un acteur du réseau ou un compte de propagande : seule l'étape 2 peut l'indiquer.
+
+*Étape 1, détection (sans jugement sur le compte)* :
+- rapport réactions / abonnés très au-dessus de la normale (seuil fixé sur 2017, puis figé) ;
+- **pas de gros relais** en tête de diffusion (une citation ou un repost par un compte à forte audience expliquerait une viralité spontanée) ;
+- amplificateurs groupés : nombreux petits comptes qui repartagent directement l'original dans les premières minutes, par grappes, souvent récents, souvent les mêmes d'un météore à l'autre ;
+- contrôle au hasard : la coordination n'est retenue que si elle dépasse nettement ce que donnent des décalages aléatoires (un débat télévisé fait aussi réagir tout le monde en même temps).
+
+*Étape 2, qualification du météore (critères figés avant de regarder les comptes)* :
+- histoire : ancienneté, activité avant la campagne, sujets variés ou seulement politiques, compte dormant réveillé juste avant le pic ;
+- liens avec les amplificateurs : interactions antérieures, présence dans d'autres opérations (amplificateur ailleurs) ;
+- trajectoire après le pic : vie normale, nouveaux pics, silence, renommé (on suit l'identifiant), passé en privé, suspendu, supprimé.
+- Catégories : **lambda amplifié** / **relais intégré** / **compte de façade** / **indéterminé**. « Indéterminé » est une réponse à part entière ; on publie la répartition, jamais un cas.
+
+*Les réactions des amplificateurs* : deux décisions séparées, prises par réaction et non par compte :
+- **partisane ou non** (contenu de la réaction et lecture du compte, mots-clés) ;
+- **coordonnée ou non** (critères de l'étape 1).
+Partisan ne veut pas dire prémédité : un soutien qui réagit vite à son candidat est spontané. L'amplification organisée = partisane **et** coordonnée. L'IA lit le compte, rend sa décision sur la réaction, puis le contenu lu est effacé : la base ne garde aucune opinion rattachée à un compte. Vérification : environ 200 réactions classées à la main à l'aveugle.
+
+*Données* : les likes sont privés depuis juin 2024 (seul leur nombre est public). Les amplificateurs sont identifiés par les **reposts, citations et réponses**, publics et horodatés. 2027 : relevés répétés des compteurs dans les premières heures. 2017 et 2022 : les archives donnent les abonnés et le compteur de reposts au moment de chaque repost ; le chemin de diffusion restera partiel.
+
+*Mesures d'ensemble* : nombre de météores par fenêtre et par élection, répartition par catégorie, thèmes, mots et ton qu'ils portent, durée de survie de l'idée après le pic, vagues de comptes créés peu avant la campagne ou disparus en même temps. Question : la part des idées qui passent par des voix ordinaires amplifiées artificiellement augmente-t-elle de 2017 à 2027 ?
+
+*Vérité de terrain* : la méthode doit retrouver des campagnes déjà documentées publiquement (Macron Leaks 2017, réseaux décrits par Viginum). Si elle ne voit pas ce qui est connu, ses autres résultats ne valent rien.
+- *Limite importante* : un échantillon à 1 % (2017, 2022) ne voit qu'une petite fraction des posts de chaque compte. Seuls les très gros pics sont détectables, et un compte peut « disparaître » de l'échantillon par simple hasard. La vérification du statut (suspendu, supprimé) n'est fiable qu'avec un accès direct aux comptes. Pour 2027, la collecte en continu permet un suivi bien meilleur.
+- *Règle* : les météores sont décrits en nombre et par caractéristiques. Un compte n'est nommé que s'il s'agit d'un acteur public, jamais d'un particulier, même s'il a été suspendu.
+
+**Conséquences sur les données.**
+- Les partages (retweets) sont gardés pour les mesures de diffusion. Ils restent exclus des mesures de contenu (thèmes, ton, mots).
+- L'identifiant du compte est conservé sous forme chiffrée (empreinte) pour tout le monde. Le nom n'est conservé que pour la liste des comptes influents, qui sont des acteurs publics.
+- On publie des résultats par catégorie. Un nom n'apparaît que pour des acteurs publics de premier plan (élus, partis, médias), et jamais pour un particulier, même très suivi.
+
+## 9. Vérification
+
+- Environ 300 posts par élection, tirés au hasard, classés à l'aveugle par l'utilisateur sur les mêmes grilles.
+- Seuil d'accord entre l'utilisateur et le classement automatique fixé avant de regarder (par exemple kappa ≥ 0,6 pour les thèmes).
+- Une méthode simple par lexique sert de témoin : si le classement par IA ne fait pas mieux, on le dit.
+
+## 9 bis. Piste d'audit (ajouté le 08/12/2026)
+
+But : pouvoir défendre chaque résultat publié face à un contradicteur, preuves à l'appui. Le dossier d'audit (`election_xpress\audit\`) est tenu **dès le début**, avant la première collecte.
+
+1. **Antériorité des règles** : l'empreinte SHA-256 du protocole figé est publiée et horodatée de façon externe (post daté, plus dépôt Zenodo/OSF ou OpenTimestamps) **avant** la collecte. Chaque version de règle est conservée, datée, avec sa raison, y compris les versions abandonnées.
+2. **Traçabilité** : chaque résultat porte l'empreinte de la configuration, du code et des données brutes. Les données brutes ne sont jamais modifiées ; chaque collecte est journalisée (date, source, requête, volume). Une seule commande régénère tous les graphiques ; un chiffre qui ne se reproduit pas est retiré.
+3. **Décisions de l'IA** : journal par décision (version du modèle, version et empreinte de l'instruction, décision, justification courte). Stabilité mesurée par un second passage sur échantillon ; accord avec le classement manuel publié, même mauvais.
+4. **Neutralité** : seuils et critères identiques pour tous ; test interne de symétrie (à comportement égal, la méthode ne détecte pas plus un camp qu'un autre) ; vérité de terrain publiée (campagnes déjà documentées) ; analyses de sensibilité (seuils ±20 %).
+5. **Publication** : page de méthode liée à chaque résultat ; code et données agrégées publiés ; données brutes non publiées (conditions de X, protection des personnes), accessibles à des chercheurs sur demande ; formulations proportionnées (« compatible avec », pas « preuve ») ; journal des erreurs public.
+6. **RGPD** : registre des traitements tenu à jour (données, finalité, durée, effacements).
+7. **Relecture** : double relecture IA (Claudio et ChatGPT) et, si possible, un relecteur humain extérieur avant le premier résultat publié.
+
+## 10. Ce qu'on ne fait pas
+
+- Aucun profilage du public : on ne garde ni les noms de compte ordinaires (seulement une empreinte chiffrée), ni de classement politique des personnes. Seuls les comptes influents, acteurs publics, sont nommés et classés par catégorie de rôle (pas par opinion).
+- Aucune prédiction de résultat.
+- Rien de publié pendant la période de réserve électorale.

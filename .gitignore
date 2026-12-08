@@ -1,0 +1,20 @@
+# Ne JAMAIS publier : données collectées, base, clé secrète de l'empreinte des comptes
+donnees/
+*.sqlite
+*.sqlite-journal
+*.db
+secrets/
+*.key
+.env
+
+# Fichiers techniques
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Résultats internes non publiables (tests de symétrie détaillés, échantillons classés à la main)
+audit/interne/
