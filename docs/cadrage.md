@@ -188,6 +188,14 @@ Le corpus couvre déjà tout le monde, pas seulement les politiques. Ce volet di
 - Pour chaque fenêtre : les comptes qui cumulent le plus de partages et de réponses reçus sur les posts du corpus (par exemple les 1 % du haut). On n'utilise pas les vues, qui n'existent que depuis fin 2022, donc pas comparables avec 2017.
 - Le nombre d'abonnés au moment du post sert de contrôle, pas de critère principal.
 
+**Compléments retenus le 09/12/2026** (sélection toujours tirée du corpus : aucune liste de départ choisie à la main, aucune lecture de l'historique des comptes) :
+1. **Gel de la liste** : pour chaque fenêtre et chaque élection, la liste des comptes influents est figée (identifiant, critère atteint, date), avec son empreinte SHA-256, et inscrite au dossier d'audit. Tout ajout ou retrait ultérieur donne une nouvelle version datée, avec sa raison.
+2. **Liste d'exclusion « politiques »** : élus (députés, sénateurs, députés européens), membres du gouvernement et candidats déclarés ou retenus, en fonction pendant chaque élection, tirés des listes officielles. Figée à part avec son empreinte. Un compte qui y figure est rangé dans le groupe « politiques », jamais dans les influenceurs ; s'il y est ajouté plus tard, la liste des influents change de version.
+3. **Abonnés, filtre secondaire seulement** : le nombre d'abonnés, fourni gratuitement avec chaque post, peut servir de seuil plancher pour écarter le bruit (seuil fixé avant la collecte), jamais de critère principal.
+4. **Vérification et limites** :
+   - un échantillon de comptes retenus (par exemple 20 par fenêtre, tirés au hasard avec graine notée) est vérifié à la main pour repérer les faux positifs (robots, comptes hors sujet) ; le taux d'erreur est publié, les seuils ne sont pas retouchés après coup ;
+   - limites publiées avec la liste : c'est un échantillon des comptes visibles dans le corpus, pas une cartographie exhaustive ; les seuils sont arbitraires mais figés ; la liste ne vaut que pour sa fenêtre ; l'échantillon lu (budget) peut manquer des comptes influents.
+
 **Catégories (classement manuel des comptes influents seulement, grille figée à l'avance)** : responsable politique ou parti ; média ou journaliste ; éditorialiste ou intellectuel ; militant ou influenceur politique ; personnalité hors politique ; compte anonyme à forte audience ; compte suspect (comportement automatisé ou coordonné).
 
 **Mesures.**
