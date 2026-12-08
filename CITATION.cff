@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce projet ou sa méthode, merci de le citer ainsi."
+title: "election_xpress : analyse sémantique des présidentielles 2017, 2022, 2027, sur X et dans la presse"
+type: software
+authors:
+  - alias: sgaiab
+repository-code: "https://github.com/sgaiab/election_xpress"
+license: MIT
+date-released: "2026-12-08"
+keywords:
+  - analyse sémantique
+  - élections
+  - France
+  - science ouverte
+  - reproductibilité

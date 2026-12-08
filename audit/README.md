@@ -1,6 +1,6 @@
 # Dossier d'audit election_xpress
 
-Ouvert le 08/12/2026, **avant toute collecte**. Règles : section 9 bis de `..\docs\cadrage.md`.
+Ouvert le 08/12/2026, **avant toute collecte**. Règles : section 9 bis du [cadrage](../docs/cadrage.md).
 
 But : permettre à n'importe quel contradicteur de vérifier qu'un résultat publié découle de règles écrites avant, appliquées à l'identique à tous, sur des données non retouchées.
 

@@ -1,50 +1,88 @@
-# election_xpress : analyse sémantique des présidentielles (2017, 2022, 2027), sur X et dans la presse
+# election_xpress
 
-Décrit l'évolution des mots de la campagne (thèmes, ton, forme de l'argument, mots distinctifs, idées météores,
-qui fixe l'agenda). Ne prédit aucun résultat. Les candidats sont toujours traités comme un seul
-groupe, avec des règles identiques pour chacun. Le cadrage est dans `docs\cadrage.md`.
+**Analyse sémantique des présidentielles françaises 2017, 2022 et 2027, sur X et dans la presse.**
 
-Python 3 standard seulement : rien à installer. Aucune commande ne fait d'appel réseau, payant ou non.
+[![Tests](https://github.com/sgaiab/election_xpress/actions/workflows/tests.yml/badge.svg)](https://github.com/sgaiab/election_xpress/actions/workflows/tests.yml)
+[![Code : MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 
-## Sources (phase 1, retenues le 07/12/2026)
+## En deux mots
+
+Ce projet étudie **les mots de la campagne présidentielle** et la façon dont ils évoluent d'une élection à l'autre : les thèmes abordés, le ton, la forme des arguments, les mots propres à chaque période, les idées qui flambent puis disparaissent, et qui impose les sujets (responsables politiques, presse ou public).
+
+**Ce qu'il ne fait pas :**
+- aucune prédiction de résultat ;
+- aucun candidat favorisé ou visé : tous sont traités comme un seul groupe, avec les mêmes règles ;
+- aucun profilage : aucun particulier n'est nommé, les résultats publiés sont des agrégats ;
+- rien n'est publié pendant la période de réserve électorale.
+
+**Comment on peut le vérifier :** toutes les règles (thèmes, mots, seuils) sont écrites, datées et verrouillées par une empreinte numérique **avant** la collecte des données. L'historique de ce dépôt en garde la trace, et le [dossier d'audit](audit/README.md) consigne chaque version, chaque collecte et chaque erreur corrigée.
+
+📄 **Pour comprendre la méthode :** [le cadrage complet](docs/cadrage.md).
+
+## Où en est le projet
+
+| Étape | État |
+|---|---|
+| Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon, à figer avant la collecte |
+| Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit et testé sur données fictives |
+| Collecte de la presse 2027 | à partir de fin décembre 2026 |
+| Collecte X | à venir |
+| Premiers résultats | 2017 et 2022 d'abord, puis 2027 |
+
+## Sources
+
 | Module | Données | Ce qui est stocké |
 |---|---|---|
 | `sources/gdelt.py` | fichiers bruts GDELT GKG 2.1 (2017, 2022, 2027) | lien, média, date, titre, thèmes et ton GDELT ; jamais le texte de l'article |
-| `sources/rss.py` | flux RSS/Atom enregistrés (2027) | titre, résumé tronqué, date, lien |
-| `sources/statements.py` | débats, programmes (JSONL tenu à la main), discours vie-publique | texte intégral des déclarations publiques ; titres pour vie-publique |
-| `sources/x_posts.py` | plus tard | — |
+| `sources/rss.py` | flux RSS/Atom des médias (2027) | titre, résumé tronqué, date, lien |
+| `sources/statements.py` | débats, programmes, discours publics | texte intégral des déclarations publiques ; titres pour vie-publique |
+| `sources/x_posts.py` | à venir | identifiant de compte remplacé par une empreinte à clé secrète |
 
-Europresse sert uniquement à vérifier un échantillon à la main : la fouille automatique y est interdite.
-Les temps de parole Arcom servent de contrôle, en dehors de cette base.
-
-## Mode d'emploi (dans PowerShell, depuis ce dossier)
-1. Relire et valider les listes de `config\` (thèmes, lexiques, masquage, paramètres des météores).
-2. Figer : `python -m electionxpress figer --raison "première version validée"`.
-   Une copie horodatée et son empreinte SHA-256 sont écrites dans `config\frozen\`. Tout classement
-   porte l'empreinte de la configuration qui l'a produit ; si la configuration change, il faut
-   figer une nouvelle version, et les anciens classements restent comparables à leur version.
-3. Ingérer les fichiers téléchargés : `python -m electionxpress ingerer gdelt donnees\gdelt\*.zip` (idem `rss`, `declarations`, `vie-publique --election 2022`).
-4. Classer (témoin par lexique) : `python -m electionxpress classer`.
-5. Idées météores : `python -m electionxpress meteores --election 2017`.
-
-Autres commandes : `fenetres` (dates F1/F2/F3), `empreinte` (SHA-256 de la configuration actuelle).
-
-## Dossier d'audit
-`audit\` : tenu dès le début, avant la première collecte (versions du protocole, journal des collectes, décisions de l'IA, validation manuelle, neutralité, erreurs, registre RGPD, publications). Voir `audit\README.md`.
-
-## Tests
-`python -m unittest discover -s tests -t . -v` : 24 tests, données fictives seulement.
+Europresse sert uniquement à vérifier un échantillon à la main : la fouille automatique y est interdite. Les temps de parole de l'Arcom servent de contrôle, en dehors de cette base.
 
 ## Ce que ce dépôt ne contient pas
-Aucune donnée collectée, aucune base, aucune clé : voir `.gitignore`. Les résultats publiés ne donnent que des agrégats, et aucun particulier n'est nommé.
+
+Aucune donnée collectée, aucune base, aucune clé (voir [`.gitignore`](.gitignore)). Les données brutes ne sont pas publiées, conformément aux conditions des plateformes et à la protection des personnes.
+
+## Utilisation (partie technique)
+
+Python 3.10 ou plus récent, bibliothèque standard seulement : rien à installer. Aucune commande ne fait d'appel réseau.
+
+```
+python -m electionxpress fenetres                       # dates des fenêtres d'analyse
+python -m electionxpress figer --raison "..."           # fige la configuration (copie + empreinte SHA-256)
+python -m electionxpress ingerer gdelt donnees/gdelt/*.zip
+python -m electionxpress ingerer rss donnees/rss/*.xml
+python -m electionxpress classer                        # classement témoin par lexique
+python -m electionxpress meteores --election 2017       # idées météores
+python -m electionxpress empreinte                      # empreinte de la configuration actuelle
+```
+
+Tout classement porte l'empreinte de la configuration qui l'a produit. Si la configuration change, il faut figer une nouvelle version ; les anciens classements restent comparables à leur version.
+
+Tests (données fictives seulement) :
+```
+python -m unittest discover -s tests -t . -v
+```
+
+## Participer
+
+Les remarques sur la **méthode** et le **code** sont bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md). Ce dépôt n'est pas un lieu de débat politique.
+
+## Citer ce projet
+
+Voir [CITATION.cff](CITATION.cff) (bouton « Cite this repository » de GitHub).
 
 ## Licences
-- Code : MIT (`LICENSE`).
-- Textes de méthode (`docs\`, `audit\`) : CC BY 4.0 (réutilisation libre en citant la source).
+
+- Code : [MIT](LICENSE).
+- Textes de méthode (`docs/`, `audit/`, `articles/`) : [CC BY 4.0](LICENSE-docs), réutilisation libre en citant la source.
 
 ## Reste à faire
-- Vérifier les noms de champs du fichier vie-publique (`config\sources.json`) sur le vrai fichier.
+
+- Vérifier les noms de champs du fichier vie-publique (`config/sources.json`) sur le vrai fichier.
 - Script de téléchargement GDELT ciblé (jours des fenêtres seulement, fichiers traduits inclus).
 - Collecte RSS 2027 à partir de fin décembre 2026.
-- Classement par IA (émotion, agressivité, forme de l'argument) : seulement avec accord explicite, budget 200 € au total.
+- Classement par IA (émotion, agressivité, forme de l'argument), budget de 200 € au total.
 - Calibrer les seuils des météores sur 2017, puis figer.
