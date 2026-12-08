@@ -20,6 +20,8 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 
 📄 **Pour comprendre la méthode :** [le cadrage complet](docs/cadrage.md).
 
+📰 **Les articles publiés sur X :** [archive datée](articles/README.md), chaque correction visible dans l'historique.
+
 ## Où en est le projet
 
 | Étape | État |
@@ -28,6 +30,7 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 | Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit et testé sur données fictives |
 | Collecte de la presse 2027 | à partir de fin décembre 2026 |
 | Collecte X | à venir |
+| Article de méthode | avant la collecte, avec l'empreinte du protocole figé |
 | Premiers résultats | 2017 et 2022 d'abord, puis 2027 |
 
 ## Sources
@@ -65,6 +68,17 @@ Tests (données fictives seulement) :
 ```
 python -m unittest discover -s tests -t . -v
 ```
+
+## Organisation du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| [`docs/`](docs/cadrage.md) | Le cadrage : règles, mesures, garde-fous |
+| [`audit/`](audit/README.md) | Le dossier d'audit : versions, collectes, décisions de l'IA, erreurs, RGPD, publications |
+| [`articles/`](articles/README.md) | Les articles publiés sur X, datés |
+| `config/` | Listes et paramètres (thèmes, lexiques, fenêtres, météores), figés avant usage |
+| `electionxpress/` | Le moteur d'analyse (Python) |
+| `tests/` | Les tests, sur données fictives |
 
 ## Participer
 
