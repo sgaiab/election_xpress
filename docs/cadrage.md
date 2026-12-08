@@ -173,6 +173,7 @@ Le corpus couvre déjà tout le monde, pas seulement les politiques. Ce volet di
 - **Écart de ton et de forme** : agressivité, part de P0 (position sans argument), « eux / nous » chez les influents contre le reste.
 - **Poids de chaque catégorie** : les médias pèsent-ils moins et les militants ou anonymes plus d'une élection à l'autre ?
 - **Ce qui se diffuse** : les posts P0 ou agressifs sont-ils plus partagés que les posts argumentés, à audience égale ?
+- **Super posteurs (ajouté le 08/12/2026)** : les comptes qui publient le plus, repérés par leur **comportement seulement** (volume, régularité, rafales, coordination). Certains sont politiques, d'autres non : **on ne les classe pas par parti ni par opinion.** Mesure publiée : la part des posts produite par le 1 % des comptes les plus actifs, globalement et par hashtag de campagne (même règle pour tous les candidats), et son évolution d'une fenêtre à l'autre.
 
 **Les comptes « météores » : mise en avant anormale (redéfini le 08/12/2026).**
 
