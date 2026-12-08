@@ -1,6 +1,8 @@
 # election_xpress : analyse sémantique des présidentielles 2017, 2022, 2027, sur X et dans la presse
 ## Brouillon des listes à figer (07/12/2026)
 
+> **Projet en phase de conception (décembre 2026).** Tout ce document peut encore changer du jour au lendemain : mesures, sources, méthodes, seuils. Rien n'est figé tant que la version 1 du protocole n'a pas été gelée et son empreinte publiée ; c'est ce gel, et non ce brouillon, qui engagera le projet. L'historique du dépôt garde la trace de chaque changement.
+>
 > **Statut : brouillon à relire et à amender.** Une fois validées, ces listes sont figées par une empreinte SHA-256 et appliquées à l'identique aux trois élections. On ne les modifie plus après la première collecte, sinon les comparaisons ne valent plus rien. Un changement = une nouvelle version, datée, avec sa raison.
 
 ---
@@ -131,6 +133,29 @@ But : repérer les idées, propositions ou formules qui flambent pendant une cou
 
 - Les mots les plus fréquents (hors mots vides).
 - Surtout les **mots distinctifs** : ceux qui sont nettement plus fréquents dans une fenêtre que dans les autres (mesure de type log-odds, avec un seuil minimal d'occurrences).
+
+## 7 bis. Vocabulaire ascendant et lecture par FEEL (ajouté le 08/12/2026, en conception)
+
+Principe : **on ne choisit pas les mots, ceux qui postent les choisissent.** Aucun dictionnaire n'est fourni au départ : le vocabulaire est recensé tel qu'il est employé, puis lu après coup avec un lexique publié par des chercheurs avant le projet.
+
+**Étapes**
+1. **Recenser** tous les mots employés dans les posts des hashtags suivis.
+2. **Mesurer** leur fréquence, leur volume et leur évolution par fenêtre et par élection ; repérer les mots qui apparaissent ou disparaissent.
+3. **Comparer à FEEL** (French Expanded Emotion Lexicon, environ 14 000 mots français annotés par émotion et par polarité) : quelle part du vocabulaire porte une émotion, laquelle, et comment cette part évolue d'une élection à l'autre.
+
+**Les seuls choix de l'équipe, figés avant la collecte**
+- **La porte d'entrée (hashtags suivis)** : soit des hashtags génériques seulement, soit les hashtags officiels de tous les candidats selon la même règle. Jamais ceux d'un seul camp. Liste figée et publiée.
+- **Le découpage en mots** : règles de regroupement (singulier/pluriel, expressions comme « pouvoir d'achat »), mots vides retirés, identiques pour les trois élections.
+- **Le seuil minimal** d'occurrences pour qu'un mot compte.
+- **La normalisation** : fréquences relatives (pour 10 000 mots), jamais de volumes bruts entre élections.
+
+**Ce que FEEL ne voit pas, publié avec chaque résultat**
+- **Le taux de couverture** : part des mots employés que FEEL reconnaît. Sa variation entre 2017 et 2027 est un résultat en soi.
+- **Les mots fréquents absents de FEEL** (argot, néologismes, hashtags) : publiés comme vocabulaire propre à la campagne.
+- **L'ironie et le sarcasme**, que FEEL ne détecte pas : limite signalée.
+- **Les émojis** : lecture possible avec un classement publié de leur tonalité (Emoji Sentiment Ranking, 2015), figé de la même façon.
+
+**À vérifier avant le gel** : licence et version de FEEL (et du classement des émojis), empreinte des fichiers utilisés. Les vecteurs de la « carte ouverte » (6 bis) restent un complément ultérieur.
 
 ## 8. Comptes influents (ajouté le 07/12/2026)
 

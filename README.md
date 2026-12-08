@@ -25,6 +25,8 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 
 ## Où en est le projet
 
+> **En phase de conception** : tout peut encore changer du jour au lendemain. Seule la version 1 du protocole, une fois gelée et son empreinte publiée, engagera le projet.
+
 | Étape | État |
 |---|---|
 | Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon, à figer avant la collecte |
