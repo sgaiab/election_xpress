@@ -289,3 +289,18 @@ Détail et suivi dans le registre des traitements (`audit/07_registre_rgpd.md`).
 - Hors période de collecte, pas de dépense : le plafond est un maximum, pas un objectif.
 - Chaque dépense est inscrite dans le journal des collectes (`audit/02_journal_collectes.md`, colonne « coût »).
 - Limite à publier : même à 100 € par mois, l'échantillon reste une petite fraction des posts ; seuls les effets assez nets sont visibles, et une absence de résultat ne prouve pas une absence d'effet.
+
+## 13. Feuille de route (décidée le 09/12/2026)
+
+| Version | Périmètre | Nature |
+|---|---|---|
+| V0.1 | X | conception et premiers essais |
+| V0.2 | X | figée (gel, empreinte publiée, article de méthode) |
+| V0.3 | X + presse | conception du volet presse |
+| V0.4 | X + presse | figée |
+| V0.5 | X + presse + YouTube | conception du volet YouTube (API officielle uniquement) |
+| Valpha | X + presse + YouTube | figée : première version complète |
+
+- Une version figée est gelée **avant** la collecte qu'elle encadre, avec son empreinte inscrite dans `audit/01_versions_protocole.md`. Toute modification ultérieure donne une nouvelle version.
+- Les sections du cadrage qui concernent la presse (sources GDELT, RSS) ou YouTube ne s'appliquent qu'à partir de leur version. D'ici là, elles restent des brouillons.
+- Pas de source dont la provenance n'est pas vérifiable (agrégateurs tiers, scraping) : uniquement des accès officiels ou des archives publiques documentées.

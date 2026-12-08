@@ -26,15 +26,27 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 
 ## Où en est le projet
 
-> **En phase de conception** : tout peut encore changer du jour au lendemain. Seule la version 1 du protocole, une fois gelée et son empreinte publiée, engagera le projet.
+> **En phase de conception** : tout peut encore changer du jour au lendemain. Seules les versions « figées » du protocole, une fois gelées et leur empreinte publiée, engagent le projet.
+
+### Feuille de route
+
+| Version | Périmètre | Nature |
+|---|---|---|
+| **V0.1** | X | conception et premiers essais |
+| **V0.2** | X | **figée** : protocole X gelé, empreinte publiée |
+| **V0.3** | X + presse | conception du volet presse |
+| **V0.4** | X + presse | **figée** |
+| **V0.5** | X + presse + YouTube | conception du volet YouTube (API officielle) |
+| **Valpha** | X + presse + YouTube | **figée** : première version complète |
+
+Une version « figée » est gelée **avant** la collecte qu'elle encadre ; toute modification ultérieure donne une nouvelle version. Version en cours : **V0.1**.
 
 | Étape | État |
 |---|---|
-| Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon, à figer avant la collecte |
+| Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon (V0.1) |
 | Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit et testé sur données fictives |
-| Collecte de la presse 2027 | à partir de fin décembre 2026 |
-| Collecte X | à venir |
-| Article de méthode | avant la collecte, avec l'empreinte du protocole figé |
+| Module X | à écrire (V0.1) |
+| Article de méthode | à la publication de V0.2, avec l'empreinte du protocole |
 | Premiers résultats | 2017 et 2022 d'abord, puis 2027 |
 
 ## Sources
