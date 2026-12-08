@@ -11,7 +11,7 @@ Ouvrez une *issue* en expliquant le problème, si possible avec un exemple repro
 
 ## Pas ici
 - Les opinions sur les candidats, les partis ou les électeurs.
-- Les demandes de résultats sur un candidat ou un camp en particulier : le projet traite tous les candidats comme un seul groupe.
+- Les demandes de résultats sur un seul candidat ou un seul camp : les résultats par candidat sont publiés pour tous les candidats en même temps, avec les mêmes règles, ou pas du tout.
 - Les signalements de comptes nommément désignés : aucun particulier n'est nommé ni étudié individuellement.
 
 Les messages hors sujet, insultants ou militants sont fermés sans réponse.

@@ -13,7 +13,8 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 
 **Ce qu'il ne fait pas :**
 - aucune prédiction de résultat ;
-- aucun candidat favorisé ou visé : tous sont traités comme un seul groupe, avec les mêmes règles ;
+- aucun candidat favorisé ou visé : tous sont traités avec exactement les mêmes règles, et les résultats par candidat sont publiés pour tous en même temps, dans le même format ;
+- les posts sont rattachés aux candidats par leurs hashtags ; les personnes qui postent ne sont jamais classées par camp ;
 - aucun profilage : aucun particulier n'est nommé, les résultats publiés sont des agrégats ;
 - rien n'est publié pendant la période de réserve électorale.
 

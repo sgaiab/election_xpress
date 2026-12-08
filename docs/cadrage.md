@@ -41,6 +41,27 @@ Les jours de vote eux-mêmes sont inclus dans F3 pour le 1er tour, exclus pour l
 
 Règle de neutralité : tous les candidats d'une élection sont traités pareil (mêmes variantes d'écriture, mêmes surnoms courants ou aucun).
 
+## 2 bis. Sémantique par candidat (ajouté le 08/12/2026, en conception)
+
+But : décrire **le vocabulaire qui entoure chaque candidat** (mots employés, thèmes, ton, évolution), en classant **les posts** selon les hashtags qu'ils portent. Ce sont les posts qui sont rattachés à un candidat, **jamais les comptes qui les écrivent**.
+
+**Porte d'entrée, même règle pour tous, figée avant la collecte**
+- Pour chaque candidat : **tout hashtag contenant son nom** (forme normalisée : sans accents ni majuscules, prénom + nom ou nom seul), plus le **hashtag officiel de sa campagne** s'il en a un (relevé sur son site ou son compte officiel, avec la date).
+- Cette règle capte aussi bien les hashtags de soutien que les hashtags hostiles qui contiennent le nom : on mesure le vocabulaire **autour** du candidat, pas celui de ses soutiens.
+- Candidats de 2027 : ajoutés à la date de leur déclaration, avec cette date ; liste officielle du Conseil constitutionnel dès sa publication.
+
+**Lecture des posts**
+- Un post est rattaché au(x) candidat(s) dont il porte un hashtag. Un post qui porte les hashtags de plusieurs candidats est compté pour chacun et marqué « multiple » ; chaque résultat est aussi recalculé sans ces posts (contrôle de sensibilité).
+- **Position du post** (classée sur son seul contenu) : soutien, critique, neutre ou information, non déterminé. Permet de séparer le vocabulaire des soutiens de celui des critiques, au niveau du message seulement.
+- Mesures : vocabulaire ascendant et lecture par FEEL (section 7 bis), thèmes, ton, forme de l'argument, **mots distinctifs** de chaque candidat par rapport aux autres (log-odds), évolution par fenêtre.
+- **Normalisation** : fréquences pour 10 000 mots. Les volumes de posts diffèrent beaucoup d'un candidat à l'autre ; ils sont publiés à part et ne servent jamais de base de comparaison du vocabulaire.
+- **Échantillonnage** : même quota de posts lus par candidat et par fenêtre (sous réserve du budget), pour que les petits candidats ne soient pas mesurés avec moins de précision que les grands.
+
+**Publication**
+- Les résultats par candidat sont publiés **pour tous les candidats en même temps, dans le même format**, jamais pour un seul candidat isolément.
+- Les autres volets (qui fixe l'agenda, idées météores, comptes météores) restent calculés **candidats en bloc**, comme décrit dans leurs sections.
+- Limites publiées avec chaque résultat : un hashtag peut être détourné ; les posts sans hashtag de candidat ne sont pas comptés ; le sarcasme peut tromper la classification de la position.
+
 ## 3. Thèmes (liste fermée)
 
 Chaque post reçoit **un thème principal** et au plus **un thème secondaire**.
