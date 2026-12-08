@@ -110,5 +110,5 @@ Voir [CITATION.cff](CITATION.cff) (bouton « Cite this repository » de GitHub).
 - Vérifier les noms de champs du fichier vie-publique (`config/sources.json`) sur le vrai fichier.
 - Script de téléchargement GDELT ciblé (jours des fenêtres seulement, fichiers traduits inclus).
 - Collecte RSS 2027 à partir de fin décembre 2026.
-- Classement par IA (émotion, agressivité, forme de l'argument), budget de 200 € au total.
+- Classement par IA (émotion, agressivité, forme de l'argument, position par candidat), dans le budget de 100 € par mois au maximum, toutes dépenses comprises.
 - Calibrer les seuils des météores sur 2017, puis figer.

@@ -140,7 +140,7 @@ Question : les responsables politiques imposent-ils les sujets et les mots du d�
 - **Le piège principal, l'actualité** : un événement fait réagir les deux groupes en même temps, sans que l'un influence l'autre. Les médias et journalistes sont donc suivis comme troisième groupe, et un sujet que les médias lancent en premier n'est compté ni en descente ni en remontée.
 - **Contrôle au hasard, comme au labo** : on recommence le calcul avec les courbes décalées au hasard dans le temps. Une influence n'est retenue que si elle fait nettement mieux que ces faux décalages (seuil fixé à l'avance).
 - **Données** : pour 2027, un échantillon dédié des posts des comptes politiques. Pour 2017 et 2022, seulement si l'accès aux archives est obtenu, et à condition qu'il y ait assez de posts politiques dans l'échantillon à 1 % ; sinon, mesure faite sur 2027 seul.
-- **Statut : exploratoire.** Avec le budget de 200 €, les courbes quotidiennes par thème restent bruitées : seules les influences fortes seront visibles. Une absence de résultat ne prouvera pas une absence d'influence.
+- **Statut : exploratoire.** Avec le budget de 100 € par mois (section 12), les courbes quotidiennes par thème restent bruitées : seules les influences fortes seront visibles. Une absence de résultat ne prouvera pas une absence d'influence.
 
 ## 6 quater. Idées météores (ajouté le 07/12/2026, brouillon)
 
@@ -272,3 +272,12 @@ Détail et suivi dans le registre des traitements (`audit/07_registre_rgpd.md`).
 - **Suppression à la source** : un post supprimé par son auteur disparaît de la base à la collecte suivante.
 - **Information** : notice publique sur la page de méthode, avec un contact pour exercer ses droits.
 - **Analyse d'impact** : rédigée avant la première collecte X.
+
+## 12. Budget (décidé le 08/12/2026)
+
+- **Plafond : 100 € par mois, toutes dépenses comprises** (lecture de l'API X et classement par IA). Aucun report d'un mois sur l'autre.
+- Le plafond est **réglé techniquement** chez chaque fournisseur (limite de dépense de la console développeur X, limite du fournisseur d'IA), pour qu'un dépassement soit impossible et pas seulement interdit.
+- **Répartition** entre lecture X et classement par IA : fixée dans le plan d'échantillonnage avant le gel, après un essai technique qui mesure le coût réel par post lu et par post classé.
+- Hors période de collecte, pas de dépense : le plafond est un maximum, pas un objectif.
+- Chaque dépense est inscrite dans le journal des collectes (`audit/02_journal_collectes.md`, colonne « coût »).
+- Limite à publier : même à 100 € par mois, l'échantillon reste une petite fraction des posts ; seuls les effets assez nets sont visibles, et une absence de résultat ne prouve pas une absence d'effet.
