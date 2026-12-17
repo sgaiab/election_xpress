@@ -94,7 +94,6 @@
         "Natacha|Polony",
         "Bruno|Retailleau",
         "Éric|Zemmour",
-        "Teddy|Riner",
         "Dominique|de Villepin"
       ]
     },
@@ -168,7 +167,7 @@
     },
     "_parties_minuscules": "Dans un texte sans aucune majuscule (titres tirés des adresses), les sigles sont cherchés aussi en minuscules, en mots entiers (décision du 17/12/2026).",
     "_candidates_2027": {
-      "_regle": "Liste PROVISOIRE (17/12/2026), non figée. 2017 et 2022 : liste officielle du Conseil constitutionnel. 2027 : candidats déclarés, retenus seulement avec une déclaration officielle vue à la source (site du candidat ou de son parti, compte officiel), cadrage §9 ter. Les listes de franceinfo (37 noms au 03/12/2026) et de Wikipédia (29) servent à trouver, pas à prouver. « Édouard|Philippe|complet » : « Philippe » seul est un prénom courant. La liste officielle du Conseil constitutionnel (au plus tard le 26/03/2027) remplacera ou complétera cette liste selon la décision encore ouverte (journal des décisions).",
+      "_regle": "Liste PROVISOIRE (17/12/2026), non figée. 2017 et 2022 : liste officielle du Conseil constitutionnel. 2027 : candidats déclarés, retenus seulement avec une déclaration officielle vue à la source (site du candidat ou de son parti, compte officiel), cadrage §9 ter. Les listes de franceinfo (37 noms au 03/12/2026) et de Wikipédia (29) servent à trouver, pas à prouver. « Édouard|Philippe|complet » : « Philippe » seul est un prénom courant. La liste officielle du Conseil constitutionnel (au plus tard le 26/03/2027) remplacera ou complétera cette liste selon la décision encore ouverte (journal des décisions). Preuve valable seulement sur le site du parti ou le site de campagne (§9 ter, précisé le 17/12/2026).",
       "preuves": {
         "Arthaud": "nathalie-arthaud.info et lutte-ouvriere.org : « Nathalie Arthaud, candidate à la présidentielle »",
         "Asselineau": "upr.fr : « Présidentielle 2027 : parrainez François Asselineau » (15/12/2026)",
@@ -185,8 +184,7 @@
         "Philippe": "edouardphilippe.fr/llms.txt : « Site officiel de campagne d'Édouard Philippe, candidat à l'élection présidentielle française de 2027 »",
         "Polony": "npolony.fr : « Natacha Polony, candidate à l'élection présidentielle »",
         "Retailleau": "avecretailleau.fr/llms.txt : « Site officiel de campagne de Bruno Retailleau, candidat à l'élection présidentielle française de 2027 »",
-        "Zemmour": "chaîne YouTube officielle @EricZemmourOff, description du 17/12/2026 : « Éric Zemmour, candidat à l'élection présidentielle de 2027 »",
-        "Riner": "chaîne YouTube de Teddy Riner (« Bienvenue sur ma chaîne », liens vers ses réseaux), vidéo du 09/11/2026 « Je suis candidat à l'élection présidentielle de 2027 ». Attention : teddyriner2027.fr est un domaine parqué, sans lien avec lui.",
+        "Zemmour": "ericzemmour.fr, son site : page « Parrainer le candidat » (appel aux élus pour ses 500 parrainages)",
         "de Villepin": "lafrancehumaniste.fr/llms.txt, site officiel de son mouvement : « signez en ligne votre promesse de parrainage pour la candidature de Dominique de Villepin à l'élection présidentielle de 2027 »"
       },
       "en_attente": {
@@ -207,8 +205,10 @@
           "Gilles Platret",
           "Erwan Rohou",
           "Fabien Roussel",
-          "Serge Tinland"
-        ]
+          "Serge Tinland",
+          "Teddy Riner"
+        ],
+        "riner": "vidéo « Je suis candidat à l'élection présidentielle de 2027 » sur sa chaîne YouTube (09/11/2026) : indice seulement, une vidéo ne suffit pas (§9 ter) ; aucun site de campagne trouvé (teddyriner2027.fr est un domaine parqué)"
       },
       "conflits": {
         "Xavier Bertrand": "déclaré selon Wikipédia (intention du 03/02/2024), absent de franceinfo ; le site de son parti Nous France reprend le 07/12/2026 un article « pourquoi Xavier Bertrand attend son heure pour se déclarer » : non déclaré",
@@ -226,6 +226,10 @@
         {
           "date": "2026-12-17",
           "changement": "ajout de Teddy Riner et Dominique de Villepin (preuves officielles trouvées) ; Florian Philippot passe en conflit"
+        },
+        {
+          "date": "2026-12-17",
+          "changement": "règle précisée : déclaration sur site de parti ou de campagne seulement ; Teddy Riner repasse en attente (vidéo seulement) ; preuve de Zemmour remplacée par son site"
         }
       ]
     }

@@ -274,10 +274,11 @@ But : pouvoir défendre chaque résultat publié face à un contradicteur, preuv
 
 Règle générale, la même pour tous : **on ne se fonde que sur des déclarations officielles**, vues à leur source.
 
-- **Candidature** : déclaration publique du candidat lui-même (son site, son compte officiel, un communiqué). Une rumeur, une intention prêtée ou un « pressenti » ne suffit pas.
+- **Où doit figurer une déclaration structurante** (précisé le 17/12/2026, décision de l'utilisateur) : candidature, soutien, retrait ou changement de soutien ne sont retenus que s'ils figurent **sur le site du parti ou sur le site de campagne** du candidat. Ces sites ont un directeur de publication responsable : leur contenu ne peut pas être renié. Un message sur un réseau social (X, Facebook, Instagram, YouTube…), une vidéo ou une interview ne suffisent pas : un compte peut être renié (« ce n'est pas moi qui le tiens », « erreur de republication »). Ils servent d'indice pour chercher la déclaration sur un site.
+- **Candidature** : déclaration du candidat lui-même, sur son site de campagne ou le site de son parti. Une rumeur, une intention prêtée ou un « pressenti » ne suffit pas.
 - **Soutien d'un parti** : décision de ses instances ou communiqué publié par le parti lui-même. La parole de son président dans la presse ou en meeting ne suffit pas (cas de l'UDR pour Le Pen, 17/12/2026), pas plus qu'une déclaration individuelle d'un membre.
 - **Retrait ou changement de soutien** : même exigence, daté du jour de la déclaration officielle ; le passé n'est pas réécrit.
-- **Site ou compte officiel** : il se présente lui-même comme officiel, ou il est désigné par le candidat ou le parti. Une adresse devinée n'entre qu'après vérification (exemple : glucksmann2027.fr, site parodique, exclu).
+- **Site officiel** : il se présente lui-même comme officiel, ou il est désigné par le candidat ou le parti. Une adresse devinée n'entre qu'après vérification (exemple : glucksmann2027.fr, site parodique, exclu).
 - La presse, Wikipédia et les sites de synthèse servent à **trouver** une déclaration, jamais à la **prouver**. Chaque preuve est notée (lien et date) dans la configuration.
 - Tant que la preuve manque, l'élément est « en attente » et la liste des attentes est publiée.
 - **Listes vivantes** (décidé le 17/12/2026) : la liste des candidats et celle des soutiens sont mises à jour en continu selon les déclarations officielles ; chaque ajout ou retrait est daté, avec sa preuve, et le passé n'est pas réécrit. Le gel fige la règle, pas le contenu de ces listes.
