@@ -174,3 +174,23 @@ Recherche, sur les 28 sources : textes cachés (styles masqués, commentaires HT
 - **6 sites bloquent des robots d'IA** dans `robots.txt` (GPTBot, ClaudeBot…) : Attal, Retailleau, Polony, Nouvelle Énergie, Renaissance, Révolution permanente. Notre collecteur s'identifie sous son propre nom et ne lit que flux et plans.
 
 Conséquence pour la suite : si une IA sert un jour au classement, les titres et résumés de ces sites sont des données, jamais des consignes ; refaire ce contrôle avant chaque gel et à chaque ajout de source.
+
+## Vérification des soutiens de partis (17/12/2026)
+
+Règle appliquée : un parti soutien n'entre qu'avec une preuve **sur son propre site** (décision de ses instances ou communiqué) ; un article de presse ou une déclaration individuelle ne suffit pas. La preuve est notée dans `config/sources.json` (champ « soutien »).
+
+| Candidat | Parti | Preuve sur le site du parti | Décision |
+|---|---|---|---|
+| Glucksmann | Parti socialiste | primaire « Choisir 2027 » organisée par le PS (11/10/2026) ; le site fait campagne pour lui | **collecté** |
+| Glucksmann | GRS | communiqué du 11/10/2026 « Raphaël Glucksmann désigné, nous respecterons nos engagements » | **collecté** |
+| Mélenchon | Génération.s | communiqué du 23/11/2026, vote des adhérents | **collecté** |
+| Mélenchon | Les Écologistes | communiqué du 13/12/2026, vote des adhérents sur l'accord de coalition | **collecté** |
+| Lisnard | Le Nouveau Centre (ex-Les Centristes, site lenouveaucentre.fr) | décision du Comité exécutif du 15/12/2026, communiqué du 16/12 | **collecté** |
+| Polony | République souveraine | page « République souveraine soutient Natacha Polony » (08/10/2026) | **collecté** (plan du site) |
+| Mélenchon | L'Après, Parti de gauche | rien trouvé (site de L'Après à l'arrêt depuis 2020) | en attente |
+| Le Pen | UDR | soutien annoncé par son président Éric Ciotti (15/08 et 05/09/2026, presse) ; aucune décision ni communiqué sur udr.fr | en attente — **cas limite à trancher** : la parole du président vaut-elle décision du parti ? |
+| Le Pen | Identité-Libertés | rien trouvé | en attente |
+| Philippe | Écologie positive | rien trouvé | en attente |
+| Polony | MRC, Refondation républicaine | site du MRC sans recherche possible ; site de RR injoignable (communiqué du 05/11/2026 cité par Wikipédia, non vu) | en attente |
+
+Total collecté : 34 sources (10 sites de candidats, 18 partis de candidats, 6 partis soutiens). Essai : 34 lues, 0 échec.
