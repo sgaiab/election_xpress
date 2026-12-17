@@ -188,7 +188,7 @@ Règle appliquée : un parti soutien n'entre qu'avec une preuve **sur son propre
 | Lisnard | Le Nouveau Centre (ex-Les Centristes, site lenouveaucentre.fr) | décision du Comité exécutif du 15/12/2026, communiqué du 16/12 | **collecté** |
 | Polony | République souveraine | page « République souveraine soutient Natacha Polony » (08/10/2026) | **collecté** (plan du site) |
 | Mélenchon | L'Après, Parti de gauche | rien trouvé (site de L'Après à l'arrêt depuis 2020) | en attente |
-| Le Pen | UDR | soutien annoncé par son président Éric Ciotti (15/08 et 05/09/2026, presse) ; aucune décision ni communiqué sur udr.fr | en attente — **cas limite à trancher** : la parole du président vaut-elle décision du parti ? |
+| Le Pen | UDR | soutien annoncé par son président Éric Ciotti (15/08 et 05/09/2026, presse) ; aucune décision ni communiqué sur udr.fr | en attente — **tranché par l'utilisateur (17/12/2026)** : la parole du président ne vaut pas décision du parti ; on attend une décision des instances ou un communiqué |
 | Le Pen | Identité-Libertés | rien trouvé | en attente |
 | Philippe | Écologie positive | rien trouvé | en attente |
 | Polony | MRC, Refondation républicaine | site du MRC sans recherche possible ; site de RR injoignable (communiqué du 05/11/2026 cité par Wikipédia, non vu) | en attente |
