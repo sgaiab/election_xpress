@@ -32,12 +32,15 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 
 | Version | Périmètre | Nature |
 |---|---|---|
-| **V0.1** | X | conception et premiers essais |
-| **V0.2** | X | **figée** : protocole X gelé, empreinte publiée |
-| **V0.3** | X + presse | conception du volet presse |
-| **V0.4** | X + presse | **figée** |
-| **V0.5** | X + presse + YouTube | conception du volet YouTube (API officielle) |
-| **Valpha** | X + presse + YouTube | **figée** : première version complète |
+| **V0.1** | Presse | conception et essai exploratoire sur 2017 |
+| **V0.1-collecte** | Presse, RSS 2027 | **figée** : règles de collecte seules, avant le 03/01/2027 |
+| **V0.2** | Presse | **figée** : protocole d'analyse presse gelé, empreinte publiée |
+| **V0.3** | Presse + X | conception du volet X, après un test de l'API |
+| **V0.4** | Presse + X | **figée** |
+| **V0.5** | Presse + X + YouTube | conception du volet YouTube (API officielle) |
+| **Valpha** | Presse + X + YouTube | **figée** : première version complète |
+
+Ordre changé le 17/12/2026 : le projet commence par la presse, dont les données 2017 sont déjà collectées, plutôt que par X (raisons dans le cadrage, section 13).
 
 Une version « figée » est gelée **avant** la collecte qu'elle encadre ; toute modification ultérieure donne une nouvelle version. Version en cours : **V0.1**.
 
@@ -45,7 +48,8 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 |---|---|
 | Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon (V0.1) |
 | Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit et testé sur données fictives |
-| Module X | à écrire (V0.1) |
+| Collecte presse GDELT | écrite ; F1 2017 collectée (essai exploratoire) |
+| Module X | à écrire (V0.3), après le test de l'API |
 | Article de méthode | à la publication de V0.2, avec l'empreinte du protocole |
 | Premiers résultats | 2017 et 2022 d'abord, puis 2027 |
 
