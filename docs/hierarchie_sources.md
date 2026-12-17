@@ -30,7 +30,7 @@ Une exception à la règle n'est admise que si elle est **décidée, motivée, p
 
 | Donnée | Source utilisée | Rang | Pourquoi l'exception | Limites connues | Décision |
 |---|---|---|---|---|---|
-| Militaires français morts en opération extérieure (donnée de contexte) | Wikipédia, page « Pertes militaires françaises en opérations extérieures depuis 1963 », révision 240625460 du 17/12/2026 | hors rang | les sources officielles (ministère des Armées, Élysée) refusent l'accès automatique, et le projet ne contourne pas un refus ; donnée de contexte seulement | section signalée « à sourcer » ; une seule référence (armée de Terre) ; 2022 vaut 2 dans le tableau et 1 dans l'histogramme (le tableau, sourcé, est retenu) ; comptes annuels sans dates | journal n° 32 |
+| Militaires français morts en opération extérieure (donnée de contexte) | Wikipédia, page « Pertes militaires françaises en opérations extérieures depuis 1963 », révision 240625460 du 17/12/2026 | hors rang | les sources officielles (ministère des Armées, Élysée) refusent l'accès automatique, et le projet ne contourne pas un refus ; donnée de contexte seulement | section signalée « à sourcer » ; une seule référence (armée de Terre) ; 2022 vaut 2 dans le tableau et 1 dans l'histogramme (le tableau, sourcé, est retenu) ; 2023 vaut 2 sur la page principale mais 3 sur la page « Pertes militaires françaises en Irak » ; comptes annuels sans dates | journal n° 32 |
 
 **Vous pensez que cette hypothèse est fausse ?** Vous êtes le bienvenu : ouvrez une *issue* avec le modèle « Hiérarchie des sources : débat », ou apportez la liste officielle avec le modèle « Preuve ».
 
