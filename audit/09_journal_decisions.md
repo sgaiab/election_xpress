@@ -58,5 +58,5 @@ Lignes reconstituées le 17/12/2026 à partir du cadrage, de l'historique git et
 - Collecter les parrainages publiés par le Conseil constitutionnel (preuve de rang 1, publiés à partir de fin janvier 2027) : à préparer.
 - Sites dont l'officialité reste à justifier (registre, section 5), dont 4 qui portent la preuve d'un candidat retenu : edouardphilippe.fr (Philippe), delphinebatho.fr (Batho), revolutionpermanente.fr (Kazib), et Zemmour dont le site n'est pas collecté : à vérifier à la main.
 - vie-publique.fr ne couvre presque que l'exécutif (président sortant) : la retirer des comparaisons entre candidats, ou ne l'utiliser que pour l'exécutif, avec la limite publiée.
-- Militaires morts en opération (n° 31) : les pages officielles (ministère des Armées, Élysée) refusent l'accès automatique ; voie de vérification à décider (lecture humaine des pages officielles, ou Journal officiel).
+- Militaires morts en opération (n° 31) : les pages officielles (ministère des Armées, Élysée) refusent l'accès automatique ; voie de vérification à décider (lecture humaine des pages officielles, ou Journal officiel). Point de départ hors rang noté dans `config/militaires_morts_operation.json` (Wikipédia : 2016 → 2026, avec ses réserves).
 - Rapprochement thème ↔ série de contexte (quelle série pour quel thème, quel décalage) : à fixer avant le gel de V0.2.

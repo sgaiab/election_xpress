@@ -1,0 +1,42 @@
+{
+  "_note": "Militaires français morts en opération extérieure (décision de l'utilisateur du 17/12/2026, journal n° 31). Chaque décès ne compte qu'avec une preuve de rang 2 ou mieux (cadrage §9 ter). Les sources officielles repérées refusent l'accès automatique (ministère des Armées « In Memoriam » : JavaScript et cookies obligatoires ; Élysée : 403) ; aucune n'a donc encore été lue. Les nombres ci-dessous viennent de Wikipédia (hors rang) : ils servent à savoir quoi vérifier, jamais à prouver.",
+  "point_de_depart_hors_rang": {
+    "source": "https://fr.wikipedia.org/wiki/Pertes_militaires_fran%C3%A7aises_en_op%C3%A9rations_ext%C3%A9rieures_depuis_1963",
+    "revision": 240625460,
+    "lu_le": "2026-12-17",
+    "pertes_par_an": {
+      "2016": 11,
+      "2017": 4,
+      "2018": 8,
+      "2019": 18,
+      "2020": 10,
+      "2021": 4,
+      "2022": 2,
+      "2023": 2,
+      "2024": 1,
+      "2025": 0,
+      "2026": 4
+    },
+    "reserves": [
+      "section marquée « à sourcer » depuis novembre 2023",
+      "seule référence : la page In Memoriam de l'armée de Terre, qui ne couvre peut-être pas la Marine, l'armée de l'Air et de l'Espace ni les services",
+      "incohérence interne : 2022 vaut 2 dans le tableau et 1 dans l'histogramme ; l'histogramme s'arrête en 2022",
+      "aucun nom ni date de décès : impossible de placer les décès dans les fenêtres de campagne"
+    ]
+  },
+  "sources_officielles_a_lire": [
+    {
+      "nom": "Ministère des Armées, armée de Terre, In Memoriam",
+      "url": "https://www.defense.gouv.fr/terre/in-memoriam",
+      "rang": 2,
+      "acces": "refus des robots (JavaScript et cookies)"
+    },
+    {
+      "nom": "Mémoire des hommes (ministère des Armées), militaires décédés en opérations extérieures",
+      "url": "https://www.memoiredeshommes.defense.gouv.fr/conflits-operations/autres-theatres-doperations",
+      "rang": 2,
+      "acces": "pages lisibles, bases chargées par JavaScript"
+    }
+  ],
+  "deces": []
+}
