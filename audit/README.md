@@ -16,3 +16,4 @@ Règle d'or : on ajoute des lignes, on n'efface jamais. Une erreur se corrige pa
 | `06_journal_erreurs.md` | Erreurs trouvées, impact, correction (public) | Dès qu'une erreur est trouvée |
 | `07_registre_rgpd.md` | Registre des traitements de données personnelles | Avant la première collecte, puis à chaque changement |
 | `08_publications.md` | Chaque publication : date, lien, résultats cités, empreintes, page de méthode | À chaque post de résultats |
+| `09_journal_decisions.md` | Chaque décision (quoi, quand, qui, pourquoi, ce qui est écarté, trace) et chaque essai, signalé comme tel ; décisions ouvertes | À chaque décision ou essai |

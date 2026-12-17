@@ -268,6 +268,7 @@ But : pouvoir défendre chaque résultat publié face à un contradicteur, preuv
 5. **Publication** : page de méthode liée à chaque résultat ; code et données agrégées publiés ; données brutes non publiées (conditions de X, protection des personnes), accessibles à des chercheurs sur demande ; formulations proportionnées (« compatible avec », pas « preuve ») ; journal des erreurs public.
 6. **RGPD** : registre des traitements tenu à jour (données, finalité, durée, effacements).
 7. **Relecture** : double relecture IA (Claudio et ChatGPT) et, si possible, un relecteur humain extérieur avant le premier résultat publié.
+8. **Transparence des décisions (décidé le 17/12/2026)** : chaque décision est rendue totalement transparente dans `audit/09_journal_decisions.md` — quoi, quand, qui (l'utilisateur, ou l'utilisateur sur proposition de Claude), pourquoi, ce qui a été écarté, où c'est écrit. Un **essai** n'est pas une décision : il est signalé comme tel et rien de publiable n'en est tiré.
 
 ## 9 ter. Déclarations officielles seulement (décidé le 17/12/2026)
 
