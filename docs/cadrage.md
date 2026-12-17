@@ -269,6 +269,17 @@ But : pouvoir défendre chaque résultat publié face à un contradicteur, preuv
 6. **RGPD** : registre des traitements tenu à jour (données, finalité, durée, effacements).
 7. **Relecture** : double relecture IA (Claudio et ChatGPT) et, si possible, un relecteur humain extérieur avant le premier résultat publié.
 
+## 9 ter. Déclarations officielles seulement (décidé le 17/12/2026)
+
+Règle générale, la même pour tous : **on ne se fonde que sur des déclarations officielles**, vues à leur source.
+
+- **Candidature** : déclaration publique du candidat lui-même (son site, son compte officiel, un communiqué). Une rumeur, une intention prêtée ou un « pressenti » ne suffit pas.
+- **Soutien d'un parti** : décision de ses instances ou communiqué publié par le parti lui-même. La parole de son président dans la presse ou en meeting ne suffit pas (cas de l'UDR pour Le Pen, 17/12/2026), pas plus qu'une déclaration individuelle d'un membre.
+- **Retrait ou changement de soutien** : même exigence, daté du jour de la déclaration officielle ; le passé n'est pas réécrit.
+- **Site ou compte officiel** : il se présente lui-même comme officiel, ou il est désigné par le candidat ou le parti. Une adresse devinée n'entre qu'après vérification (exemple : glucksmann2027.fr, site parodique, exclu).
+- La presse, Wikipédia et les sites de synthèse servent à **trouver** une déclaration, jamais à la **prouver**. Chaque preuve est notée (lien et date) dans la configuration.
+- Tant que la preuve manque, l'élément est « en attente » et la liste des attentes est publiée.
+
 ## 10. Ce qu'on ne fait pas
 
 - Aucun profilage du public : on ne garde ni les noms de compte ordinaires (seulement une empreinte chiffrée), ni de classement politique des personnes. Seuls les comptes influents, acteurs publics, sont nommés et classés par catégorie de rôle (pas par opinion).
