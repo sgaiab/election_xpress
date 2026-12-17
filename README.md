@@ -7,6 +7,8 @@
 [![Code : MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Textes : CC BY 4.0](https://img.shields.io/badge/textes-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 
+> 🇬🇧 **In English** — [summary below](#in-english).
+
 ## En deux mots
 
 Ce projet étudie **les mots de la campagne présidentielle** et la façon dont ils évoluent d'une élection à l'autre : les thèmes abordés, le ton, la forme des arguments, les mots propres à chaque période, les idées qui flambent puis disparaissent, et qui impose les sujets (responsables politiques, presse ou public).
@@ -121,6 +123,18 @@ Les remarques sur la **méthode** et le **code** sont bienvenues : voir [CONTRIB
 ## Citer ce projet
 
 Voir [CITATION.cff](CITATION.cff) (bouton « Cite this repository » de GitHub).
+
+## In English
+
+**election_xpress** is an open, descriptive research project on the vocabulary of the French presidential campaigns of 2017, 2022 and 2027: themes, tone, argument forms, words specific to each period, ideas that surge and fade, and who sets the agenda (politicians, press or public). The documentation is in French; this section summarises it.
+
+- **No forecasting, no profiling.** It never predicts results, never scores or ranks candidates, and only publishes aggregates. Every candidate is treated with exactly the same rules, and results per candidate are published for all of them at once or not at all.
+- **Pre-registered.** Themes, lexicons, thresholds and source lists are written, dated and frozen with a SHA-256 fingerprint *before* the data they govern is collected; any change creates a new dated version. Every decision (who decided, why, what was rejected) is logged in the [decision journal](audit/09_journal_decisions.md), separately from exploratory tests.
+- **A public source hierarchy.** A declared fact (a candidacy, a party's endorsement, a withdrawal) only counts with a rank-1 source (official acts, such as the Constitutional Council) or a rank-2 source (the party's or the campaign's own website, which has a legally responsible publisher). Social media posts, videos and interviews are rank 3: recorded, but not sufficient on their own, because they can be disowned. Press and Wikipedia are used to find evidence, never to prove it. The [hierarchy](docs/hierarchie_sources.md) is reusable for other analyses, and every piece of evidence, including the candidates the rule excludes, is published in a generated [evidence register](docs/registre_preuves.md), open to challenge through GitHub issue templates.
+- **Near-zero cost, standard library only.** Python 3.10+, no dependencies. Sources: GDELT GKG 2.1 (press, all three elections), RSS feeds and Google News sitemaps (press, 2027), candidates' and parties' websites, Wikimedia pageviews, public statements from vie-publique.fr; X and YouTube come later. No access refusal is ever circumvented, and no copyrighted text is republished.
+- **Safety by default.** A whitelist hook blocks any file outside expected locations, any file over 1 MB, any e-mail or IP address and any secret, locally and again in CI.
+
+Status: design phase (V0.1). Collection rules are to be frozen before 3 January 2027; first results cover 2017 and 2022. Run the tests with `python -m unittest discover -s tests -t .`.
 
 ## Licences
 
