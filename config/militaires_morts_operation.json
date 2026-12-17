@@ -43,5 +43,6 @@
       "acces": "pages lisibles, bases chargées par JavaScript"
     }
   ],
-  "_deces": "Liste détaillée (date, opération) : à constituer si l'analyse a besoin de placer les décès dans les fenêtres de campagne ; même exception, même révision figée."
+  "_deces": "Liste détaillée (date, opération) : à constituer si l'analyse a besoin de placer les décès dans les fenêtres de campagne ; même exception, même révision figée.",
+  "usage": "Question de l'utilisateur (17/12/2026) : l'engagement militaire de la France à l'étranger a-t-il un effet sur les campagnes ? Seule la tendance compte, pas une date de coupure précise : le total annuel suffit ; le détail par date n'est pas nécessaire. Lecture descriptive seulement (évolutions comparées, jamais une causalité) ; mesure exacte à fixer avant le gel de V0.2."
 }
