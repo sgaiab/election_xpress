@@ -68,6 +68,7 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 | `sources/rss.py`, `collecte_rss.py` | 43 flux RSS de 33 médias, plus les plans de site « Google Actualités » de RTL et La Provence (2027), interrogés toutes les 10 minutes depuis le VPS ; sites des candidats et partis (34 sources, usage descriptif) | titre, résumé tronqué, date, lien |
 | `collecte_wikipedia.py` | consultations quotidiennes des pages Wikipédia en français (API officielle de Wikimedia) : candidats, partis, thèmes, élection | nombre de consultations par jour et par page, renvois compris |
 | `sources/statements.py` | débats, programmes, discours publics | texte intégral des déclarations publiques ; titres pour vie-publique |
+| `collecte_contexte.py` | statistiques publiques officielles : INSEE (prix, énergie et carburants, opinion des ménages, chômage, dette publique), ministère de l'Intérieur (délinquance enregistrée) | fichiers publiés tels quels, avec leur empreinte ; contexte seulement, jamais de résultats électoraux |
 | `sources/x_posts.py` | à venir | identifiant de compte remplacé par une empreinte à clé secrète |
 
 Europresse sert uniquement à vérifier un échantillon à la main : la fouille automatique y est interdite. Les temps de parole de l'Arcom servent de contrôle, en dehors de cette base.

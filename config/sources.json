@@ -694,5 +694,74 @@
     "_en_attente": "Non collectés au 17/12/2026. Soutiens sans preuve sur le site du parti : L'Après (site à l'arrêt depuis 2020) et Parti de gauche pour Mélenchon ; Identité-Libertés pour Le Pen ; UDR pour Le Pen (soutien annoncé par son président Éric Ciotti les 15/08 et 05/09/2026, aucune décision ni communiqué sur udr.fr) ; Écologie positive pour Philippe ; MRC et Refondation républicaine pour Polony (site du MRC sans recherche possible, site de Refondation républicaine injoignable ; communiqué de RR du 05/11/2026 cité par Wikipédia, non vu). Adresses non confirmées : xavierbertrand.fr, bernardcazeneuve.fr, juanbranco.fr, laconvention.fr, lesruches.fr (nom du candidat absent de la page). Injoignables : fabienroussel.fr, olivierbecht.fr. Sans site trouvé : Becht, Durif, Egger, Lalanne, Mathieu, Mikolajczak, Mlekuz, Platret, Philippot, Riner (teddyriner2027.fr est un domaine parqué). Exclu : glucksmann2027.fr (parodie). Sans flux ni plan : Reconquête, rassemblementnational.fr (exige JavaScript), ericzemmour.fr (aucune actualité), nathalie-arthaud.info.",
     "_soutiens": "Un parti soutien n'entre qu'avec une preuve sur son propre site (décision de ses instances ou communiqué) ; champ « soutien ». Vérification du 17/12/2026. Le parti du candidat n'a pas besoin de preuve. Décision de l'utilisateur du 17/12/2026 : la parole du président d'un parti, dans la presse ou en meeting, ne suffit pas ; il faut une décision des instances ou un communiqué du parti (cas de l'UDR pour Le Pen). Rang de la preuve (cadrage §9 ter) : « rang_preuve », 2 = site du parti.",
     "_officiel": "« officiel » : pourquoi le site est tenu pour officiel (hiérarchie des sources, règle 4), d'après ses mentions légales ou sa propre présentation, lues le 17/12/2026. Absent = à justifier : mentions légales introuvables ou illisibles automatiquement, à vérifier à la main."
+  },
+  "contexte": {
+    "_note": "Données de contexte (décision de l'utilisateur du 17/12/2026) : statistiques publiques officielles, gratuites, téléchargées telles quelles par electionxpress/collecte_contexte.py. Elles décrivent la réalité (prix, opinion des ménages, chômage, dette, délinquance enregistrée) ; elles ne servent qu'à une question descriptive (les thèmes suivent-ils ces évolutions ?), avec un rapprochement thème ↔ série fixé avant le gel. Pas de résultats électoraux (proximité avec la prévision). Indicateurs géopolitiques : en discussion.",
+    "sources": [
+      {
+        "nom": "insee_ipc_base2015_mensuel",
+        "theme": "1 Pouvoir d'achat ; 16 Énergie",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "indices des prix à la consommation, base 2015, séries mensuelles (dont énergie, produits pétroliers, alimentation), depuis 2016",
+        "url": "https://bdm.insee.fr/series/sdmx/data/IPC-2015/M...........TRUE?startPeriod=2016-01"
+      },
+      {
+        "nom": "insee_ipc_base2025_mensuel",
+        "theme": "1 Pouvoir d'achat ; 16 Énergie",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "indices des prix à la consommation, base 2025 (prend le relais de la base 2015), séries mensuelles",
+        "url": "https://bdm.insee.fr/series/sdmx/data/IPC-2025/M...........FALSE?startPeriod=2016-01"
+      },
+      {
+        "nom": "insee_prix_moyens",
+        "theme": "16 Énergie",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "prix moyens de vente au détail (gazole, sans-plomb, fioul, gaz…), depuis 2016",
+        "url": "https://bdm.insee.fr/series/sdmx/data/IPC-PM-2015?startPeriod=2016-01"
+      },
+      {
+        "nom": "insee_opinion_menages",
+        "theme": "1 Pouvoir d'achat",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "enquête mensuelle de conjoncture auprès des ménages : prix perçus passés et futurs, niveau de vie, chômage anticipé",
+        "url": "https://bdm.insee.fr/series/sdmx/data/ENQ-CONJ-MENAGES?startPeriod=2016-01"
+      },
+      {
+        "nom": "insee_chomage",
+        "theme": "2 Chômage et emploi",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "chômage au sens du BIT, trimestriel",
+        "url": "https://bdm.insee.fr/series/sdmx/data/CHOMAGE-TRIM-NATIONAL?startPeriod=2016-01"
+      },
+      {
+        "nom": "insee_dette_publique",
+        "theme": "4 Dette publique",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "dette trimestrielle des administrations publiques au sens de Maastricht, base 2020",
+        "url": "https://bdm.insee.fr/series/sdmx/data/DETTE-TRIM-APU-2020?startPeriod=2016-01"
+      },
+      {
+        "nom": "ssmsi_series_chronologiques",
+        "theme": "7 Délinquance et sécurité",
+        "producteur": "ministère de l'Intérieur (SSMSI)",
+        "format": "csv",
+        "description": "base des séries chronologiques du SSMSI : crimes et délits enregistrés, victimation, sentiment d'insécurité ; mensuel, trimestriel, annuel ; national et départemental",
+        "url": "https://static.data.gouv.fr/resources/service-statistique-ministeriel-de-la-securite-interieure-base-des-series-chronologiques/631cff69-f0da-4890-b4fc-97aeada1476f/20261208-161239/serieschrono-datagouv.csv"
+      },
+      {
+        "nom": "ssmsi_etat4001_mensuel_departemental",
+        "theme": "7 Délinquance et sécurité",
+        "producteur": "ministère de l'Intérieur (SSMSI)",
+        "format": "xlsx",
+        "description": "crimes et délits enregistrés par police et gendarmerie, mensuel par département, de 1996 à 2022 (série arrêtée)",
+        "url": "https://static.data.gouv.fr/resources/chiffres-departementaux-mensuels-relatifs-aux-crimes-et-delits-enregistres-par-les-services-de-police-et-de-gendarmerie-depuis-janvier-1996/20221031-102847/tableaux-4001-ts.xlsx"
+      }
+    ]
   }
 }
