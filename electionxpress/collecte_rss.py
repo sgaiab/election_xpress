@@ -15,6 +15,9 @@ brute n'est pas gardée (trop volumineuse à cette fréquence) : l'empreinte pro
 Exemples (depuis le dossier election_xpress) :
   py -3 -m electionxpress.collecte_rss            # une interrogation de tous les flux
   py -3 -m electionxpress.collecte_rss --essai     # affiche le résultat, n'écrit rien
+  py -3 -m electionxpress.collecte_rss --medias lefigaro.fr,francetvinfo.fr --sortie donnees/rss_pc
+      # seulement ces médias, dans un dossier à part (complément depuis le PC pour les flux qui
+      # refusent l'accès depuis le VPS ; fusion ensuite par le lien de l'article)
 """
 
 from __future__ import annotations
@@ -113,12 +116,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="collecte_rss", description=__doc__.split("\n\n")[0])
     ap.add_argument("--sortie", default=str(DEFAULT_OUT))
     ap.add_argument("--essai", action="store_true", help="interroge les flux et affiche le résultat sans rien écrire")
+    ap.add_argument("--medias", help="liste de médias séparés par des virgules (par défaut : tous)")
     a = ap.parse_args(argv)
     cfg = config.load_bundle(config.DEFAULT_CONFIG_DIR)["sources"]["rss"]
     out = Path(a.sortie)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    res = poll(cfg["flux"], out, cfg.get("summary_max_chars", 600), write=not a.essai)
+    feeds = cfg["flux"]
+    if a.medias:
+        wanted = {m.strip() for m in a.medias.split(",") if m.strip()}
+        unknown = wanted - {f["media"] for f in feeds}
+        if unknown:
+            sys.exit(f"médias inconnus : {', '.join(sorted(unknown))}")
+        feeds = [f for f in feeds if f["media"] in wanted]
+    res = poll(feeds, out, cfg.get("summary_max_chars", 600), write=not a.essai)
     res["duree_s"] = round(time.time() - t0, 1)
     if not a.essai:
         res.pop("detail")
