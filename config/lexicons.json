@@ -214,7 +214,14 @@
         "Bernard Cazeneuve": "pressenti selon Wikipédia ; une référence du Monde (16/07/2026) titre « se déclare candidat » ; rien sur laconvention.fr",
         "Jean Lassalle": "déclaré selon franceinfo, pressenti selon Wikipédia ; site resistons.fr injoignable"
       },
-      "retraits": "Clémentine Autain (11/07/2026), Benjamin Lucas-Lundy (07/07/2026), Lydie Massard (09/09/2026), François Ruffin (21/11/2026), Karim Bouamrane (03/12/2026), Marine Tondelier (13/12/2026) — dates selon Wikipédia, à voir à la source."
+      "retraits": "Clémentine Autain (11/07/2026), Benjamin Lucas-Lundy (07/07/2026), Lydie Massard (09/09/2026), François Ruffin (21/11/2026), Karim Bouamrane (03/12/2026), Marine Tondelier (13/12/2026) — dates selon Wikipédia, à voir à la source.",
+      "_mise_a_jour": "Décision de l'utilisateur du 17/12/2026 : liste mise à jour en continu selon les déclarations officielles. Ajout dès qu'une déclaration est vue à la source ; retrait dès la déclaration officielle de retrait ; chaque changement daté avec sa preuve dans « historique », sans réécrire le passé. Le gel fige la règle, pas la liste.",
+      "historique": [
+        {
+          "date": "2026-12-17",
+          "changement": "liste initiale : 16 candidats avec preuve officielle"
+        }
+      ]
     }
   },
   "stopwords": [

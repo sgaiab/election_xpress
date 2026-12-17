@@ -280,6 +280,7 @@ Règle générale, la même pour tous : **on ne se fonde que sur des déclaratio
 - **Site ou compte officiel** : il se présente lui-même comme officiel, ou il est désigné par le candidat ou le parti. Une adresse devinée n'entre qu'après vérification (exemple : glucksmann2027.fr, site parodique, exclu).
 - La presse, Wikipédia et les sites de synthèse servent à **trouver** une déclaration, jamais à la **prouver**. Chaque preuve est notée (lien et date) dans la configuration.
 - Tant que la preuve manque, l'élément est « en attente » et la liste des attentes est publiée.
+- **Listes vivantes** (décidé le 17/12/2026) : la liste des candidats et celle des soutiens sont mises à jour en continu selon les déclarations officielles ; chaque ajout ou retrait est daté, avec sa preuve, et le passé n'est pas réécrit. Le gel fige la règle, pas le contenu de ces listes.
 
 ## 10. Ce qu'on ne fait pas
 
