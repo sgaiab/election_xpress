@@ -8,9 +8,9 @@
 - Le site de chaque **parti qui a officiellement déclaré son soutien** à un candidat (décision de ses instances ou communiqué public du parti ; pas une déclaration individuelle d'un membre), ajouté à la date de ce soutien. Le parti du candidat compte.
 - Retrait ou changement de soutien : le flux est rattaché au nouveau candidat, ou retiré, à la date du changement ; le passé n'est pas réécrit.
 - Liste publiée et datée, avec la source de chaque déclaration et de chaque soutien.
-- **Pas de flux RSS publié, pas de collecte** (aucune aspiration de site) ; la couverture de chaque candidat est publiée.
-- Proposition : on collecte tous les candidats déclarés ; **seuls les candidats de la liste officielle du Conseil constitutionnel** (mi-mars 2027) entrent dans les analyses, même règle pour tous.
-- Biais à contrôler : un candidat soutenu par plusieurs partis a plus de flux. Pour le traçage des idées météores, la date retenue est la première parmi tous les sites d'un même candidat ; contrôle de sensibilité avec le seul site du candidat et celui de son parti.
+- Flux RSS du site ; à défaut, **plan du site (sitemap.xml)** publié pour les robots. Ni l'un ni l'autre : pas de collecte (aucune aspiration de pages, aucune protection contournée). La couverture de chaque candidat est publiée.
+- Décidé : on collecte **tous les candidats déclarés**, sans tri. Proposition encore ouverte : **seuls les candidats de la liste officielle du Conseil constitutionnel** (mi-mars 2027) entrent dans les analyses, même règle pour tous.
+- Biais constaté : un candidat soutenu par plusieurs partis a plus de flux, et certains candidats ne publient rien sur leur site. Cette partie est donc **descriptive seulement** : ni comparaison des candidats, ni datation de l'origine d'une idée (voir « Règle retenue » plus bas).
 
 ## Candidats déclarés (29 sur Wikipédia, 3 de plus sur Toute l'Europe)
 
@@ -53,12 +53,12 @@ Les dates suivies de « ? » sont incertaines ou divergentes entre les deux page
 
 Retraits relevés : Marine Tondelier (Les Écologistes, 13/12/2026), François Ruffin (21/11/2026), Lydie Massard (09/09/2026), Karim Bouamrane (03/12/2026, soutient Glucksmann). Aucune primaire de la droite n'est datée à ce jour.
 
-## Reste à faire
+## Méthode
 
 1. Vérifier chaque déclaration et chaque soutien à sa source (lien vers la déclaration ou le communiqué).
 2. Relever le site de campagne de chaque candidat et le site de chaque parti.
-3. Chercher leur flux RSS (adresse publiée sur le site, ou adresse standard du logiciel du site) ; noter « pas de flux » sinon.
-4. Publier la couverture : nombre de candidats avec au moins un flux, et nombre de flux par candidat.
+3. Chercher leur flux RSS (adresse publiée sur le site, ou adresse standard du logiciel du site), sinon leur plan du site.
+4. Publier la couverture : nombre de candidats couverts, et nombre de sources par candidat.
 
 ## Flux RSS des partis (vérifiés le 17/12/2026)
 
@@ -102,3 +102,54 @@ Recherche : lien de flux publié dans la page d'accueil, sinon adresses standard
 | Les Ruches, La Convention, Solution démocratique | Branco, Cazeneuve, Egger | — | pas de flux ou adresse à trouver |
 
 **Constat** : les partis de quatre des principaux candidats (Renaissance, Rassemblement national, Horizons, Reconquête) n'ont pas de flux utilisable, alors que ceux de Mélenchon, Glucksmann, Roussel et Retailleau en ont. La couverture par les flux des partis est donc **déséquilibrée** ; les sites de campagne des candidats restent à vérifier.
+
+## Sites de campagne des candidats (vérifiés le 17/12/2026)
+
+Origine de l'adresse : **(s)** le site se présente lui-même comme site officiel de campagne ; **(a)** adresse citée par un site de synthèse non officiel ; **(d)** adresse devinée (nom du candidat), dont il faut confirmer qu'elle appartient bien au candidat avant toute collecte.
+
+| Candidat | Site | Flux | État |
+|---|---|---|---|
+| Attal | attalpresident.fr (s) | https://attalpresident.fr/flux/actualites.xml | actif, 148 éléments |
+| Le Pen | marinelepen.com (s) | — | **pas de flux** |
+| Mélenchon | melenchon2027.fr (a) | https://melenchon2027.fr/feed/ | actif |
+| Philippe | edouardphilippe.fr (d) | https://www.edouardphilippe.fr/actualites/feed.xml | actif |
+| Dupont-Aignan | dupontaignan.fr (d) | https://www.dupontaignan.fr/feed/ | actif |
+| Batho | delphinebatho.fr (d) | https://www.delphinebatho.fr/feed/ | actif |
+| Villepin | dominiquedevillepin.fr (d) | https://www.dominiquedevillepin.fr/feed | dernier élément 01/04/2026 |
+| Branco | juanbranco.fr (d) | http://www.juanbranco.fr/rss | dernier élément 23/11/2025 |
+| Asselineau | renvoie vers upr.fr | flux de l'UPR | actif |
+| Zemmour | ericzemmour.fr (a) | — | **pas de flux** |
+| Lisnard | unenouvelleenergie.fr (a) | — | **pas de flux** |
+| Polony | npolony.fr (a) | — | pas de flux |
+| Bertrand, Cazeneuve, Arthaud, Riner, Glucksmann (glucksmann2027.fr (d)) | — | — | site sans flux, ou propriétaire non confirmé |
+| Retailleau, Roussel, Becht | — | — | site injoignable (délai dépassé ou connexion refusée) ; à refaire |
+| Philippot, Egger | — | — | adresse devinée inexistante ; à trouver |
+
+### Bilan croisé (site du candidat OU d'un parti soutien), principaux candidats
+
+- **Couverts** : Attal (son site), Philippe (son site), Mélenchon (son site + 5 partis), Glucksmann (3 partis), Retailleau (LR), Roussel (PCF).
+- **Sans flux RSS** : Le Pen, Zemmour, Lisnard. Le Pen et Lisnard sont couverts par le plan de leur site ; Zemmour ne publie pas d'actualités sur son site (voir plus bas).
+
+Le déséquilibre est réduit par les sites des candidats, mais il reste : trois candidats importants, tous à droite, n'ont pas de flux RSS. **Décidé** : on collecte tous les flux trouvés, mais cette source ne sert **ni à comparer les candidats ni à dater l'origine d'une idée** ; elle reste un complément descriptif, limite publiée. Le traçage par candidat s'appuie sur des sources qui couvrent tout le monde de la même façon (vie-publique.fr, puis comptes X officiels, puis YouTube en V0.5).
+
+## Couvrir Le Pen, Zemmour et Lisnard sans contourner de protection (17/12/2026)
+
+Demande de l'utilisateur : impossible de laisser ces trois candidats hors champ. Porte d'entrée retenue : le **plan du site (sitemap.xml)**, fichier publié par le site pour les robots, déclaré dans robots.txt ou à l'adresse standard ; robots.txt respecté, aucune protection contournée.
+
+- **Le Pen** : https://marinelepen.com/sitemap.xml liste les pages `/actualites/…` (discours, communiqués, propositions). Pas de date dans le plan : titre tiré de l'adresse (même règle que GDELT) ; date = premier jour où l'adresse est vue. Les pages déjà présentes au premier passage sont marquées « antérieures au début de la collecte » et ne servent à aucune datation.
+- **Lisnard** : https://www.unenouvelleenergie.fr/posts-sitemap.xml, 1 808 articles avec date de modification.
+- **Zemmour** : ericzemmour.fr ne publie aucune actualité (plan du site : pages fixes seulement : dons, adhésion…), et les « actualités » du site de Reconquête renvoient vers ses vidéos YouTube. **Ce n'est pas un trou de collecte mais un fait, noté tel quel** : « ne publie pas sur son site, communique par vidéo ».
+- **RN** : pas de plan, et le site exige JavaScript : on n'y touche pas (le site de campagne de Le Pen suffit).
+
+## Règle retenue (décision de l'utilisateur, 17/12/2026)
+
+- **Partie « sites » (collecte dès maintenant)** : pour chaque candidat déclaré, le flux RSS de son site et de ses partis soutiens déclarés ; à défaut de flux, leur plan du site. Seuls titres, dates et liens sont gardés.
+- **Usage** : descriptif seulement. Cette partie ne sert ni à comparer les candidats ni à dater l'origine d'une idée, puisque certains candidats ne publient rien sur leur site. Limite publiée.
+- **YouTube reste en V0.5**, comme prévu par la feuille de route. Rien n'est perdu à attendre : les vidéos restent sur les chaînes avec leur date, et l'API officielle de YouTube (quota gratuit à vérifier le moment venu) permettra de lister tout l'historique d'une chaîne, 2017 et 2022 compris. Seule perte possible : les vidéos supprimées entre-temps (limite publiée, la même pour tous). La règle de choix des chaînes officielles sera fixée en V0.5.
+- Chaîne déjà repérée pour mémoire : Zemmour, @EricZemmourOff (UCjTbZBXEw-gplUAnMXLYHpg).
+
+## Reste à faire
+
+- Confirmer les adresses devinées (d) avant collecte ; refaire Retailleau, Roussel, Becht ; trouver Philippot, Egger et les partis sans adresse.
+- Vérifier chaque soutien de parti à sa source.
+- Étendre le collecteur RSS aux plans de site (titre tiré de l'adresse, marquage des pages antérieures).
