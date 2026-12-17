@@ -10,7 +10,7 @@ sous donnees/contexte/AAAA-MM-JJ/ avec un manifeste (adresse, taille, empreinte 
 Sources gratuites et publiques, sans clé ni compte.
 
     py -3 -m electionxpress.collecte_contexte            (toutes les sources)
-    py -3 -m electionxpress.collecte_contexte --nom insee_chomage
+    py -3 -m electionxpress.collecte_contexte --nom insee_chomage,insee_brent
 """
 from __future__ import annotations
 
@@ -57,12 +57,12 @@ def collect(sources: list[dict], out_root: Path, get=_get, today: str | None = N
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--nom", help="une seule source (nom dans la configuration)")
+    ap.add_argument("--nom", help="sources à collecter, séparées par des virgules (noms de la configuration)")
     ap.add_argument("--sortie", default=str(RACINE / "donnees" / "contexte"))
     a = ap.parse_args(argv)
     cfg = json.loads((RACINE / "config" / "sources.json").read_text(encoding="utf-8"))["contexte"]["sources"]
     if a.nom:
-        cfg = [s for s in cfg if s["nom"] == a.nom]
+        cfg = [s for s in cfg if s["nom"] in a.nom.split(",")]
     m = collect(cfg, Path(a.sortie))
     print(f"{sum(r['statut'] == 'ok' for r in m)} sources sur {len(m)}")
 

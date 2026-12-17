@@ -696,7 +696,7 @@
     "_officiel": "« officiel » : pourquoi le site est tenu pour officiel (hiérarchie des sources, règle 4), d'après ses mentions légales ou sa propre présentation, lues le 17/12/2026. Absent = à justifier : mentions légales introuvables ou illisibles automatiquement, à vérifier à la main."
   },
   "contexte": {
-    "_note": "Données de contexte (décision de l'utilisateur du 17/12/2026) : statistiques publiques officielles, gratuites, téléchargées telles quelles par electionxpress/collecte_contexte.py. Elles décrivent la réalité (prix, opinion des ménages, chômage, dette, délinquance enregistrée) ; elles ne servent qu'à une question descriptive (les thèmes suivent-ils ces évolutions ?), avec un rapprochement thème ↔ série fixé avant le gel. Pas de résultats électoraux (proximité avec la prévision). Indicateurs géopolitiques : en discussion.",
+    "_note": "Données de contexte (décision de l'utilisateur du 17/12/2026) : statistiques publiques officielles, gratuites, téléchargées telles quelles par electionxpress/collecte_contexte.py. Elles décrivent la réalité (prix, opinion des ménages, chômage, dette, délinquance enregistrée) ; elles ne servent qu'à une question descriptive (les thèmes suivent-ils ces évolutions ?), avec un rapprochement thème ↔ série fixé avant le gel. Pas de résultats électoraux (proximité avec la prévision). Indicateurs géopolitiques (décision du 17/12/2026) : cours du Brent (INSEE), conflits dans le monde (UCDP, CC BY 4.0 : citer l'UCDP), militaires français morts en opération (liste à la main, config/militaires_morts_operation.json, preuve de rang 2 pour chaque décès). Pas d'ACLED (compte obligatoire, republication limitée).",
     "sources": [
       {
         "nom": "insee_ipc_base2015_mensuel",
@@ -761,6 +761,54 @@
         "format": "xlsx",
         "description": "crimes et délits enregistrés par police et gendarmerie, mensuel par département, de 1996 à 2022 (série arrêtée)",
         "url": "https://static.data.gouv.fr/resources/chiffres-departementaux-mensuels-relatifs-aux-crimes-et-delits-enregistres-par-les-services-de-police-et-de-gendarmerie-depuis-janvier-1996/20221031-102847/tableaux-4001-ts.xlsx"
+      },
+      {
+        "nom": "insee_brent",
+        "theme": "16 Énergie ; 17 Guerre",
+        "producteur": "INSEE",
+        "format": "xml",
+        "description": "cours du pétrole Brent, mensuel, en dollars et en euros par baril : anciennes séries arrêtées et séries qui les remplacent",
+        "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/000455743+001565198+010002077+010002078?startPeriod=2016-01"
+      },
+      {
+        "nom": "ucdp_ged_v26_1",
+        "theme": "17 Guerre",
+        "producteur": "UCDP, université d'Uppsala (CC BY 4.0)",
+        "format": "zip",
+        "description": "événements de violence organisée géolocalisés, avec estimation des morts, 1989 → 2025 (version 26.1)",
+        "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+      },
+      {
+        "nom": "ucdp_ged_v26_1_codebook",
+        "theme": "17 Guerre",
+        "producteur": "UCDP",
+        "format": "pdf",
+        "description": "documentation de la version 26.1",
+        "url": "https://ucdp.uu.se/downloads/ged/ged261.pdf"
+      },
+      {
+        "nom": "ucdp_candidats_2026_01_09",
+        "theme": "17 Guerre",
+        "producteur": "UCDP (CC BY 4.0)",
+        "format": "csv",
+        "description": "événements provisoires (« candidate events ») de janvier à septembre 2026, publiés chaque mois",
+        "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv"
+      },
+      {
+        "nom": "ucdp_candidats_2026_10",
+        "theme": "17 Guerre",
+        "producteur": "UCDP (CC BY 4.0)",
+        "format": "csv",
+        "description": "événements provisoires d'octobre 2026",
+        "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv"
+      },
+      {
+        "nom": "ucdp_candidats_codebook",
+        "theme": "17 Guerre",
+        "producteur": "UCDP",
+        "format": "pdf",
+        "description": "documentation des événements provisoires",
+        "url": "https://ucdp.uu.se/downloads/candidateged/ucdp-candidate-codebook1.5.pdf"
       }
     ]
   }
