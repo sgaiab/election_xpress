@@ -93,7 +93,9 @@
         "Édouard|Philippe|complet",
         "Natacha|Polony",
         "Bruno|Retailleau",
-        "Éric|Zemmour"
+        "Éric|Zemmour",
+        "Teddy|Riner",
+        "Dominique|de Villepin"
       ]
     },
     "parties": [
@@ -183,10 +185,12 @@
         "Philippe": "edouardphilippe.fr/llms.txt : « Site officiel de campagne d'Édouard Philippe, candidat à l'élection présidentielle française de 2027 »",
         "Polony": "npolony.fr : « Natacha Polony, candidate à l'élection présidentielle »",
         "Retailleau": "avecretailleau.fr/llms.txt : « Site officiel de campagne de Bruno Retailleau, candidat à l'élection présidentielle française de 2027 »",
-        "Zemmour": "chaîne YouTube officielle @EricZemmourOff, description du 17/12/2026 : « Éric Zemmour, candidat à l'élection présidentielle de 2027 »"
+        "Zemmour": "chaîne YouTube officielle @EricZemmourOff, description du 17/12/2026 : « Éric Zemmour, candidat à l'élection présidentielle de 2027 »",
+        "Riner": "chaîne YouTube de Teddy Riner (« Bienvenue sur ma chaîne », liens vers ses réseaux), vidéo du 09/11/2026 « Je suis candidat à l'élection présidentielle de 2027 ». Attention : teddyriner2027.fr est un domaine parqué, sans lien avec lui.",
+        "de Villepin": "lafrancehumaniste.fr/llms.txt, site officiel de son mouvement : « signez en ligne votre promesse de parrainage pour la candidature de Dominique de Villepin à l'élection présidentielle de 2027 »"
       },
       "en_attente": {
-        "_note": "Déclarés selon franceinfo ou Wikipédia, mais aucune déclaration vue sur une source officielle au 17/12/2026 (site injoignable, sans flux, ou rien trouvé). À revoir.",
+        "_note": "Déclarés selon franceinfo ou Wikipédia, mais aucune déclaration vue sur une source officielle au 17/12/2026 (site injoignable, sans flux, ou rien trouvé). À revoir. Recherche du 17/12/2026 (sites, plans de site, flux, recherche des sites de partis, chaînes YouTube) : rien trouvé pour ces 16. Beaucoup annoncent leur candidature sur X ou Facebook, que nous ne lisons pas encore ; Roussel : désignation par les adhérents du PCF (3-6/09/2026) rapportée par la presse, pas de texte trouvé sur pcf.fr.",
         "noms": [
           "Olivier Becht",
           "Augustin Billetdoux",
@@ -200,19 +204,17 @@
           "Benoît Mathieu",
           "Antoine Mikolajczak",
           "Manolo Mlekuz",
-          "Florian Philippot",
           "Gilles Platret",
-          "Teddy Riner",
           "Erwan Rohou",
           "Fabien Roussel",
-          "Serge Tinland",
-          "Dominique de Villepin"
+          "Serge Tinland"
         ]
       },
       "conflits": {
         "Xavier Bertrand": "déclaré selon Wikipédia (intention du 03/02/2024), absent de franceinfo ; le site de son parti Nous France reprend le 07/12/2026 un article « pourquoi Xavier Bertrand attend son heure pour se déclarer » : non déclaré",
         "Bernard Cazeneuve": "pressenti selon Wikipédia ; une référence du Monde (16/07/2026) titre « se déclare candidat » ; rien sur laconvention.fr",
-        "Jean Lassalle": "déclaré selon franceinfo, pressenti selon Wikipédia ; site resistons.fr injoignable"
+        "Jean Lassalle": "déclaré selon franceinfo, pressenti selon Wikipédia ; site resistons.fr injoignable",
+        "Florian Philippot": "déclaré selon franceinfo et Wikipédia ; mais le site de son parti publie le 15/12/2026 un « Appel de décembre 2026 à la primaire souverainiste », à tenir début janvier 2027 pour désigner une candidature unique : pas de déclaration de candidature personnelle vue"
       },
       "retraits": "Clémentine Autain (11/07/2026), Benjamin Lucas-Lundy (07/07/2026), Lydie Massard (09/09/2026), François Ruffin (21/11/2026), Karim Bouamrane (03/12/2026), Marine Tondelier (13/12/2026) — dates selon Wikipédia, à voir à la source.",
       "_mise_a_jour": "Décision de l'utilisateur du 17/12/2026 : liste mise à jour en continu selon les déclarations officielles. Ajout dès qu'une déclaration est vue à la source ; retrait dès la déclaration officielle de retrait ; chaque changement daté avec sa preuve dans « historique », sans réécrire le passé. Le gel fige la règle, pas la liste.",
@@ -220,6 +222,10 @@
         {
           "date": "2026-12-17",
           "changement": "liste initiale : 16 candidats avec preuve officielle"
+        },
+        {
+          "date": "2026-12-17",
+          "changement": "ajout de Teddy Riner et Dominique de Villepin (preuves officielles trouvées) ; Florian Philippot passe en conflit"
         }
       ]
     }

@@ -38,6 +38,7 @@ Lignes reconstituées le 17/12/2026 à partir du cadrage, de l'historique git et
 | 22 | 17/12/2026 | décision | utilisateur | Transparence totale des décisions, distinguées des essais ; ce journal | permettre à tout contradicteur de suivre chaque choix | — | cadrage §9 bis, point 8 |
 | 23 | 17/12/2026 | Claude, brouillon | Claude | Liste provisoire des candidats 2027 (`config/lexicons.json`) : 16 candidats dont la déclaration est vue sur une source officielle, preuve notée pour chacun ; 19 en attente de preuve ; 3 conflits (Bertrand, que son propre parti dit non encore déclaré ; Cazeneuve ; Lassalle) ; candidats battus à la primaire « Choisir 2027 » masqués comme personnalités | application du §9 ter ; franceinfo (37) et Wikipédia (29) ne concordent pas | prendre la liste d'un média ou de Wikipédia telle quelle | `config/lexicons.json` ; à valider par l'utilisateur |
 | 24 | 17/12/2026 | décision | utilisateur | Valide la règle du n° 23 : la liste des candidats 2027 est **mise à jour en continu selon les déclarations officielles** — ajout d'un candidat dès que sa déclaration est vue à la source, retrait dès sa déclaration officielle de retrait, chaque changement daté, avec sa preuve, sans réécrire le passé. Le gel fige la règle, pas la liste. | la liste évolue jusqu'au dépôt des parrainages ; même règle pour tous | liste figée à une date ; liste reprise d'un média | `config/lexicons.json` (`_candidates_2027`), cadrage §9 ter |
+| 25 | 17/12/2026 | décision | utilisateur | Application de la règle des listes vivantes (n° 24) : ajout de Teddy Riner (vidéo « Je suis candidat… » du 09/11/2026 sur sa chaîne) et de Dominique de Villepin (parrainages pour sa candidature sur le site de La France humaniste) ; Florian Philippot passe en conflit (son parti appelle à une primaire souverainiste début janvier 2027) ; 16 restent en attente | recherche des preuves demandée par l'utilisateur | reprendre les listes de presse | `config/lexicons.json` (historique) |
 
 ## Décisions ouvertes
 
@@ -45,5 +46,5 @@ Lignes reconstituées le 17/12/2026 à partir du cadrage, de l'historique git et
 - Analyse RSS de 2027 : restreinte aux 35 médias ou couverture publiée (n° 21), à choisir avant le gel V0.2.
 - Liste des pages Wikipédia par thème (brouillon de Claude dans `config/sources.json`), à valider avant le gel.
 - Thème 18 et ajouts au thème 2 (n° 9), à valider avant le gel V0.2.
-- Les 19 candidats 2027 en attente de preuve (n° 23) : à revoir avant le 03/01/2027, puis en continu (n° 24).
+- Les 16 candidats 2027 en attente de preuve (n° 23 et 25) : à revoir avant le 03/01/2027, puis en continu (n° 24).
 - Candidats déclarés puis retirés hors primaire (Autain, Ruffin, Tondelier…) : masqués comme personnalités ou non.
