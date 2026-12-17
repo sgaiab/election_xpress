@@ -1,5 +1,7 @@
 # Sites des candidats et des partis qui les soutiennent (2027) — brouillon de travail
 
+> **Notes de travail, gardées pour la traçabilité.** Certaines lignes ci-dessous sont dépassées. L'état en vigueur (candidats, soutiens, sites officiels et pourquoi) est dans le [registre des preuves](registre_preuves.md), généré depuis la configuration ; la règle est la [hiérarchie des sources](hierarchie_sources.md).
+
 État au 17/12/2026, reconstitué à partir de deux pages publiques (Wikipédia « Élection présidentielle française de 2027 », modifiée le 17/12/2026 ; Toute l'Europe, mise à jour du 14/12/2026). **Rien n'est encore vérifié à la source** (déclaration ou communiqué du parti) : chaque ligne devra porter son lien avant le gel de V0.1-collecte.
 
 ## Règle (version du 17/12/2026, décision de l'utilisateur, à figer dans V0.1-collecte)

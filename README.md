@@ -1,6 +1,6 @@
 # election_xpress
 
-**Analyse sémantique des présidentielles françaises 2017, 2022 et 2027, sur X et dans la presse.**
+**Analyse sémantique des présidentielles françaises 2017, 2022 et 2027 : presse, sites des candidats et des partis, consultations Wikipédia ; X à venir.**
 
 [![Tests](https://github.com/sgaiab/election_xpress/actions/workflows/tests.yml/badge.svg)](https://github.com/sgaiab/election_xpress/actions/workflows/tests.yml)
 [![Sécurité](https://github.com/sgaiab/election_xpress/actions/workflows/securite.yml/badge.svg)](https://github.com/sgaiab/election_xpress/actions/workflows/securite.yml)
@@ -21,6 +21,8 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 **Comment on peut le vérifier :** toutes les règles (thèmes, mots, seuils) sont écrites, datées et verrouillées par une empreinte numérique **avant** la collecte des données. L'historique de ce dépôt en garde la trace, et le [dossier d'audit](audit/README.md) consigne chaque version, chaque collecte et chaque erreur corrigée.
 
 📄 **Pour comprendre la méthode :** [le cadrage complet](docs/cadrage.md).
+
+⚖️ **Sur quoi reposent les listes de candidats et de soutiens :** la [hiérarchie des sources](docs/hierarchie_sources.md) et le [registre des preuves](docs/registre_preuves.md), ouverts à la critique.
 
 📰 **Les articles publiés sur X :** [archive datée](articles/README.md), chaque correction visible dans l'historique.
 
@@ -81,7 +83,7 @@ Pour l'activer après avoir copié le dépôt : `git config core.hooksPath .gith
 
 ## Utilisation (partie technique)
 
-Python 3.10 ou plus récent, bibliothèque standard seulement : rien à installer. Une seule commande accède au réseau : la collecte GDELT (`python -m electionxpress.collecte_gdelt`), gratuite, sans clé ni compte ; toutes les autres travaillent hors ligne.
+Python 3.10 ou plus récent, bibliothèque standard seulement : rien à installer. Les collectes accèdent au réseau, gratuitement et sans clé : GDELT (`python -m electionxpress.collecte_gdelt`), flux RSS et sites (`python -m electionxpress.collecte_rss`, `--section sites`), Wikipédia (`python -m electionxpress.collecte_wikipedia`). Toutes les autres commandes travaillent hors ligne ; `python -m electionxpress.registre_preuves` régénère le registre des preuves.
 
 ```
 python -m electionxpress fenetres                       # dates des fenêtres d'analyse
@@ -104,16 +106,17 @@ python -m unittest discover -s tests -t . -v
 
 | Dossier | Contenu |
 |---|---|
-| [`docs/`](docs/cadrage.md) | Le cadrage : règles, mesures, garde-fous |
+| `docs/` | [Le cadrage](docs/cadrage.md) (règles, mesures, garde-fous) ; [la hiérarchie des sources](docs/hierarchie_sources.md) ; [le registre des preuves](docs/registre_preuves.md) (généré) ; notes de travail : [sites 2027](docs/sources_candidats_partis_2027.md), [test de l'API X](docs/plan_test_api_x.md) |
 | [`audit/`](audit/README.md) | Le dossier d'audit : versions, collectes, décisions de l'IA, erreurs, RGPD, publications |
 | [`articles/`](articles/README.md) | Les articles publiés sur X, datés |
-| `config/` | Listes et paramètres (thèmes, lexiques, fenêtres, météores), figés avant usage |
+| `config/` | Listes et paramètres (thèmes, lexiques, sources, fenêtres, météores), figés avant usage |
+| `.github/` | Vérifications automatiques et modèles pour proposer une preuve ou débattre |
 | `electionxpress/` | Le moteur d'analyse (Python) |
 | `tests/` | Les tests, sur données fictives |
 
 ## Participer
 
-Les remarques sur la **méthode** et le **code** sont bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md). Ce dépôt n'est pas un lieu de débat politique.
+Les remarques sur la **méthode** et le **code** sont bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md). Pour apporter ou contester une preuve (candidature, soutien, site officiel), ou discuter la hiérarchie des sources, [ouvrez une *issue*](https://github.com/sgaiab/election_xpress/issues/new/choose) avec le modèle prévu. Ce dépôt n'est pas un lieu de débat politique.
 
 ## Citer ce projet
 
@@ -126,8 +129,9 @@ Voir [CITATION.cff](CITATION.cff) (bouton « Cite this repository » de GitHub).
 
 ## Reste à faire
 
+- Figer V0.1-collecte (sources presse, sites politiques, pages Wikipédia) avant le 03/01/2027, empreinte publiée.
+- Justifier l'officialité des sites restants et chercher les preuves des candidats en attente ([registre](docs/registre_preuves.md)).
+- Collecter les parrainages publiés par le Conseil constitutionnel (fin janvier 2027).
 - Vérifier les noms de champs du fichier vie-publique (`config/sources.json`) sur le vrai fichier.
-- Script de téléchargement GDELT ciblé (jours des fenêtres seulement, fichiers traduits inclus).
-- Collecte RSS 2027 à partir de fin décembre 2026.
 - Classement par IA (émotion, agressivité, forme de l'argument, position par candidat), dans le budget de 100 € par mois au maximum, toutes dépenses comprises.
 - Calibrer les seuils des météores sur 2017, puis figer.
