@@ -12,6 +12,19 @@ HTTP, empreinte SHA-256 et taille de la réponse, nombre d'éléments, nombre de
 brute n'est pas gardée (trop volumineuse à cette fréquence) : l'empreinte prouve seulement ce qui a
 été reçu.
 
+Plans de site (« format »: « sitemap ») : pour les sites de candidats et de partis sans flux RSS, on
+lit le plan du site (sitemap.xml) qu'ils publient pour les robots, jamais les pages. Titre tiré de
+l'adresse (même règle que GDELT), date = « lastmod » du plan s'il y en a une, sinon heure de la
+première collecte. Au tout premier relevé d'un plan, toutes les pages déjà présentes sont marquées
+« anterieur_collecte » : leur date de première collecte ne dit rien de leur date de publication, elles
+ne servent à aucune datation. « filtre » (facultatif) ne garde que les adresses qui contiennent ce
+texte (par exemple « /actualites/ ») ; « intervalle_minutes » (facultatif) espace les relevés d'un
+plan volumineux (relevé seulement quand l'heure UTC, en minutes depuis minuit, tombe dans la
+première tranche de 10 minutes de l'intervalle).
+
+Sections : « presse » (rss.flux, sortie donnees/rss) et « sites » (sites_politiques.flux, sortie
+donnees/sites) : sites des candidats déclarés et des partis qui les soutiennent officiellement.
+
 Exemples (depuis le dossier election_xpress) :
   py -3 -m electionxpress.collecte_rss            # une interrogation de tous les flux
   py -3 -m electionxpress.collecte_rss --essai     # affiche le résultat, n'écrit rien
@@ -34,14 +47,18 @@ from pathlib import Path
 
 from . import config
 from .sources.base import clean_html
+from .sources.gdelt import url_words
 from .sources.rss import parse_feed
+from .sources.sitemap import parse_sitemap
 
 USER_AGENT = "election_xpress-recherche/0.1"
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "donnees" / "rss"
+SECTIONS = {"presse": ("rss", ROOT / "donnees" / "rss"), "sites": ("sites_politiques", ROOT / "donnees" / "sites")}
+_TICK = 10  # minutes entre deux lancements de la tâche planifiée
 
 
-def _fetch(url: str, timeout: int = 30) -> tuple[int, bytes]:
+def _fetch(url: str, timeout: int = 60) -> tuple[int, bytes]:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -64,23 +81,46 @@ def _load_seen(path: Path) -> set[str]:
     return set(path.read_text(encoding="utf-8").splitlines()) if path.exists() else set()
 
 
-def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=None, write: bool = True) -> dict:
+def _due(f: dict, now: _dt.datetime) -> bool:
+    every = f.get("intervalle_minutes")
+    return not every or (now.hour * 60 + now.minute) % every < _TICK
+
+
+def _sitemap_items(data: bytes, f: dict) -> list[dict]:
+    kind, entries = parse_sitemap(data)
+    if kind != "urlset":
+        raise ValueError("index de plans : indiquer dans la configuration le plan qui liste les pages")
+    filt = f.get("filtre")
+    return [{"link": e["loc"], "title": " ".join(url_words(e["loc"])), "date": e["lastmod"]}
+            for e in entries if not filt or filt in e["loc"]]
+
+
+def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=None, write: bool = True,
+         force: bool = False) -> dict:
     now = now or _dt.datetime.now(_dt.timezone.utc)
     stamp = now.isoformat(timespec="seconds")
     day = now.strftime("%Y-%m-%d")
     seen_path = out_dir / "vus.txt"
     seen = _load_seen(seen_path)
-    new_rows, manifest, new_keys = [], [], []
+    init_path = out_dir / "plans_initialises.txt"
+    initialised = _load_seen(init_path)
+    new_rows, manifest, new_keys, new_init = [], [], [], []
+    feeds = [f for f in feeds if force or _due(f, now)]
     for f in feeds:
+        is_sitemap = f.get("format") == "sitemap"
         status, data = fetch(f["url"])
         rec = {"flux": f["url"], "media": f["media"], "heure": stamp, "statut": status,
                "sha256": hashlib.sha256(data).hexdigest() if data else None, "octets": len(data)}
         items = []
         if status == 200 and data:
             try:
-                _, items = parse_feed(data)
+                items = _sitemap_items(data, f) if is_sitemap else parse_feed(data)[1]
             except Exception as e:  # flux illisible : noté, la collecte continue
                 rec["erreur"] = f"{type(e).__name__}: {str(e)[:80]}"
+        first_sitemap_read = is_sitemap and "erreur" not in rec and status == 200 and f["url"] not in initialised
+        if first_sitemap_read:
+            initialised.add(f["url"])
+            new_init.append(f["url"])
         nouveaux = 0
         for it in items:
             k = _key(f["url"], it)
@@ -89,12 +129,21 @@ def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=Non
             seen.add(k)
             new_keys.append(k)
             nouveaux += 1
-            new_rows.append({
+            row = {
                 "media": f["media"], "flux": f["url"], "type": f.get("type", ""),
                 "titre": clean_html(it.get("title")), "resume": clean_html(it.get("summary"))[:max_chars],
                 "lien": (it.get("link") or "").strip(), "guid": (it.get("guid") or "").strip(),
                 "date": (it.get("date") or "").strip(), "vu_le": stamp,
-            })
+            }
+            if is_sitemap:
+                row["format"] = "sitemap"
+                row["titre_source"] = "adresse"
+                if first_sitemap_read:
+                    row["anterieur_collecte"] = True
+            for k in ("candidat", "organisation"):
+                if k in f:
+                    row[k] = f[k]
+            new_rows.append(row)
         rec.update(elements=len(items), nouveaux=nouveaux)
         manifest.append(rec)
     if write:
@@ -108,18 +157,25 @@ def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=Non
         with seen_path.open("a", encoding="utf-8", newline="\n") as fh:
             for k in new_keys:
                 fh.write(k + "\n")
+        if new_init:
+            with init_path.open("a", encoding="utf-8", newline="\n") as fh:
+                for u in new_init:
+                    fh.write(u + "\n")
     return {"heure": stamp, "flux": len(feeds), "en_echec": sum(1 for m in manifest if m["statut"] != 200 or "erreur" in m),
             "nouveaux": len(new_rows), "detail": manifest}
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="collecte_rss", description=__doc__.split("\n\n")[0])
-    ap.add_argument("--sortie", default=str(DEFAULT_OUT))
+    ap.add_argument("--section", choices=sorted(SECTIONS), default="presse")
+    ap.add_argument("--sortie", help="dossier de sortie (par défaut : celui de la section)")
+    ap.add_argument("--tout", action="store_true", help="ignore « intervalle_minutes » et relève tous les flux")
     ap.add_argument("--essai", action="store_true", help="interroge les flux et affiche le résultat sans rien écrire")
     ap.add_argument("--medias", help="liste de médias séparés par des virgules (par défaut : tous)")
     a = ap.parse_args(argv)
-    cfg = config.load_bundle(config.DEFAULT_CONFIG_DIR)["sources"]["rss"]
-    out = Path(a.sortie)
+    key, default_out = SECTIONS[a.section]
+    cfg = config.load_bundle(config.DEFAULT_CONFIG_DIR)["sources"][key]
+    out = Path(a.sortie) if a.sortie else default_out
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     feeds = cfg["flux"]
@@ -129,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
         if unknown:
             sys.exit(f"médias inconnus : {', '.join(sorted(unknown))}")
         feeds = [f for f in feeds if f["media"] in wanted]
-    res = poll(feeds, out, cfg.get("summary_max_chars", 600), write=not a.essai)
+    res = poll(feeds, out, cfg.get("summary_max_chars", 600), write=not a.essai, force=a.tout or a.essai)
     res["duree_s"] = round(time.time() - t0, 1)
     if not a.essai:
         res.pop("detail")

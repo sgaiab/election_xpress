@@ -61,3 +61,54 @@ class CollecteRssTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+SM1 = b"""<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://cand.fr/actualites/discours-a-orleans</loc></url>
+<url><loc>https://cand.fr/mentions-legales</loc></url>
+<url><loc>https://cand.fr/actualites/plan-pour-le-logement</loc><lastmod>2026-12-01</lastmod></url>
+</urlset>"""
+SM2 = SM1.replace(b"</urlset>", b"<url><loc>https://cand.fr/actualites/reforme-des-retraites</loc></url></urlset>")
+SMF = [{"media": "cand.fr", "candidat": "X", "organisation": "site de campagne", "type": "actualites",
+        "format": "sitemap", "filtre": "/actualites/", "intervalle_minutes": 60, "url": "https://cand.fr/sitemap.xml"}]
+
+
+class SitemapTest(unittest.TestCase):
+    def test_first_read_marks_existing_pages_then_new_pages_are_dated(self):
+        out = Path(tempfile.mkdtemp())
+        pages = iter([SM1, SM2])
+        fetch = lambda url: (200, next(pages))
+        t1 = dt.datetime(2026, 12, 17, 10, 3, tzinfo=dt.timezone.utc)
+        r1 = cr.poll(SMF, out, 600, fetch=fetch, now=t1)
+        self.assertEqual(r1["nouveaux"], 2)  # mentions légales écartées par le filtre
+        rows = [json.loads(l) for l in (out / "2026-12-17.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertTrue(all(r["anterieur_collecte"] for r in rows))
+        self.assertEqual(rows[0]["titre"], "discours a orleans")
+        self.assertEqual((rows[1]["date"], rows[0]["date"]), ("2026-12-01", ""))
+        self.assertEqual(rows[0]["candidat"], "X")
+        t2 = dt.datetime(2026, 12, 17, 11, 5, tzinfo=dt.timezone.utc)
+        r2 = cr.poll(SMF, out, 600, fetch=fetch, now=t2)
+        self.assertEqual(r2["nouveaux"], 1)
+        last = json.loads((out / "2026-12-17.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+        self.assertEqual(last["titre"], "reforme des retraites")
+        self.assertNotIn("anterieur_collecte", last)
+
+    def test_interval_skips_sitemap_between_hours(self):
+        out = Path(tempfile.mkdtemp())
+        called = []
+        fetch = lambda url: called.append(url) or (200, SM1)
+        cr.poll(SMF, out, 600, fetch=fetch, now=dt.datetime(2026, 12, 17, 10, 33, tzinfo=dt.timezone.utc), write=False)
+        self.assertEqual(called, [])
+        cr.poll(SMF, out, 600, fetch=fetch, now=dt.datetime(2026, 12, 17, 10, 33, tzinfo=dt.timezone.utc), write=False, force=True)
+        self.assertEqual(len(called), 1)
+
+    def test_failed_first_read_does_not_initialise(self):
+        out = Path(tempfile.mkdtemp())
+        cr.poll(SMF, out, 600, fetch=lambda url: (503, b""), now=dt.datetime(2026, 12, 17, 10, 0, tzinfo=dt.timezone.utc))
+        self.assertFalse((out / "plans_initialises.txt").exists())
+
+    def test_sitemap_index_is_refused(self):
+        idx = b'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://cand.fr/a.xml</loc></sitemap></sitemapindex>'
+        r = cr.poll(SMF, Path(tempfile.mkdtemp()), 600, fetch=lambda url: (200, idx),
+                    now=dt.datetime(2026, 12, 17, 10, 0, tzinfo=dt.timezone.utc), write=False)
+        self.assertIn("index de plans", r["detail"][0]["erreur"])

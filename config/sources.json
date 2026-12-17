@@ -382,5 +382,30 @@
         "2027": "Élection présidentielle française de 2027"
       }
     }
+  },
+  "sites_politiques": {
+    "_note": "Sites des candidats déclarés et des partis qui les soutiennent officiellement (règle : docs/sources_candidats_partis_2027.md, décision de l'utilisateur du 17/12/2026). Flux RSS du site ; à défaut, plan du site (« format »: « sitemap »). Usage descriptif seulement : ni comparaison des candidats, ni datation de l'origine d'une idée. Liste à compléter après vérification des adresses et des soutiens ; « media » = domaine du site.",
+    "summary_max_chars": 600,
+    "flux": [
+      {
+        "media": "marinelepen.com",
+        "candidat": "Le Pen",
+        "organisation": "site de campagne",
+        "type": "actualites",
+        "format": "sitemap",
+        "filtre": "/actualites/",
+        "intervalle_minutes": 60,
+        "url": "https://marinelepen.com/sitemap.xml"
+      },
+      {
+        "media": "unenouvelleenergie.fr",
+        "candidat": "Lisnard",
+        "organisation": "Nouvelle Énergie",
+        "type": "actualites",
+        "format": "sitemap",
+        "intervalle_minutes": 60,
+        "url": "https://www.unenouvelleenergie.fr/posts-sitemap.xml"
+      }
+    ]
   }
 }
