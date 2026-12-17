@@ -149,7 +149,9 @@ class Candidates2027Test(unittest.TestCase):
         from pathlib import Path
         m = json.loads(Path("config/lexicons.json").read_text(encoding="utf-8"))["masking"]
         names = {c.split("|")[1] for c in m["candidates"]["2027"]}
-        self.assertEqual(names, set(m["_candidates_2027"]["preuves"]))
+        preuves = m["_candidates_2027"]["preuves"]
+        self.assertEqual(names, set(preuves))
+        self.assertTrue(all(v["rang"] in (1, 2) for v in preuves.values()))  # seuil : rang 1 ou 2
         attente = {n.split()[-1] for n in m["_candidates_2027"]["en_attente"]["noms"]}
         self.assertFalse(names & attente)
 

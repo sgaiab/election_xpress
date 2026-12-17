@@ -275,6 +275,17 @@ But : pouvoir défendre chaque résultat publié face à un contradicteur, preuv
 Règle générale, la même pour tous : **on ne se fonde que sur des déclarations officielles**, vues à leur source.
 
 - **Où doit figurer une déclaration structurante** (précisé le 17/12/2026, décision de l'utilisateur) : candidature, soutien, retrait ou changement de soutien ne sont retenus que s'ils figurent **sur le site du parti ou sur le site de campagne** du candidat. Ces sites ont un directeur de publication responsable : leur contenu ne peut pas être renié. Un message sur un réseau social (X, Facebook, Instagram, YouTube…), une vidéo ou une interview ne suffisent pas : un compte peut être renié (« ce n'est pas moi qui le tiens », « erreur de republication »). Ils servent d'indice pour chercher la déclaration sur un site.
+- **Hiérarchie des sources** (décidée le 17/12/2026 par l'utilisateur) : chaque preuve porte son rang.
+
+  | Rang | Sources | Exemples |
+  |---|---|---|
+  | 1 – Actes officiels | documents publiés par une institution, à valeur juridique | parrainages publiés par le Conseil constitutionnel ; liste officielle des candidats ; déclaration d'un mandataire financier ou d'une association de financement au Journal officiel |
+  | 2 – Sites responsables | site du parti, site de campagne (directeur de publication) | page « Parrainer le candidat » d'un site de campagne ; communiqué d'un parti |
+  | 3 – Paroles du candidat | compte officiel sur un réseau social, vidéo, interview, meeting | vidéo « Je suis candidat » ; annonce à la télévision |
+  | hors rang | presse, Wikipédia, sites de synthèse | servent à trouver, jamais à prouver |
+
+  - **Seuil** : une déclaration structurante n'est retenue qu'avec une preuve de **rang 1 ou 2**. Une preuve de rang 3 seule est notée (« en attente, rang 3 ») et publiée, mais ne compte pas.
+  - **Contradiction** : quand deux sources se contredisent, **le rang le plus élevé l'emporte** ; la contradiction est notée avec ses deux preuves.
 - **Candidature** : déclaration du candidat lui-même, sur son site de campagne ou le site de son parti. Une rumeur, une intention prêtée ou un « pressenti » ne suffit pas.
 - **Soutien d'un parti** : décision de ses instances ou communiqué publié par le parti lui-même. La parole de son président dans la presse ou en meeting ne suffit pas (cas de l'UDR pour Le Pen, 17/12/2026), pas plus qu'une déclaration individuelle d'un membre.
 - **Retrait ou changement de soutien** : même exigence, daté du jour de la déclaration officielle ; le passé n'est pas réécrit.

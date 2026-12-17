@@ -167,25 +167,76 @@
     },
     "_parties_minuscules": "Dans un texte sans aucune majuscule (titres tirés des adresses), les sigles sont cherchés aussi en minuscules, en mots entiers (décision du 17/12/2026).",
     "_candidates_2027": {
-      "_regle": "Liste PROVISOIRE (17/12/2026), non figée. 2017 et 2022 : liste officielle du Conseil constitutionnel. 2027 : candidats déclarés, retenus seulement avec une déclaration officielle vue à la source (site du candidat ou de son parti, compte officiel), cadrage §9 ter. Les listes de franceinfo (37 noms au 03/12/2026) et de Wikipédia (29) servent à trouver, pas à prouver. « Édouard|Philippe|complet » : « Philippe » seul est un prénom courant. La liste officielle du Conseil constitutionnel (au plus tard le 26/03/2027) remplacera ou complétera cette liste selon la décision encore ouverte (journal des décisions). Preuve valable seulement sur le site du parti ou le site de campagne (§9 ter, précisé le 17/12/2026).",
+      "_regle": "Liste PROVISOIRE (17/12/2026), non figée. 2017 et 2022 : liste officielle du Conseil constitutionnel. 2027 : candidats déclarés, retenus seulement avec une déclaration officielle vue à la source (site du candidat ou de son parti, compte officiel), cadrage §9 ter. Les listes de franceinfo (37 noms au 03/12/2026) et de Wikipédia (29) servent à trouver, pas à prouver. « Édouard|Philippe|complet » : « Philippe » seul est un prénom courant. La liste officielle du Conseil constitutionnel (au plus tard le 26/03/2027) remplacera ou complétera cette liste selon la décision encore ouverte (journal des décisions). Preuve valable seulement sur le site du parti ou le site de campagne (§9 ter, précisé le 17/12/2026). Hiérarchie (§9 ter, 17/12/2026) : rang 1 actes officiels, rang 2 site du parti ou de campagne, rang 3 paroles du candidat ; seuil rang 1 ou 2 ; « indices_rang3 » : candidats en attente avec une preuve de rang 3 seulement ; en cas de contradiction, le rang le plus élevé l'emporte.",
       "preuves": {
-        "Arthaud": "nathalie-arthaud.info et lutte-ouvriere.org : « Nathalie Arthaud, candidate à la présidentielle »",
-        "Asselineau": "upr.fr : « Présidentielle 2027 : parrainez François Asselineau » (15/12/2026)",
-        "Attal": "attalpresident.fr : « Pourquoi je suis candidat »",
-        "Batho": "delphinebatho.fr : « Delphine Batho 2027 | Candidate à l'élection présidentielle »",
-        "Dupont-Aignan": "dupontaignan.fr : « Nicolas Dupont-Aignan - Candidat à l'élection présidentielle 2027 ! »",
-        "Glucksmann": "glucks2027.fr : « Raphaël Glucksmann, candidat à l'élection présidentielle de 2027 »",
-        "Kazib": "revolutionpermanente.fr : « Présidentielles : Anasse 2027 … une candidature ouvrière et révolutionnaire »",
-        "Labib": "npa-revolutionnaires.org : communiqué du 17/06/2026 « Présidentielle 2027 : Selma Labib, une candidature ouvrière et révolutionnaire »",
-        "Le Pen": "marinelepen.com, « site officiel de campagne » : pages « Nouvelles nominations au sein de l'équipe de campagne de Marine Le Pen » (14/09/2026 et suivantes)",
-        "Lisnard": "unenouvelleenergie.fr/llms.txt : « le parti de David Lisnard, candidat à l'élection présidentielle de 2027 »",
-        "Markovic": "parti-animaliste.fr : communiqué du 02/10/2026 « Mira Markovic représentera le Parti animaliste à la présidentielle »",
-        "Mélenchon": "melenchon2027.fr : « Mélenchon 2027 : soutenez ma candidature à l'élection présidentielle »",
-        "Philippe": "edouardphilippe.fr/llms.txt : « Site officiel de campagne d'Édouard Philippe, candidat à l'élection présidentielle française de 2027 »",
-        "Polony": "npolony.fr : « Natacha Polony, candidate à l'élection présidentielle »",
-        "Retailleau": "avecretailleau.fr/llms.txt : « Site officiel de campagne de Bruno Retailleau, candidat à l'élection présidentielle française de 2027 »",
-        "Zemmour": "ericzemmour.fr, son site : page « Parrainer le candidat » (appel aux élus pour ses 500 parrainages)",
-        "de Villepin": "lafrancehumaniste.fr/llms.txt, site officiel de son mouvement : « signez en ligne votre promesse de parrainage pour la candidature de Dominique de Villepin à l'élection présidentielle de 2027 »"
+        "Arthaud": {
+          "rang": 2,
+          "preuve": "nathalie-arthaud.info et lutte-ouvriere.org : « Nathalie Arthaud, candidate à la présidentielle »"
+        },
+        "Asselineau": {
+          "rang": 2,
+          "preuve": "upr.fr : « Présidentielle 2027 : parrainez François Asselineau » (15/12/2026)"
+        },
+        "Attal": {
+          "rang": 2,
+          "preuve": "attalpresident.fr : « Pourquoi je suis candidat »"
+        },
+        "Batho": {
+          "rang": 2,
+          "preuve": "delphinebatho.fr : « Delphine Batho 2027 | Candidate à l'élection présidentielle »"
+        },
+        "Dupont-Aignan": {
+          "rang": 2,
+          "preuve": "dupontaignan.fr : « Nicolas Dupont-Aignan - Candidat à l'élection présidentielle 2027 ! »"
+        },
+        "Glucksmann": {
+          "rang": 2,
+          "preuve": "glucks2027.fr : « Raphaël Glucksmann, candidat à l'élection présidentielle de 2027 »"
+        },
+        "Kazib": {
+          "rang": 2,
+          "preuve": "revolutionpermanente.fr : « Présidentielles : Anasse 2027 … une candidature ouvrière et révolutionnaire »"
+        },
+        "Labib": {
+          "rang": 2,
+          "preuve": "npa-revolutionnaires.org : communiqué du 17/06/2026 « Présidentielle 2027 : Selma Labib, une candidature ouvrière et révolutionnaire »"
+        },
+        "Le Pen": {
+          "rang": 2,
+          "preuve": "marinelepen.com, « site officiel de campagne » : pages « Nouvelles nominations au sein de l'équipe de campagne de Marine Le Pen » (14/09/2026 et suivantes)"
+        },
+        "Lisnard": {
+          "rang": 2,
+          "preuve": "unenouvelleenergie.fr/llms.txt : « le parti de David Lisnard, candidat à l'élection présidentielle de 2027 »"
+        },
+        "Markovic": {
+          "rang": 2,
+          "preuve": "parti-animaliste.fr : communiqué du 02/10/2026 « Mira Markovic représentera le Parti animaliste à la présidentielle »"
+        },
+        "Mélenchon": {
+          "rang": 2,
+          "preuve": "melenchon2027.fr : « Mélenchon 2027 : soutenez ma candidature à l'élection présidentielle »"
+        },
+        "Philippe": {
+          "rang": 2,
+          "preuve": "edouardphilippe.fr/llms.txt : « Site officiel de campagne d'Édouard Philippe, candidat à l'élection présidentielle française de 2027 »"
+        },
+        "Polony": {
+          "rang": 2,
+          "preuve": "npolony.fr : « Natacha Polony, candidate à l'élection présidentielle »"
+        },
+        "Retailleau": {
+          "rang": 2,
+          "preuve": "avecretailleau.fr/llms.txt : « Site officiel de campagne de Bruno Retailleau, candidat à l'élection présidentielle française de 2027 »"
+        },
+        "Zemmour": {
+          "rang": 2,
+          "preuve": "ericzemmour.fr, son site : page « Parrainer le candidat » (appel aux élus pour ses 500 parrainages)"
+        },
+        "de Villepin": {
+          "rang": 2,
+          "preuve": "lafrancehumaniste.fr/llms.txt, site officiel de son mouvement : « signez en ligne votre promesse de parrainage pour la candidature de Dominique de Villepin à l'élection présidentielle de 2027 »"
+        }
       },
       "en_attente": {
         "_note": "Déclarés selon franceinfo ou Wikipédia, mais aucune déclaration vue sur une source officielle au 17/12/2026 (site injoignable, sans flux, ou rien trouvé). À revoir. Recherche du 17/12/2026 (sites, plans de site, flux, recherche des sites de partis, chaînes YouTube) : rien trouvé pour ces 16. Beaucoup annoncent leur candidature sur X ou Facebook, que nous ne lisons pas encore ; Roussel : désignation par les adhérents du PCF (3-6/09/2026) rapportée par la presse, pas de texte trouvé sur pcf.fr.",
@@ -207,8 +258,7 @@
           "Fabien Roussel",
           "Serge Tinland",
           "Teddy Riner"
-        ],
-        "riner": "vidéo « Je suis candidat à l'élection présidentielle de 2027 » sur sa chaîne YouTube (09/11/2026) : indice seulement, une vidéo ne suffit pas (§9 ter) ; aucun site de campagne trouvé (teddyriner2027.fr est un domaine parqué)"
+        ]
       },
       "conflits": {
         "Xavier Bertrand": "déclaré selon Wikipédia (intention du 03/02/2024), absent de franceinfo ; le site de son parti Nous France reprend le 07/12/2026 un article « pourquoi Xavier Bertrand attend son heure pour se déclarer » : non déclaré",
@@ -230,8 +280,16 @@
         {
           "date": "2026-12-17",
           "changement": "règle précisée : déclaration sur site de parti ou de campagne seulement ; Teddy Riner repasse en attente (vidéo seulement) ; preuve de Zemmour remplacée par son site"
+        },
+        {
+          "date": "2026-12-17",
+          "changement": "hiérarchie des sources : rang noté pour chaque preuve (16 + Zemmour au rang 2) ; Riner et Roussel en attente avec un indice de rang 3"
         }
-      ]
+      ],
+      "indices_rang3": {
+        "Teddy Riner": "vidéo « Je suis candidat à l'élection présidentielle de 2027 » sur sa chaîne YouTube (09/11/2026)",
+        "Fabien Roussel": "annonce de sa candidature sur TF1 le 06/09/2026, après le vote des adhérents du PCF (3-6/09/2026), rapportée par la presse"
+      }
     }
   },
   "stopwords": [
