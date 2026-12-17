@@ -51,10 +51,11 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 | Étape | État |
 |---|---|
 | Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon (V0.1) |
-| Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit et testé sur données fictives |
-| Collecte presse GDELT | écrite ; F1 2017 collectée (essai exploratoire) |
-| Collecte RSS 2027 | en rodage depuis le 17/12/2026 ; règles de collecte à figer avant le 03/01/2027 |
-| Consultations Wikipédia | collecte écrite ; 2017 et 2022 en cours |
+| Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit ; tests automatiques sur données fictives, collectes réelles en cours (lignes suivantes) ; aucune analyse avant le gel du protocole |
+| Collecte presse GDELT | 2017, premier tiers (08/01 → 08/03/2017) collecté : 5 754 fichiers lus (95 Go), **1 533 758 articles en français** gardés ; suite de 2017 puis 2022 à venir |
+| Collecte presse RSS 2027 | en continu depuis le 17/12/2026, toutes les 10 minutes : **2 573 éléments de 33 médias** le premier soir (dont 400 pages antérieures à la collecte) ; règles à figer avant le 03/01/2027 |
+| Sites des candidats et des partis 2027 | en continu depuis le 17/12/2026 : **34 sources, 2 587 éléments** le premier soir (dont 1 913 pages antérieures) ; preuves dans le [registre](docs/registre_preuves.md) |
+| Consultations Wikipédia | 2017 collecté : **44 pages, 209 jours, 9 196 relevés quotidiens** ; 2022 en cours |
 | Module X | à écrire (V0.3), après le test de l'API |
 | Article de méthode | à la publication de V0.2, avec l'empreinte du protocole |
 | Premiers résultats | 2017 et 2022 d'abord, puis 2027 |
@@ -134,7 +135,7 @@ Voir [CITATION.cff](CITATION.cff) (bouton « Cite this repository » de GitHub).
 - **Near-zero cost, standard library only.** Python 3.10+, no dependencies. Sources: GDELT GKG 2.1 (press, all three elections), RSS feeds and Google News sitemaps (press, 2027), candidates' and parties' websites, Wikimedia pageviews, public statements from vie-publique.fr; X and YouTube come later. No access refusal is ever circumvented, and no copyrighted text is republished.
 - **Safety by default.** A whitelist hook blocks any file outside expected locations, any file over 1 MB, any e-mail or IP address and any secret, locally and again in CI.
 
-Status: design phase (V0.1). Collection rules are to be frozen before 3 January 2027; first results cover 2017 and 2022. Run the tests with `python -m unittest discover -s tests -t .`.
+Status: design phase (V0.1), with real data already being collected: 1.5 million French-language press articles for early 2017 (GDELT), continuous 2027 collection of 33 media and 34 political websites every 10 minutes, and daily Wikipedia pageviews for 44 pages in 2017. No analysis is run before the protocol is frozen. Collection rules are to be frozen before 3 January 2027; first results cover 2017 and 2022. Run the tests with `python -m unittest discover -s tests -t .`.
 
 ## Licences
 
