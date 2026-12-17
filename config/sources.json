@@ -298,5 +298,89 @@
       "url": "url",
       "speakers": "intervenants"
     }
+  },
+  "wikipedia": {
+    "_note": "Consultations quotidiennes des pages Wikipédia en français (API officielle de Wikimedia, gratuite, sans compte), groupe « public » : mesure d'attention, pas d'opinion. Même règle pour tous : page « Prénom Nom » de chaque candidat (liste de lexicons.json), page de chaque parti, une page par thème, page de l'élection. Consultations de la page et de tous ses renvois additionnées (une page renommée garde ses anciennes consultations sous l'ancien titre). Agent « user » : robots déclarés exclus. Brouillon du 17/12/2026 : liste des pages de thème à valider avant le gel.",
+    "projet": "fr.wikipedia.org",
+    "agent": "user",
+    "jours_avant_F1": 90,
+    "pages": {
+      "partis": [
+        "Renaissance (parti)",
+        "Rassemblement national",
+        "Les Républicains",
+        "La France insoumise",
+        "Parti socialiste (France)",
+        "Les Écologistes",
+        "Parti communiste français",
+        "Reconquête (parti politique)",
+        "Debout la France",
+        "Lutte ouvrière",
+        "Nouveau Parti anticapitaliste",
+        "Résistons",
+        "Union populaire républicaine (2007)",
+        "Solidarité et progrès"
+      ],
+      "_themes": "Une ou deux pages générales par thème, identiques pour les trois élections. Thème 0 sans page. Thème 15 : la page de l'élection elle-même (« election »). Thème 17 : « Guerre » est très général ; les guerres précises (Ukraine 2022) changent d'une élection à l'autre et ne peuvent pas servir de mesure commune.",
+      "themes": {
+        "1": [
+          "Pouvoir d'achat"
+        ],
+        "2": [
+          "Chômage en France",
+          "Revenu de base"
+        ],
+        "3": [
+          "Retraite en France"
+        ],
+        "4": [
+          "Dette publique de la France"
+        ],
+        "5": [
+          "Économie de la France"
+        ],
+        "6": [
+          "Immigration en France"
+        ],
+        "7": [
+          "Délinquance en France"
+        ],
+        "8": [
+          "Laïcité en France"
+        ],
+        "9": [
+          "Système de santé français"
+        ],
+        "10": [
+          "Système éducatif en France"
+        ],
+        "11": [
+          "Changement climatique"
+        ],
+        "12": [
+          "Union européenne"
+        ],
+        "13": [
+          "Constitution de la Cinquième République française"
+        ],
+        "14": [
+          "Marché immobilier français"
+        ],
+        "16": [
+          "Énergie en France"
+        ],
+        "17": [
+          "Guerre"
+        ],
+        "18": [
+          "Emploi fictif"
+        ]
+      },
+      "election": {
+        "2017": "Élection présidentielle française de 2017",
+        "2022": "Élection présidentielle française de 2022",
+        "2027": "Élection présidentielle française de 2027"
+      }
+    }
   }
 }

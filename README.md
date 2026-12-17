@@ -49,6 +49,8 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 | Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon (V0.1) |
 | Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit et testé sur données fictives |
 | Collecte presse GDELT | écrite ; F1 2017 collectée (essai exploratoire) |
+| Collecte RSS 2027 | en rodage depuis le 17/12/2026 ; règles de collecte à figer avant le 03/01/2027 |
+| Consultations Wikipédia | collecte écrite ; 2017 et 2022 en cours |
 | Module X | à écrire (V0.3), après le test de l'API |
 | Article de méthode | à la publication de V0.2, avec l'empreinte du protocole |
 | Premiers résultats | 2017 et 2022 d'abord, puis 2027 |
@@ -57,8 +59,9 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 
 | Module | Données | Ce qui est stocké |
 |---|---|---|
-| `sources/gdelt.py` | fichiers bruts GDELT GKG 2.1 (2017, 2022, 2027) | lien, média, date, titre, thèmes et ton GDELT ; jamais le texte de l'article |
-| `sources/rss.py` | flux RSS/Atom des médias (2027) | titre, résumé tronqué, date, lien |
+| `sources/gdelt.py`, `collecte_gdelt.py` | fichiers bruts GDELT GKG 2.1 (2017, 2022, 2027), articles en français | lien, média, date, titre tiré de l'adresse, thèmes et ton GDELT, comptages de mots par dictionnaire calculés par GDELT sur le texte entier ; jamais le texte de l'article |
+| `sources/rss.py`, `collecte_rss.py` | 43 flux RSS de 33 médias (2027), interrogés toutes les 10 minutes depuis le VPS | titre, résumé tronqué, date, lien |
+| `collecte_wikipedia.py` | consultations quotidiennes des pages Wikipédia en français (API officielle de Wikimedia) : candidats, partis, thèmes, élection | nombre de consultations par jour et par page, renvois compris |
 | `sources/statements.py` | débats, programmes, discours publics | texte intégral des déclarations publiques ; titres pour vie-publique |
 | `sources/x_posts.py` | à venir | identifiant de compte remplacé par une empreinte à clé secrète |
 
