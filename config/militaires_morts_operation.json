@@ -1,6 +1,7 @@
 {
-  "_note": "Militaires français morts en opération extérieure (décision de l'utilisateur du 17/12/2026, journal n° 31). Chaque décès ne compte qu'avec une preuve de rang 2 ou mieux (cadrage §9 ter). Les sources officielles repérées refusent l'accès automatique (ministère des Armées « In Memoriam » : JavaScript et cookies obligatoires ; Élysée : 403) ; aucune n'a donc encore été lue. Les nombres ci-dessous viennent de Wikipédia (hors rang) : ils servent à savoir quoi vérifier, jamais à prouver.",
-  "point_de_depart_hors_rang": {
+  "_note": "Militaires français morts en opération extérieure, donnée de contexte. **Source principale : Wikipédia (hors rang), par décision de l'utilisateur du 17/12/2026 (journal n° 32), exception déclarée dans docs/hierarchie_sources.md et ouverte à la contestation.** Raison : les sources officielles refusent l'accès automatique (ministère des Armées « In Memoriam » : JavaScript et cookies ; Élysée : 403) et le projet ne contourne pas un refus. La révision lue est figée pour que le chiffre soit reproductible.",
+  "deces": [],
+  "source_principale": {
     "source": "https://fr.wikipedia.org/wiki/Pertes_militaires_fran%C3%A7aises_en_op%C3%A9rations_ext%C3%A9rieures_depuis_1963",
     "revision": 240625460,
     "lu_le": "2026-12-17",
@@ -22,7 +23,10 @@
       "seule référence : la page In Memoriam de l'armée de Terre, qui ne couvre peut-être pas la Marine, l'armée de l'Air et de l'Espace ni les services",
       "incohérence interne : 2022 vaut 2 dans le tableau et 1 dans l'histogramme ; l'histogramme s'arrête en 2022",
       "aucun nom ni date de décès : impossible de placer les décès dans les fenêtres de campagne"
-    ]
+    ],
+    "rang": "hors rang (exception déclarée, journal n° 32)",
+    "choix_2022": "2 (valeur du tableau, qui cite sa source ; l'histogramme indique 1)",
+    "revision_url": "https://fr.wikipedia.org/w/index.php?oldid=240625460"
   },
   "sources_officielles_a_lire": [
     {
@@ -38,5 +42,5 @@
       "acces": "pages lisibles, bases chargées par JavaScript"
     }
   ],
-  "deces": []
+  "_deces": "Liste détaillée (date, opération) : à constituer si l'analyse a besoin de placer les décès dans les fenêtres de campagne ; même exception, même révision figée."
 }

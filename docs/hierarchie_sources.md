@@ -24,6 +24,16 @@ Elle répond à une seule question : **quelle source suffit pour tenir un fait p
 5. **Trace.** Chaque preuve est notée avec son rang, son lien et sa date. Le passé n'est pas réécrit : un changement est une nouvelle entrée datée.
 6. **Même règle pour tous.** Aucune exception pour un candidat, un parti ou un camp.
 
+## Exceptions déclarées
+
+Une exception à la règle n'est admise que si elle est **décidée, motivée, publiée ici et ouverte à la contestation**. Elle vaut pour un usage précis, jamais pour une déclaration de candidature ou de soutien.
+
+| Donnée | Source utilisée | Rang | Pourquoi l'exception | Limites connues | Décision |
+|---|---|---|---|---|---|
+| Militaires français morts en opération extérieure (donnée de contexte) | Wikipédia, page « Pertes militaires françaises en opérations extérieures depuis 1963 », révision 240625460 du 17/12/2026 | hors rang | les sources officielles (ministère des Armées, Élysée) refusent l'accès automatique, et le projet ne contourne pas un refus ; donnée de contexte seulement | section signalée « à sourcer » ; une seule référence (armée de Terre) ; 2022 vaut 2 dans le tableau et 1 dans l'histogramme (le tableau, sourcé, est retenu) ; comptes annuels sans dates | journal n° 32 |
+
+**Vous pensez que cette hypothèse est fausse ?** Vous êtes le bienvenu : ouvrez une *issue* avec le modèle « Hiérarchie des sources : débat », ou apportez la liste officielle avec le modèle « Preuve ».
+
 ## Contester ou améliorer
 
 La hiérarchie est faite pour être discutée en public, sur GitHub :
@@ -43,3 +53,4 @@ Comment c'est tranché :
 | Version | Date | Changement |
 |---|---|---|
 | 1 | 17/12/2026 | Création : trois rangs plus « hors rang », seuil au rang 2, rang le plus élevé l'emporte |
+| 1.1 | 17/12/2026 | Section « Exceptions déclarées » ; première exception : Wikipédia pour les militaires morts en opération |
