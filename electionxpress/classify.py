@@ -12,14 +12,17 @@ import re
 import sqlite3
 
 from . import db
-from .text import Masker, contains_term, fold, tokens
+from .text import TOKEN_CANDIDAT, Masker, contains_term, fold, tokens
 
 METHOD = "lexique"
 
 
-def is_corpus_a(folded: str, lexicons: dict) -> bool:
+def is_corpus_a(folded: str, lexicons: dict, source_id: str | None = None) -> bool:
     # Les termes conditionnels (candidat, sondage...) ne comptent qu'avec un terme électoral :
     # ils n'ajoutent donc rien à la règle « au moins un terme électoral ».
+    # Presse : un article qui cite un candidat officiel entre aussi (même règle pour tous).
+    if source_id in lexicons.get("corpus_a_candidat_cite_sources", []) and TOKEN_CANDIDAT in folded:
+        return True
     return any(contains_term(folded, t) for t in lexicons["corpus_a_terms"])
 
 
@@ -57,7 +60,7 @@ def classify_all(conn: sqlite3.Connection, bundle: dict, config_sha: str) -> dic
     lex, themes = bundle["lexicons"], bundle["themes"]
     maskers: dict[str | None, Masker] = {}
     rows = conn.execute(
-        """SELECT d.doc_id, d.election, d.title, d.body FROM documents d
+        """SELECT d.doc_id, d.source_id, d.election, d.title, d.body FROM documents d
            WHERE d.text_kind != 'none' AND NOT EXISTS (
                SELECT 1 FROM classifications c
                WHERE c.doc_id = d.doc_id AND c.config_sha256 = ? AND c.method = ?)""",
@@ -72,7 +75,7 @@ def classify_all(conn: sqlite3.Connection, bundle: dict, config_sha: str) -> dic
             """INSERT INTO classifications
                (doc_id, config_sha256, method, corpus_a, theme_main, theme_secondary, nuance_per_1000, created_at)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (r["doc_id"], config_sha, METHOD, int(is_corpus_a(masked, lex)), main, second,
+            (r["doc_id"], config_sha, METHOD, int(is_corpus_a(masked, lex, r["source_id"])), main, second,
              nuance_per_1000(masked, lex), now),
         )
     conn.commit()

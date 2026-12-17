@@ -27,11 +27,11 @@ import statistics
 from collections import defaultdict
 
 from . import db
-from .text import TOKEN_CAMPAGNE, TOKEN_CANDIDAT, TOKEN_PARTI, Masker, tokens
+from .text import TOKEN_CAMPAGNE, TOKEN_CANDIDAT, TOKEN_PARTI, TOKEN_PERSONNALITE, Masker, tokens
 from .windows import compute_windows
 
-_MASK_TOKENS = {TOKEN_CANDIDAT.lower(), TOKEN_PARTI.lower(), TOKEN_CAMPAGNE.lower(),
-                TOKEN_CANDIDAT, TOKEN_PARTI, TOKEN_CAMPAGNE}
+_MASK_TOKENS = {TOKEN_CANDIDAT.lower(), TOKEN_PARTI.lower(), TOKEN_CAMPAGNE.lower(), TOKEN_PERSONNALITE.lower(),
+                TOKEN_CANDIDAT, TOKEN_PARTI, TOKEN_CAMPAGNE, TOKEN_PERSONNALITE}
 
 
 def ngrams(words: list[str], nmin: int, nmax: int, stop: set[str]) -> set[str]:

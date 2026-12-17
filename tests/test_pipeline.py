@@ -66,7 +66,20 @@ class IngestClassifyTest(unittest.TestCase):
         self.assertEqual(pick("les profits de totalenergies et le prix du petrole"), 16)
         self.assertEqual(pick("la guerre en ukraine et la russie"), 17)
         self.assertEqual(pick("gaza, israel et la palestine"), 17)
+        self.assertEqual(pick("le parquet national financier ouvre une enquete preliminaire sur des emplois fictifs"), 18)
+        self.assertEqual(pick("le revenu universel en debat"), 2)
         self.assertNotEqual(pick("au total, les meetings se multiplient"), 16)  # « total » seul ne compte pas
+
+    def test_press_corpus_a_includes_candidate_mentions(self):
+        from electionxpress.classify import is_corpus_a
+        from electionxpress.text import Masker
+        b = config.load_bundle(temp_config())
+        m = Masker(b["lexicons"], "2017")
+        t = m.mask("hamon veut taxer les robots")
+        self.assertTrue(is_corpus_a(t, b["lexicons"], "gdelt"))
+        self.assertTrue(is_corpus_a(t, b["lexicons"], "rss"))
+        self.assertFalse(is_corpus_a(t, b["lexicons"], "x"))  # autres sources : mot électoral exigé
+        self.assertFalse(is_corpus_a(m.mask("valls veut taxer les robots"), b["lexicons"], "gdelt"))
 
     def test_corpus_a(self):
         lex = self.bundle["lexicons"]

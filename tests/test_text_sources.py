@@ -32,8 +32,29 @@ class MaskingTest(unittest.TestCase):
     def test_acronyms_case_sensitive(self):
         m = Masker(self.lex, "2022")
         self.assertIn(TOKEN_PARTI, m.mask("Le PS et LFI"))
-        self.assertEqual(m.mask("les ps du texte"), "les ps du texte")
+        self.assertEqual(m.mask("Les ps du texte"), "les ps du texte")  # texte avec majuscules : sigle exigé
         self.assertIn(TOKEN_PARTI, m.mask("le Rassemblement national"))
+
+    def test_acronyms_in_lowercase_titles(self):
+        # Titre tiré d'une adresse, tout en minuscules : les sigles sont cherchés en minuscules aussi.
+        m = Masker(self.lex, "2017")
+        self.assertEqual(m.mask("le fn et le ps face au vote"), f"le {TOKEN_PARTI} et le {TOKEN_PARTI} face au vote")
+
+    def test_other_figures_masked_identically(self):
+        from electionxpress.text import TOKEN_PERSONNALITE
+        for year in ("2017", "2022"):
+            m = Masker(self.lex, year)
+            for c in self.lex["masking"]["other_figures"][year]:
+                parts = c.split("|")
+                self.assertEqual(m.mask(f"vote {parts[0]} {parts[1]} vote"), f"vote {TOKEN_PERSONNALITE} vote", c)
+                alone = m.mask(f"vote {parts[1]} vote")
+                if len(parts) > 2:
+                    self.assertNotIn(TOKEN_PERSONNALITE, alone, c)  # nom seul = mot courant, non masqué
+                else:
+                    self.assertEqual(alone, f"vote {TOKEN_PERSONNALITE} vote", c)
+        m = Masker(self.lex, "2017")
+        self.assertEqual(m.mask("le poisson du jour"), "le poisson du jour")
+        self.assertEqual(m.mask("Jadot et Hamon"), f"{TOKEN_PERSONNALITE} et {TOKEN_CANDIDAT}")
 
     def test_tokens(self):
         self.assertEqual(tokens(fold("L'entre-deux-tours, c'est l'été")), ["l'entre-deux-tours", "c'est", "l'ete"])
@@ -63,6 +84,10 @@ class GdeltTest(unittest.TestCase):
         self.assertEqual(d.annotations["gdelt_tone"], "-2.5")
         self.assertEqual(d.text_kind, "title")
         self.assertIsNone(d.body)  # jamais de texte d'article
+
+    def test_url_entities_removed(self):
+        self.assertEqual(gdelt.url_words("https://x.fr/2017/02/frederic-fan-quand-on-le-connait-on-l-039-aime-123.html")[-2:],
+                         ["on", "l'aime"])
 
     def test_short_url_is_not_analysed(self):
         docs = list(gdelt.read_gkg([write_gkg(self.tmp / "x.gkg.csv", self.rows)], self.cfg))

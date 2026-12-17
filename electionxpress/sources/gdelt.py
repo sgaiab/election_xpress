@@ -41,6 +41,8 @@ csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 _ELIDED = {"l", "d", "j", "n", "s", "c", "m", "t", "qu", "jusqu", "lorsqu", "puisqu"}
 _EXT = re.compile(r"\.(s?html?|php|aspx?|jsp|cms)$", re.I)
 _WORDISH = re.compile(r"^(?:[a-z]+|\d{1,4})$")
+# Restes d'apostrophes ou de guillemets codés dans les adresses (« l-039-aime » -> « l'aime »).
+_ENTITIES = {"039", "39", "8217", "rsquo", "lsquo", "quot", "amp", "x27", "laquo", "raquo"}
 
 
 def url_words(url: str) -> list[str]:
@@ -55,7 +57,7 @@ def url_words(url: str) -> list[str]:
     best: list[str] = []
     for seg in path.split("/"):
         seg = _EXT.sub("", seg)
-        words = [w for w in re.split(r"[-_+]", seg) if w and _WORDISH.match(w)]
+        words = [w for w in re.split(r"[-_+]", seg) if w and w not in _ENTITIES and _WORDISH.match(w)]
         letters = [w for w in words if w.isalpha()]
         if len(letters) >= 2 and len(letters) > len([x for x in best if x.isalpha()]):
             best = words

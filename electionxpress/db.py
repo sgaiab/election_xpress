@@ -62,8 +62,8 @@ CREATE TABLE IF NOT EXISTS classifications (
     config_sha256   TEXT NOT NULL REFERENCES config_versions (sha256),
     method          TEXT NOT NULL,          -- 'lexique' (témoin), plus tard 'ia-<modèle>', 'humain'
     corpus_a        INTEGER NOT NULL CHECK (corpus_a IN (0, 1)),
-    theme_main      INTEGER NOT NULL CHECK (theme_main BETWEEN 0 AND 17),
-    theme_secondary INTEGER CHECK (theme_secondary BETWEEN 1 AND 17),
+    theme_main      INTEGER NOT NULL CHECK (theme_main BETWEEN 0 AND 18),
+    theme_secondary INTEGER CHECK (theme_secondary BETWEEN 1 AND 18),
     emotion         TEXT CHECK (emotion IN ('colere', 'peur', 'moquerie', 'espoir', 'neutre')),
     aggressiveness  INTEGER CHECK (aggressiveness BETWEEN 0 AND 2),
     arg_form        TEXT CHECK (arg_form IN ('P0', 'P1', 'P2', 'I')),
