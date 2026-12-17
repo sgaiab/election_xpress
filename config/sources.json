@@ -69,7 +69,7 @@
   "rss": {
     "_note": "Collecte 2027 (V0.1-collecte). Même liste de médias que GDELT (gdelt.french_domains). Règle identique pour tous : le flux général de chaque média (« une » : à la une ou toutes les actualités) et, s'il existe, son flux « politique ». On ne stocke que titre, résumé tronqué, date, lien. Adresses vérifiées le 17/12/2026 (réponse 200 et éléments datés). tf1info.fr couvre aussi lci.fr (même flux). Interrogation toutes les 10 minutes.",
     "summary_max_chars": 600,
-    "_sans_flux": "Médias de la liste sans flux utilisable au 17/12/2026 : lesechos.fr (403), lepoint.fr (403), marianne.net (403), rtl.fr (404), sudouest.fr (403), lavoixdunord.fr (403), laprovence.com (404). Une réponse 403 signifie que le site refuse l'accès automatisé : on ne la contourne pas. À rechercher avant le gel ; sinon, absence signalée comme limite (ces médias restent couverts par GDELT).",
+    "_sans_flux": "Médias de la liste sans flux RSS utilisable au 17/12/2026. Remplacés par leur plan de site « Google Actualités », déclaré dans leur robots.txt (titre et date de publication fournis par le média ; équivalent du flux « une ») : rtl.fr, laprovence.com. Refusent tout accès automatisé (403, ou boucle de redirection), y compris à robots.txt ou au plan de site : lesechos.fr, lepoint.fr, marianne.net, sudouest.fr, lavoixdunord.fr. Une réponse 403 signifie que le site refuse l'accès automatisé : on ne la contourne pas. Absence signalée comme limite ; ces médias restent couverts par GDELT.",
     "intervalle_minutes": 10,
     "flux": [
       {
@@ -286,6 +286,18 @@
         "media": "slate.fr",
         "type": "une",
         "url": "https://www.slate.fr/rss.xml"
+      },
+      {
+        "media": "rtl.fr",
+        "type": "une",
+        "format": "sitemap",
+        "url": "https://www.rtl.fr/sitemap-news.xml"
+      },
+      {
+        "media": "laprovence.com",
+        "type": "une",
+        "format": "sitemap",
+        "url": "https://www.laprovence.com/googlenews.xml"
       }
     ]
   },

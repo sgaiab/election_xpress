@@ -15,7 +15,8 @@ brute n'est pas gardée (trop volumineuse à cette fréquence) : l'empreinte pro
 Plans de site (« format »: « sitemap ») : pour les sites de candidats et de partis sans flux RSS, on
 lit le plan du site (sitemap.xml) qu'ils publient pour les robots, jamais les pages. Titre tiré de
 l'adresse (même règle que GDELT), date = « lastmod » du plan s'il y en a une, sinon heure de la
-première collecte. Au tout premier relevé d'un plan, toutes les pages déjà présentes sont marquées
+première collecte. Plans « Google Actualités » (médias) : titre et date de publication donnés par le
+plan lui-même. Au tout premier relevé d'un plan, toutes les pages déjà présentes sont marquées
 « anterieur_collecte » : leur date de première collecte ne dit rien de leur date de publication, elles
 ne servent à aucune datation. « filtre » (facultatif) ne garde que les adresses qui contiennent ce
 texte (par exemple « /actualites/ ») ; « intervalle_minutes » (facultatif) espace les relevés d'un
@@ -93,7 +94,8 @@ def _sitemap_items(data: bytes, f: dict) -> list[dict]:
     if kind != "urlset":
         raise ValueError("index de plans : indiquer dans la configuration le plan qui liste les pages")
     filt = f.get("filtre")
-    return [{"link": e["loc"], "title": " ".join(url_words(e["loc"])), "date": e["lastmod"]}
+    return [{"link": e["loc"], "title": e["titre"] or " ".join(url_words(e["loc"])),
+             "date": e["publication"] or e["lastmod"], "_titre_source": "plan" if e["titre"] else "adresse"}
             for e in entries if not filt or filt in e["loc"]]
 
 
@@ -178,7 +180,7 @@ def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=Non
             }
             if is_sitemap:
                 row["format"] = "sitemap"
-                row["titre_source"] = "adresse"
+                row["titre_source"] = it.get("_titre_source", "adresse")
                 if first_sitemap_read:
                     row["anterieur_collecte"] = True
             for k in ("candidat", "organisation"):

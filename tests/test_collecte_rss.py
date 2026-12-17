@@ -127,3 +127,20 @@ class RepairTest(unittest.TestCase):
         items = cr._read_items(bad, {"url": "u"}, rec)
         self.assertEqual(len(items), 2)
         self.assertIn("préfixes", rec["avertissement"])
+
+
+NEWS = """<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+ xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+<url><loc>https://media.fr/actu/article-123</loc><news:news><news:publication><news:name>M</news:name><news:language>fr</news:language></news:publication>
+<news:publication_date>2026-12-17T20:31:00+01:00</news:publication_date><news:title>Le vrai titre, avec ponctuation</news:title></news:news></url>
+</urlset>""".encode()
+
+
+class NewsSitemapTest(unittest.TestCase):
+    def test_news_title_and_publication_date_are_used(self):
+        rec = {}
+        items = cr._read_items(NEWS, {"url": "u", "format": "sitemap"}, rec)
+        self.assertEqual(items[0]["title"], "Le vrai titre, avec ponctuation")
+        self.assertEqual(items[0]["date"], "2026-12-17T20:31:00+01:00")
+        self.assertEqual(items[0]["_titre_source"], "plan")
+        self.assertIsNotNone(rss._parse_date(items[0]["date"]))

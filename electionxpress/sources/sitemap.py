@@ -10,12 +10,15 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 
 _NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+_NEWS = "{http://www.google.com/schemas/sitemap-news/0.9}"
 
 
 def parse_sitemap(data: bytes | str) -> tuple[str, list[dict]]:
     """Renvoie (genre, entrées) ; genre « urlset » (pages) ou « sitemapindex » (liste d'autres plans).
 
-    Chaque entrée : {"loc": adresse, "lastmod": date ou ""}.
+    Chaque entrée : {"loc": adresse, "lastmod": date ou "", "titre": "", "publication": ""}.
+    Plans « Google Actualités » (extension news) : « titre » et « publication » viennent de
+    <news:title> et <news:publication_date>, renseignés par le média lui-même.
     """
     root = ET.fromstring(data)
     tag = root.tag.replace(_NS, "")
@@ -26,5 +29,7 @@ def parse_sitemap(data: bytes | str) -> tuple[str, list[dict]]:
     for e in root.iter(f"{_NS}{child}"):
         loc = (e.findtext(f"{_NS}loc") or "").strip()
         if loc:
-            out.append({"loc": loc, "lastmod": (e.findtext(f"{_NS}lastmod") or "").strip()})
+            out.append({"loc": loc, "lastmod": (e.findtext(f"{_NS}lastmod") or "").strip(),
+                        "titre": (e.findtext(f"{_NEWS}news/{_NEWS}title") or "").strip(),
+                        "publication": (e.findtext(f"{_NEWS}news/{_NEWS}publication_date") or "").strip()})
     return tag, out

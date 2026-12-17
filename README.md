@@ -60,7 +60,7 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 | Module | Données | Ce qui est stocké |
 |---|---|---|
 | `sources/gdelt.py`, `collecte_gdelt.py` | fichiers bruts GDELT GKG 2.1 (2017, 2022, 2027), articles en français | lien, média, date, titre tiré de l'adresse, thèmes et ton GDELT, comptages de mots par dictionnaire calculés par GDELT sur le texte entier ; jamais le texte de l'article |
-| `sources/rss.py`, `collecte_rss.py` | 43 flux RSS de 33 médias (2027), interrogés toutes les 10 minutes depuis le VPS | titre, résumé tronqué, date, lien |
+| `sources/rss.py`, `collecte_rss.py` | 43 flux RSS de 33 médias, plus les plans de site « Google Actualités » de RTL et La Provence (2027), interrogés toutes les 10 minutes depuis le VPS ; sites des candidats et partis (34 sources, usage descriptif) | titre, résumé tronqué, date, lien |
 | `collecte_wikipedia.py` | consultations quotidiennes des pages Wikipédia en français (API officielle de Wikimedia) : candidats, partis, thèmes, élection | nombre de consultations par jour et par page, renvois compris |
 | `sources/statements.py` | débats, programmes, discours publics | texte intégral des déclarations publiques ; titres pour vie-publique |
 | `sources/x_posts.py` | à venir | identifiant de compte remplacé par une empreinte à clé secrète |
