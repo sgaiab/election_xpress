@@ -194,3 +194,7 @@ Règle appliquée : un parti soutien n'entre qu'avec une preuve **sur son propre
 | Polony | MRC, Refondation républicaine | site du MRC sans recherche possible ; site de RR injoignable (communiqué du 05/11/2026 cité par Wikipédia, non vu) | en attente |
 
 Total collecté : 34 sources (10 sites de candidats, 18 partis de candidats, 6 partis soutiens). Essai : 34 lues, 0 échec.
+
+## Liste provisoire des candidats 2027 (17/12/2026)
+
+Écrite dans `config/lexicons.json` (`masking.candidates.2027` et `masking._candidates_2027`), non figée : 16 candidats avec preuve officielle notée, 19 en attente, 3 conflits, retraits. Franceinfo (37 noms au 03/12/2026) et Wikipédia (29) servent à trouver, pas à prouver. Point notable : Xavier Bertrand, « déclaré » selon Wikipédia, est présenté par le site de son propre parti comme attendant son heure pour se déclarer.

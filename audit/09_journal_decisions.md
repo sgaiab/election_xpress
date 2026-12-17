@@ -36,6 +36,7 @@ Lignes reconstituées le 17/12/2026 à partir du cadrage, de l'historique git et
 | 20 | 17/12/2026 | décision | utilisateur, sur proposition de Claude | Aucun contournement d'un refus d'accès, ni directement ni par un intermédiaire (lecteur de flux, service qui fabrique des flux, agrégateur) ; seule voie, l'autorisation écrite | règles propres et vérifiables ; exception de fouille de textes et opposition des ayants droit | lecteur de flux pour Les Échos, Le Point, Marianne, Sud Ouest, La Voix du Nord | cadrage §10, `b1b6c09` |
 | 21 | 17/12/2026 | décision | utilisateur, sur proposition de Claude | GDELT base presse des trois élections ; RSS complément 2027 (35 médias sur 40) ; analyse RSS restreinte aux 35 médias ou couverture publiée | aucun média ne doit peser moins sans que ce soit dit | — | cadrage §13, `2745474` |
 | 22 | 17/12/2026 | décision | utilisateur | Transparence totale des décisions, distinguées des essais ; ce journal | permettre à tout contradicteur de suivre chaque choix | — | cadrage §9 bis, point 8 |
+| 23 | 17/12/2026 | Claude, brouillon | Claude | Liste provisoire des candidats 2027 (`config/lexicons.json`) : 16 candidats dont la déclaration est vue sur une source officielle, preuve notée pour chacun ; 19 en attente de preuve ; 3 conflits (Bertrand, que son propre parti dit non encore déclaré ; Cazeneuve ; Lassalle) ; candidats battus à la primaire « Choisir 2027 » masqués comme personnalités | application du §9 ter ; franceinfo (37) et Wikipédia (29) ne concordent pas | prendre la liste d'un média ou de Wikipédia telle quelle | `config/lexicons.json` ; à valider par l'utilisateur |
 
 ## Décisions ouvertes
 
@@ -43,3 +44,5 @@ Lignes reconstituées le 17/12/2026 à partir du cadrage, de l'historique git et
 - Analyse RSS de 2027 : restreinte aux 35 médias ou couverture publiée (n° 21), à choisir avant le gel V0.2.
 - Liste des pages Wikipédia par thème (brouillon de Claude dans `config/sources.json`), à valider avant le gel.
 - Thème 18 et ajouts au thème 2 (n° 9), à valider avant le gel V0.2.
+- Liste provisoire des candidats 2027 (n° 23), à valider ; les 19 en attente à revoir avant le 03/01/2027.
+- Candidats déclarés puis retirés hors primaire (Autain, Ruffin, Tondelier…) : masqués comme personnalités ou non.

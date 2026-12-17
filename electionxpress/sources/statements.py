@@ -64,7 +64,9 @@ def _fold(s: str) -> str:
 
 def read_vie_publique(path: Path | str, sources_cfg: dict, lexicons: dict, election: str) -> Iterator[Document]:
     fields = sources_cfg["statements"]["vie_publique_fields"]
-    surnames = [_fold(c.split("|")[-1]) for c in lexicons["masking"]["candidates"].get(election, [])]
+    # Nom seul, ou « Prénom Nom » quand le nom seul est un mot courant (format « Prénom|Nom|complet »).
+    surnames = [_fold(f"{p[0]} {p[1]}" if p[2:] == ["complet"] else p[1])
+                for p in (c.split("|") for c in lexicons["masking"]["candidates"].get(election, []))]
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     records = data if isinstance(data, list) else next(v for v in data.values() if isinstance(v, list))
     for rec in records:

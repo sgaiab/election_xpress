@@ -77,7 +77,24 @@
         "Philippe|Poutou",
         "Nathalie|Arthaud"
       ],
-      "2027": []
+      "2027": [
+        "Nathalie|Arthaud",
+        "François|Asselineau",
+        "Gabriel|Attal",
+        "Delphine|Batho",
+        "Nicolas|Dupont-Aignan",
+        "Raphaël|Glucksmann",
+        "Anasse|Kazib",
+        "Selma|Labib",
+        "Marine|Le Pen",
+        "David|Lisnard",
+        "Mira|Markovic",
+        "Jean-Luc|Mélenchon",
+        "Édouard|Philippe|complet",
+        "Natacha|Polony",
+        "Bruno|Retailleau",
+        "Éric|Zemmour"
+      ]
     },
     "parties": [
       "En Marche",
@@ -110,7 +127,7 @@
       "DLF"
     ],
     "campaign_hashtags": [],
-    "_other_figures": "Personnalités qui ne sont pas candidates officielles mais ont été candidates à une primaire ou à un vote de désignation organisé par un parti pour l'élection (décision du 17/12/2026). Masquées par [PERSONNALITE], même règle pour toutes les élections ; un candidat officiel reste masqué par [CANDIDAT]. Format « Prénom|Nom » ; « Prénom|Nom|complet » : nom masqué seulement avec le prénom, parce que le nom seul est un mot courant ou un autre nom connu.",
+    "_other_figures": "Personnalités qui ne sont pas candidates officielles mais ont été candidates à une primaire ou à un vote de désignation organisé par un parti pour l'élection (décision du 17/12/2026). Masquées par [PERSONNALITE], même règle pour toutes les élections ; un candidat officiel reste masqué par [CANDIDAT]. Format « Prénom|Nom » ; « Prénom|Nom|complet » : nom masqué seulement avec le prénom, parce que le nom seul est un mot courant ou un autre nom connu. 2027 : candidats battus à la primaire « Choisir 2027 » (11/10/2026). Les candidats déclarés puis retirés hors primaire (Autain, Ruffin, Tondelier…) n'y sont pas : décision ouverte.",
     "other_figures": {
       "2017": [
         "Alain|Juppé",
@@ -139,9 +156,66 @@
         "Éric|Piolle",
         "Delphine|Batho",
         "Jean-Marc|Governatori"
+      ],
+      "2027": [
+        "Olivier|Faure",
+        "Jérôme|Guedj",
+        "Emmanuel|Maurel",
+        "Ségolène|Royal"
       ]
     },
-    "_parties_minuscules": "Dans un texte sans aucune majuscule (titres tirés des adresses), les sigles sont cherchés aussi en minuscules, en mots entiers (décision du 17/12/2026)."
+    "_parties_minuscules": "Dans un texte sans aucune majuscule (titres tirés des adresses), les sigles sont cherchés aussi en minuscules, en mots entiers (décision du 17/12/2026).",
+    "_candidates_2027": {
+      "_regle": "Liste PROVISOIRE (17/12/2026), non figée. 2017 et 2022 : liste officielle du Conseil constitutionnel. 2027 : candidats déclarés, retenus seulement avec une déclaration officielle vue à la source (site du candidat ou de son parti, compte officiel), cadrage §9 ter. Les listes de franceinfo (37 noms au 03/12/2026) et de Wikipédia (29) servent à trouver, pas à prouver. « Édouard|Philippe|complet » : « Philippe » seul est un prénom courant. La liste officielle du Conseil constitutionnel (au plus tard le 26/03/2027) remplacera ou complétera cette liste selon la décision encore ouverte (journal des décisions).",
+      "preuves": {
+        "Arthaud": "nathalie-arthaud.info et lutte-ouvriere.org : « Nathalie Arthaud, candidate à la présidentielle »",
+        "Asselineau": "upr.fr : « Présidentielle 2027 : parrainez François Asselineau » (15/12/2026)",
+        "Attal": "attalpresident.fr : « Pourquoi je suis candidat »",
+        "Batho": "delphinebatho.fr : « Delphine Batho 2027 | Candidate à l'élection présidentielle »",
+        "Dupont-Aignan": "dupontaignan.fr : « Nicolas Dupont-Aignan - Candidat à l'élection présidentielle 2027 ! »",
+        "Glucksmann": "glucks2027.fr : « Raphaël Glucksmann, candidat à l'élection présidentielle de 2027 »",
+        "Kazib": "revolutionpermanente.fr : « Présidentielles : Anasse 2027 … une candidature ouvrière et révolutionnaire »",
+        "Labib": "npa-revolutionnaires.org : communiqué du 17/06/2026 « Présidentielle 2027 : Selma Labib, une candidature ouvrière et révolutionnaire »",
+        "Le Pen": "marinelepen.com, « site officiel de campagne » : pages « Nouvelles nominations au sein de l'équipe de campagne de Marine Le Pen » (14/09/2026 et suivantes)",
+        "Lisnard": "unenouvelleenergie.fr/llms.txt : « le parti de David Lisnard, candidat à l'élection présidentielle de 2027 »",
+        "Markovic": "parti-animaliste.fr : communiqué du 02/10/2026 « Mira Markovic représentera le Parti animaliste à la présidentielle »",
+        "Mélenchon": "melenchon2027.fr : « Mélenchon 2027 : soutenez ma candidature à l'élection présidentielle »",
+        "Philippe": "edouardphilippe.fr/llms.txt : « Site officiel de campagne d'Édouard Philippe, candidat à l'élection présidentielle française de 2027 »",
+        "Polony": "npolony.fr : « Natacha Polony, candidate à l'élection présidentielle »",
+        "Retailleau": "avecretailleau.fr/llms.txt : « Site officiel de campagne de Bruno Retailleau, candidat à l'élection présidentielle française de 2027 »",
+        "Zemmour": "chaîne YouTube officielle @EricZemmourOff, description du 17/12/2026 : « Éric Zemmour, candidat à l'élection présidentielle de 2027 »"
+      },
+      "en_attente": {
+        "_note": "Déclarés selon franceinfo ou Wikipédia, mais aucune déclaration vue sur une source officielle au 17/12/2026 (site injoignable, sans flux, ou rien trouvé). À revoir.",
+        "noms": [
+          "Olivier Becht",
+          "Augustin Billetdoux",
+          "Juan Branco",
+          "Joël Chevé",
+          "Christian Collovati",
+          "Sylvain Durif",
+          "Clara Egger",
+          "Francis Lalanne",
+          "Jean-François Legendre",
+          "Benoît Mathieu",
+          "Antoine Mikolajczak",
+          "Manolo Mlekuz",
+          "Florian Philippot",
+          "Gilles Platret",
+          "Teddy Riner",
+          "Erwan Rohou",
+          "Fabien Roussel",
+          "Serge Tinland",
+          "Dominique de Villepin"
+        ]
+      },
+      "conflits": {
+        "Xavier Bertrand": "déclaré selon Wikipédia (intention du 03/02/2024), absent de franceinfo ; le site de son parti Nous France reprend le 07/12/2026 un article « pourquoi Xavier Bertrand attend son heure pour se déclarer » : non déclaré",
+        "Bernard Cazeneuve": "pressenti selon Wikipédia ; une référence du Monde (16/07/2026) titre « se déclare candidat » ; rien sur laconvention.fr",
+        "Jean Lassalle": "déclaré selon franceinfo, pressenti selon Wikipédia ; site resistons.fr injoignable"
+      },
+      "retraits": "Clémentine Autain (11/07/2026), Benjamin Lucas-Lundy (07/07/2026), Lydie Massard (09/09/2026), François Ruffin (21/11/2026), Karim Bouamrane (03/12/2026), Marine Tondelier (13/12/2026) — dates selon Wikipédia, à voir à la source."
+    }
   },
   "stopwords": [
     "le",

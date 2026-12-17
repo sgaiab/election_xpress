@@ -141,3 +141,27 @@ class RssStatementsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Candidates2027Test(unittest.TestCase):
+    def test_every_2027_candidate_has_an_official_proof(self):
+        import json
+        from pathlib import Path
+        m = json.loads(Path("config/lexicons.json").read_text(encoding="utf-8"))["masking"]
+        names = {c.split("|")[1] for c in m["candidates"]["2027"]}
+        self.assertEqual(names, set(m["_candidates_2027"]["preuves"]))
+        attente = {n.split()[-1] for n in m["_candidates_2027"]["en_attente"]["noms"]}
+        self.assertFalse(names & attente)
+
+    def test_complet_surname_matches_full_name_only_in_statements(self):
+        import json, tempfile
+        from electionxpress.sources import statements
+        lex = {"masking": {"candidates": {"2027": ["Édouard|Philippe|complet", "Marine|Le Pen"]}}}
+        src = {"statements": {"vie_publique_fields": {"id": "id", "title": "titre", "date": "date", "url": "url", "speakers": "intervenants"}}}
+        recs = [{"id": 1, "titre": "a", "date": "2027-01-05", "url": "u1", "intervenants": "Philippe Martinez, syndicaliste"},
+                {"id": 2, "titre": "b", "date": "2027-01-06", "url": "u2", "intervenants": "Édouard Philippe, candidat"},
+                {"id": 3, "titre": "c", "date": "2027-01-07", "url": "u3", "intervenants": "Marine Le Pen"}]
+        f = Path(tempfile.mkdtemp()) / "vp.json"
+        f.write_text(json.dumps(recs), encoding="utf-8")
+        got = [d.external_id for d in statements.read_vie_publique(f, src, lex, "2027")]
+        self.assertEqual(got, ["2", "3"])
