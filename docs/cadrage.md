@@ -284,6 +284,7 @@ Règle générale, la même pour tous : **on ne se fonde que sur des déclaratio
 
 - Aucun profilage du public : on ne garde ni les noms de compte ordinaires (seulement une empreinte chiffrée), ni de classement politique des personnes. Seuls les comptes influents, acteurs publics, sont nommés et classés par catégorie de rôle (pas par opinion).
 - Aucune prédiction de résultat.
+- Aucun contournement d'un refus d'accès (décidé le 17/12/2026) : un site qui refuse nos programmes (403, boucle de redirection, exigence de JavaScript) n'est collecté ni directement, ni par un intermédiaire (lecteur de flux, service qui fabrique des flux, agrégateur, changement d'identifiant). Seule voie : l'autorisation écrite du site. Les médias concernés restent couverts par GDELT.
 - Rien de publié pendant la période de réserve électorale.
 - Aucune citation exacte d'un compte ordinaire dans les publications (une phrase recopiée permet de retrouver son auteur) : on paraphrase.
 
