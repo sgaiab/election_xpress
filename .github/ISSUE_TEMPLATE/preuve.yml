@@ -1,0 +1,65 @@
+name: "Preuve : proposer ou contester"
+description: Apporter une preuve (candidature, soutien, retrait) ou contester une preuve retenue, selon la hiérarchie des sources.
+title: "[Preuve] "
+labels: ["preuve"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        La règle est la même pour tous : voir la [hiérarchie des sources](https://github.com/sgaiab/election_xpress/blob/main/docs/hierarchie_sources.md). Seuil : rang 1 ou 2.
+        Donnez un lien et une date, **sans recopier le texte** de la source. Aucune donnée personnelle, aucun avis sur le candidat.
+  - type: dropdown
+    id: demande
+    attributes:
+      label: Demande
+      options:
+        - Ajouter une preuve
+        - Contester une preuve retenue
+        - Signaler une contradiction entre deux sources
+    validations:
+      required: true
+  - type: input
+    id: concerne
+    attributes:
+      label: Candidat ou parti concerné
+    validations:
+      required: true
+  - type: dropdown
+    id: fait
+    attributes:
+      label: Fait déclaré
+      options:
+        - Candidature
+        - Soutien d'un parti
+        - Retrait ou changement de soutien
+        - Autre
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: Lien vers la source
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date de la déclaration (JJ/MM/AAAA)
+    validations:
+      required: true
+  - type: dropdown
+    id: rang
+    attributes:
+      label: Rang revendiqué
+      options:
+        - "1 – Acte officiel (Conseil constitutionnel, Journal officiel…)"
+        - "2 – Site du parti ou site de campagne"
+        - "3 – Parole du candidat (réseau social, vidéo, interview)"
+        - Je ne sais pas
+    validations:
+      required: true
+  - type: textarea
+    id: explication
+    attributes:
+      label: Explication
+      description: Pourquoi cette source a ce rang, ou pourquoi la preuve retenue est fausse. Pour une contradiction, donnez les deux liens.

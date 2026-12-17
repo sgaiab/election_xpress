@@ -1,0 +1,36 @@
+name: "Hiérarchie des sources : débat"
+description: Discuter la hiérarchie elle-même (rang mal placé, source oubliée, seuil, autre domaine d'application).
+title: "[Hiérarchie] "
+labels: ["hierarchie-des-sources"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Version en vigueur : [hiérarchie des sources](https://github.com/sgaiab/election_xpress/blob/main/docs/hierarchie_sources.md). Une modification donne une nouvelle version datée ; elle ne change pas rétroactivement un résultat déjà publié.
+        Les arguments portent sur les types de sources, pas sur un candidat ou un camp.
+  - type: dropdown
+    id: objet
+    attributes:
+      label: Objet
+      options:
+        - Un type de source est mal classé
+        - Un type de source manque
+        - Le seuil (rang 1 ou 2) est discutable
+        - La règle de contradiction est discutable
+        - Application à un autre domaine
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition
+    validations:
+      required: true
+  - type: textarea
+    id: arguments
+    attributes:
+      label: Arguments et exemples
+      description: Un cas concret aide (lien et date, sans recopier de texte).
+    validations:
+      required: true

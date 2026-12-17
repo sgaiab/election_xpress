@@ -15,7 +15,7 @@
 
 set -u
 
-AUTORISES='^(README\.md|LICENSE|LICENSE-docs|CITATION\.cff|CONTRIBUTING\.md|\.gitignore|\.gitattributes|\.githooks/[A-Za-z0-9_.-]+|\.github/workflows/[A-Za-z0-9_.-]+\.yml|docs/[A-Za-z0-9_.-]+\.md|audit/[A-Za-z0-9_.-]+\.md|articles/[A-Za-z0-9_.-]+\.md|articles/images/[A-Za-z0-9_.-]+\.(png|jpg|jpeg|svg)|config/[A-Za-z0-9_.-]+\.json|config/frozen/[A-Za-z0-9_./-]+|electionxpress/[A-Za-z0-9_/.-]+\.py|tests/[A-Za-z0-9_/.-]+\.py|tests/fixtures/[A-Za-z0-9_.-]+)$'
+AUTORISES='^(README\.md|LICENSE|LICENSE-docs|CITATION\.cff|CONTRIBUTING\.md|\.gitignore|\.gitattributes|\.githooks/[A-Za-z0-9_.-]+|\.github/workflows/[A-Za-z0-9_.-]+\.yml|\.github/ISSUE_TEMPLATE/[A-Za-z0-9_.-]+\.yml|docs/[A-Za-z0-9_.-]+\.md|audit/[A-Za-z0-9_.-]+\.md|articles/[A-Za-z0-9_.-]+\.md|articles/images/[A-Za-z0-9_.-]+\.(png|jpg|jpeg|svg)|config/[A-Za-z0-9_.-]+\.json|config/frozen/[A-Za-z0-9_./-]+|electionxpress/[A-Za-z0-9_/.-]+\.py|tests/[A-Za-z0-9_/.-]+\.py|tests/fixtures/[A-Za-z0-9_.-]+)$'
 
 EMAIL='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 IP='(^|[^0-9.])([0-9]{1,3}\.){3}[0-9]{1,3}($|[^0-9.])'
