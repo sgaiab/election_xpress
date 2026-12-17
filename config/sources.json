@@ -3,23 +3,291 @@
   "gdelt": {
     "_note": "Un article est retenu si son domaine est dans la liste OU s'il vient du flux traduit avec langue source française. Liste de domaines : brouillon, même liste pour les trois élections.",
     "french_domains": [
-      "lemonde.fr", "lefigaro.fr", "liberation.fr", "leparisien.fr", "lesechos.fr", "latribune.fr",
-      "francetvinfo.fr", "franceinter.fr", "franceculture.fr", "rfi.fr", "france24.com", "bfmtv.com",
-      "tf1info.fr", "lci.fr", "europe1.fr", "rtl.fr", "20minutes.fr", "ouest-france.fr", "sudouest.fr",
-      "ladepeche.fr", "lavoixdunord.fr", "leprogres.fr", "ledauphine.com", "nicematin.com", "laprovence.com",
-      "lexpress.fr", "lepoint.fr", "nouvelobs.com", "marianne.net", "valeursactuelles.com", "humanite.fr",
-      "la-croix.com", "mediapart.fr", "huffingtonpost.fr", "publicsenat.fr", "lcp.fr", "challenges.fr",
-      "lopinion.fr", "lejdd.fr", "cnews.fr", "slate.fr"
+      "lemonde.fr",
+      "lefigaro.fr",
+      "liberation.fr",
+      "leparisien.fr",
+      "lesechos.fr",
+      "latribune.fr",
+      "francetvinfo.fr",
+      "franceinter.fr",
+      "franceculture.fr",
+      "rfi.fr",
+      "france24.com",
+      "bfmtv.com",
+      "tf1info.fr",
+      "lci.fr",
+      "europe1.fr",
+      "rtl.fr",
+      "20minutes.fr",
+      "ouest-france.fr",
+      "sudouest.fr",
+      "ladepeche.fr",
+      "lavoixdunord.fr",
+      "leprogres.fr",
+      "ledauphine.com",
+      "nicematin.com",
+      "laprovence.com",
+      "lexpress.fr",
+      "lepoint.fr",
+      "nouvelobs.com",
+      "marianne.net",
+      "valeursactuelles.com",
+      "humanite.fr",
+      "la-croix.com",
+      "mediapart.fr",
+      "huffingtonpost.fr",
+      "publicsenat.fr",
+      "lcp.fr",
+      "challenges.fr",
+      "lopinion.fr",
+      "lejdd.fr",
+      "cnews.fr",
+      "slate.fr"
     ],
     "accept_translated_lang": "fra",
     "_mots_min_adresse": "Texte analysé = mots du titre repris dans l’adresse de l’article, même règle pour 2017, 2022 et 2027 (décision du 09/12/2026). En dessous de ce nombre de mots, l’article n’est pas analysé.",
     "mots_min_adresse": 4,
     "_gcam_garder": "Comptages de mots par dictionnaire calculés par GDELT sur le texte entier (colonne GCAM), décision du 09/12/2026. Seules ces entrées sont gardées, dans un fichier à part par jour. Une entrée garde la clé exacte ou toutes les clés « entrée.n ». Dictionnaires sur le texte français d'origine : c24.3 et v24.3 (Hedonometer), c28 (RID français), c36 (motifs de Hogenraad, version française), c38.1 et v38.1 (imagerie). Dictionnaires sur la traduction anglaise : c3 (Lexicoder, sentiment), c5 (LIWC, dont pronoms we/they, certitude, hésitation, colère, anxiété), c14 (WordNet Affect 1.0), c25 et c42/v42 (fondements moraux). wc et nwc : nombres de mots. Le choix des mesures analysées sera figé plus tard, comme les thèmes.",
-    "gcam_garder": ["wc", "nwc", "c3", "c5", "c14", "c25", "c42", "v42", "c24.3", "v24.3", "c28", "c36", "c38.1", "v38.1"]
+    "gcam_garder": [
+      "wc",
+      "nwc",
+      "c3",
+      "c5",
+      "c14",
+      "c25",
+      "c42",
+      "v42",
+      "c24.3",
+      "v24.3",
+      "c28",
+      "c36",
+      "c38.1",
+      "v38.1"
+    ]
   },
   "rss": {
-    "_note": "Flux à interroger à partir de fin décembre 2026 (adresses à vérifier au moment de la collecte). On ne stocke que titre, résumé, date, lien.",
-    "summary_max_chars": 600
+    "_note": "Collecte 2027 (V0.1-collecte). Même liste de médias que GDELT (gdelt.french_domains). Règle identique pour tous : le flux général de chaque média (« une » : à la une ou toutes les actualités) et, s'il existe, son flux « politique ». On ne stocke que titre, résumé tronqué, date, lien. Adresses vérifiées le 17/12/2026 (réponse 200 et éléments datés). tf1info.fr couvre aussi lci.fr (même flux). Interrogation toutes les 10 minutes.",
+    "summary_max_chars": 600,
+    "_sans_flux": "Médias de la liste sans flux utilisable au 17/12/2026 : lesechos.fr (403), lepoint.fr (403), marianne.net (403), rtl.fr (404), sudouest.fr (403), lavoixdunord.fr (403), laprovence.com (404). Une réponse 403 signifie que le site refuse l'accès automatisé : on ne la contourne pas. À rechercher avant le gel ; sinon, absence signalée comme limite (ces médias restent couverts par GDELT).",
+    "intervalle_minutes": 10,
+    "flux": [
+      {
+        "media": "lemonde.fr",
+        "type": "une",
+        "url": "https://www.lemonde.fr/rss/une.xml"
+      },
+      {
+        "media": "lemonde.fr",
+        "type": "politique",
+        "url": "https://www.lemonde.fr/politique/rss_full.xml"
+      },
+      {
+        "media": "lefigaro.fr",
+        "type": "une",
+        "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml"
+      },
+      {
+        "media": "lefigaro.fr",
+        "type": "politique",
+        "url": "https://www.lefigaro.fr/rss/figaro_politique.xml"
+      },
+      {
+        "media": "liberation.fr",
+        "type": "une",
+        "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml"
+      },
+      {
+        "media": "liberation.fr",
+        "type": "politique",
+        "url": "https://www.liberation.fr/arc/outboundfeeds/rss/category/politique/?outputType=xml"
+      },
+      {
+        "media": "leparisien.fr",
+        "type": "une",
+        "url": "https://feeds.leparisien.fr/leparisien/rss"
+      },
+      {
+        "media": "leparisien.fr",
+        "type": "politique",
+        "url": "https://feeds.leparisien.fr/leparisien/rss/politique"
+      },
+      {
+        "media": "latribune.fr",
+        "type": "une",
+        "url": "https://www.latribune.fr/rss/homepage"
+      },
+      {
+        "media": "francetvinfo.fr",
+        "type": "une",
+        "url": "https://www.franceinfo.fr/titres.rss"
+      },
+      {
+        "media": "francetvinfo.fr",
+        "type": "politique",
+        "url": "https://www.franceinfo.fr/politique.rss"
+      },
+      {
+        "media": "franceinter.fr",
+        "type": "une",
+        "url": "https://www.radiofrance.fr/franceinter/rss"
+      },
+      {
+        "media": "franceculture.fr",
+        "type": "une",
+        "url": "https://www.radiofrance.fr/franceculture/rss"
+      },
+      {
+        "media": "rfi.fr",
+        "type": "une",
+        "url": "https://www.rfi.fr/fr/rss"
+      },
+      {
+        "media": "france24.com",
+        "type": "une",
+        "url": "https://www.france24.com/fr/rss"
+      },
+      {
+        "media": "bfmtv.com",
+        "type": "une",
+        "url": "https://www.bfmtv.com/rss/news-24-7/"
+      },
+      {
+        "media": "bfmtv.com",
+        "type": "politique",
+        "url": "https://www.bfmtv.com/rss/politique/"
+      },
+      {
+        "media": "tf1info.fr",
+        "type": "une",
+        "url": "https://www.tf1info.fr/feeds/rss-une.xml"
+      },
+      {
+        "media": "europe1.fr",
+        "type": "une",
+        "url": "https://www.europe1.fr/rss.xml"
+      },
+      {
+        "media": "20minutes.fr",
+        "type": "une",
+        "url": "https://www.20minutes.fr/feeds/rss-une.xml"
+      },
+      {
+        "media": "20minutes.fr",
+        "type": "politique",
+        "url": "https://www.20minutes.fr/feeds/rss-politique.xml"
+      },
+      {
+        "media": "ouest-france.fr",
+        "type": "une",
+        "url": "https://www.ouest-france.fr/rss/une"
+      },
+      {
+        "media": "ladepeche.fr",
+        "type": "une",
+        "url": "https://www.ladepeche.fr/rss.xml"
+      },
+      {
+        "media": "leprogres.fr",
+        "type": "une",
+        "url": "https://www.leprogres.fr/rss"
+      },
+      {
+        "media": "ledauphine.com",
+        "type": "une",
+        "url": "https://www.ledauphine.com/rss"
+      },
+      {
+        "media": "nicematin.com",
+        "type": "une",
+        "url": "https://www.nicematin.com/rss"
+      },
+      {
+        "media": "lexpress.fr",
+        "type": "une",
+        "url": "https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml"
+      },
+      {
+        "media": "lexpress.fr",
+        "type": "politique",
+        "url": "https://www.lexpress.fr/arc/outboundfeeds/rss/politique.xml"
+      },
+      {
+        "media": "nouvelobs.com",
+        "type": "une",
+        "url": "https://www.nouvelobs.com/a-la-une/rss.xml"
+      },
+      {
+        "media": "nouvelobs.com",
+        "type": "politique",
+        "url": "https://www.nouvelobs.com/politique/rss.xml"
+      },
+      {
+        "media": "valeursactuelles.com",
+        "type": "une",
+        "url": "https://www.valeursactuelles.com/feed"
+      },
+      {
+        "media": "humanite.fr",
+        "type": "une",
+        "url": "https://www.humanite.fr/feed"
+      },
+      {
+        "media": "la-croix.com",
+        "type": "une",
+        "url": "https://www.la-croix.com/feeds/rss/site.xml"
+      },
+      {
+        "media": "mediapart.fr",
+        "type": "une",
+        "url": "https://www.mediapart.fr/articles/feed"
+      },
+      {
+        "media": "huffingtonpost.fr",
+        "type": "une",
+        "url": "https://www.huffingtonpost.fr/rss/all_headline.xml"
+      },
+      {
+        "media": "huffingtonpost.fr",
+        "type": "politique",
+        "url": "https://www.huffingtonpost.fr/politique/rss_headline.xml"
+      },
+      {
+        "media": "publicsenat.fr",
+        "type": "une",
+        "url": "https://www.publicsenat.fr/feed"
+      },
+      {
+        "media": "lcp.fr",
+        "type": "une",
+        "url": "https://lcp.fr/rss-actualites.xml"
+      },
+      {
+        "media": "challenges.fr",
+        "type": "une",
+        "url": "https://www.challenges.fr/rss.xml"
+      },
+      {
+        "media": "lopinion.fr",
+        "type": "une",
+        "url": "https://www.lopinion.fr/index.rss"
+      },
+      {
+        "media": "lejdd.fr",
+        "type": "une",
+        "url": "https://www.lejdd.fr/rss.xml"
+      },
+      {
+        "media": "cnews.fr",
+        "type": "une",
+        "url": "https://www.cnews.fr/rss.xml"
+      },
+      {
+        "media": "slate.fr",
+        "type": "une",
+        "url": "https://www.slate.fr/rss.xml"
+      }
+    ]
   },
   "statements": {
     "_note": "Correspondance des champs du fichier vie-publique (vp_discours.json). Noms de champs SUPPOSÉS, à vérifier sur le vrai fichier avant la première ingestion.",

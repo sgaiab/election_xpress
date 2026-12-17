@@ -38,33 +38,38 @@ def _outlet(link: str, fallback: str) -> str:
     return (host[4:] if host.startswith("www.") else host) or fallback
 
 
+def parse_feed(data: bytes | str) -> tuple[str, list[dict]]:
+    """Lit un flux RSS 2.0 ou Atom ; renvoie (titre du flux, éléments bruts : title, summary, link, date, guid)."""
+    root = ET.fromstring(data)
+    items = []
+    if root.tag == f"{_ATOM}feed":
+        for e in root.iter(f"{_ATOM}entry"):
+            link_el = e.find(f"{_ATOM}link")
+            items.append({
+                "title": e.findtext(f"{_ATOM}title"),
+                "summary": e.findtext(f"{_ATOM}summary") or e.findtext(f"{_ATOM}content"),
+                "link": link_el.get("href") if link_el is not None else "",
+                "date": e.findtext(f"{_ATOM}published") or e.findtext(f"{_ATOM}updated"),
+                "guid": e.findtext(f"{_ATOM}id"),
+            })
+        return root.findtext(f"{_ATOM}title") or "", items
+    channel = root.find("channel")
+    channel_title = channel.findtext("title") if channel is not None else ""
+    for it in root.iter("item"):
+        items.append({
+            "title": it.findtext("title"),
+            "summary": it.findtext("description"),
+            "link": it.findtext("link") or "",
+            "date": it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date"),
+            "guid": it.findtext("guid"),
+        })
+    return channel_title or "", items
+
+
 def read_feed_files(paths: Iterable[Path | str], sources_cfg: dict) -> Iterator[Document]:
     max_chars = sources_cfg["rss"].get("summary_max_chars", 600)
     for p in paths:
-        root = ET.parse(Path(p)).getroot()
-        items = []
-        if root.tag == f"{_ATOM}feed":
-            for e in root.iter(f"{_ATOM}entry"):
-                link_el = e.find(f"{_ATOM}link")
-                items.append({
-                    "title": e.findtext(f"{_ATOM}title"),
-                    "summary": e.findtext(f"{_ATOM}summary") or e.findtext(f"{_ATOM}content"),
-                    "link": link_el.get("href") if link_el is not None else "",
-                    "date": e.findtext(f"{_ATOM}published") or e.findtext(f"{_ATOM}updated"),
-                    "guid": e.findtext(f"{_ATOM}id"),
-                })
-            channel_title = root.findtext(f"{_ATOM}title") or ""
-        else:
-            channel = root.find("channel")
-            channel_title = channel.findtext("title") if channel is not None else ""
-            for it in root.iter("item"):
-                items.append({
-                    "title": it.findtext("title"),
-                    "summary": it.findtext("description"),
-                    "link": it.findtext("link") or "",
-                    "date": it.findtext("pubDate"),
-                    "guid": it.findtext("guid"),
-                })
+        channel_title, items = parse_feed(Path(p).read_bytes())
         for it in items:
             when = _parse_date(it["date"])
             if when is None:
@@ -84,3 +89,37 @@ def read_feed_files(paths: Iterable[Path | str], sources_cfg: dict) -> Iterator[
                 url=link or None,
                 outlet=_outlet(link, channel_title),
             )
+
+
+def read_collected(paths: Iterable[Path | str], sources_cfg: dict) -> Iterator[Document]:
+    """Lit les fichiers JSONL écrits par la collecte RSS (un élément par ligne, déjà nettoyé).
+
+    Date de l'article : celle du flux ; à défaut (certains flux n'en donnent pas), l'heure à laquelle
+    la collecte l'a vu pour la première fois, signalée dans l'annotation « date_source ».
+    """
+    import json
+
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                when = _parse_date(r.get("date"))
+                date_source = "flux"
+                if when is None:
+                    when = _parse_date(r["vu_le"])
+                    date_source = "premiere_collecte"
+                link = r.get("lien") or ""
+                yield Document(
+                    source_id=SOURCE_ID,
+                    external_id=r.get("guid") or link,
+                    published_at=when,
+                    actor_group="presse",
+                    text_kind="title_summary" if r.get("resume") else "title",
+                    title=r.get("titre") or "",
+                    body=r.get("resume") or None,
+                    url=link or None,
+                    outlet=r.get("media") or _outlet(link, ""),
+                    annotations={"flux": r.get("flux", ""), "type_flux": r.get("type", ""), "date_source": date_source},
+                )
