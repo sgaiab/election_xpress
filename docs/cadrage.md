@@ -80,12 +80,16 @@ Chaque post reçoit **un thème principal** et au plus **un thème secondaire**.
 | 8 | Identité, laïcité et religion | identité nationale, laïcité, islam, valeurs |
 | 9 | Santé | hôpital, déserts médicaux, épidémies |
 | 10 | Éducation et jeunesse | école, université, jeunes |
-| 11 | Environnement et énergie | climat, nucléaire, renouvelables, écologie |
-| 12 | Europe, international et défense | UE, guerres, diplomatie, armée |
+| 11 | Environnement et écologie | climat, réchauffement, biodiversité, pollution, pesticides |
+| 12 | Europe, diplomatie et défense | UE, diplomatie, armée, OTAN |
 | 13 | Institutions et démocratie | vote, abstention, 49.3, référendum, médias, élus |
 | 14 | Logement | loyers, accès au logement |
 | 15 | La campagne elle-même | sondages, meetings, alliances, coulisses, petites phrases, attaques personnelles sans sujet de fond |
+| 16 | Énergie | nucléaire, pétrole, gaz, électricité, renouvelables, critiques des groupes pétroliers (dont Total) |
+| 17 | Guerres et conflits | Ukraine, Palestine et Israël a minima, Syrie, Sahel, tout conflit armé |
 | 0 | Hors thème | humour sans objet, spam, rien de politique |
+
+Ajouté le 09/12/2026 (décision de l'utilisateur) : l'énergie est séparée de l'écologie (thème 16) et les guerres de l'Europe et de la défense (thème 17), pour voir si ces sujets se détachent d'une élection à l'autre. Les numéros 0 à 15 ne changent pas. Brouillon, à confirmer après l'exploration de F1 2017.
 
 Le thème 15 est volontairement large : s'il grossit d'une élection à l'autre, c'est déjà un résultat (on parle de la course plus que des sujets).
 
@@ -124,7 +128,7 @@ But : une carte des sujets de la campagne qui ne dit rien des candidats.
 
 - **Corpus A seulement**, et avant toute analyse, les noms de candidats, de partis, leurs surnoms et les mots-dièse de campagne (liste figée) sont remplacés par des jetons neutres ([CANDIDAT], [PARTI], [CAMPAGNE]). Sans ça, les regroupements se feraient autour des personnes plutôt que des sujets.
 - **Deux niveaux** :
-  1. *Carte fermée* : les 15 thèmes de la liste, chacun représenté par une bulle dont la taille est sa part des posts ; deux bulles sont proches quand les thèmes apparaissent souvent ensemble dans les mêmes posts.
+  1. *Carte fermée* : les 17 thèmes de la liste, chacun représenté par une bulle dont la taille est sa part des posts ; deux bulles sont proches quand les thèmes apparaissent souvent ensemble dans les mêmes posts.
   2. *Carte ouverte* : regroupement automatique des posts par proximité de sens (représentation vectorielle calculée en local avec un modèle libre, gratuit), pour faire apparaître les sous-sujets et les sujets imprévus qui ne rentrent pas dans la liste (exemple type : un événement international qui surgit pendant la campagne). Chaque groupe est nommé à partir de ses mots distinctifs et d'exemples, puis rattaché, si possible, à un thème de la liste fermée.
 - **Évolution** : une carte par fenêtre (F1, F2, F3) et par élection, avec les mêmes réglages ; on suit les sujets qui naissent, grossissent, fusionnent ou disparaissent.
 - **Couleur des bulles** : le ton dominant ou la part de positions sans argument, jamais un candidat ou un camp.
@@ -287,6 +291,7 @@ Détail et suivi dans le registre des traitements (`audit/07_registre_rgpd.md`).
 - Le plafond est **réglé techniquement** chez chaque fournisseur (limite de dépense de la console développeur X, limite du fournisseur d'IA), pour qu'un dépassement soit impossible et pas seulement interdit.
 - **Répartition** entre lecture X et classement par IA : fixée dans le plan d'échantillonnage avant le gel, après un essai technique qui mesure le coût réel par post lu et par post classé.
 - Hors période de collecte, pas de dépense : le plafond est un maximum, pas un objectif.
+- **Abonnement Claude et son crédit API (ajouté le 17/12/2026)** : l'abonnement Claude de l'auteur est un outil de travail personnel, comme son ordinateur ou sa connexion, et reste hors du budget du projet. Le crédit API mensuel qu'il inclut (100 $ par mois avec l'offre Max, expiré en fin de mois, sans report) peut servir au classement par IA. Il n'entre pas dans le plafond de 100 €, mais chaque usage est inscrit au journal des collectes, avec le montant consommé, le mois et l'origine du crédit, pour que le coût réel reste traçable. Les appels s'arrêtent d'eux-mêmes quand le crédit est épuisé ; aucun crédit acheté en plus sans accord.
 - Chaque dépense est inscrite dans le journal des collectes (`audit/02_journal_collectes.md`, colonne « coût »).
 - Limite à publier : même à 100 € par mois, l'échantillon reste une petite fraction des posts ; seuls les effets assez nets sont visibles, et une absence de résultat ne prouve pas une absence d'effet.
 
@@ -303,4 +308,7 @@ Détail et suivi dans le registre des traitements (`audit/07_registre_rgpd.md`).
 
 - Une version figée est gelée **avant** la collecte qu'elle encadre, avec son empreinte inscrite dans `audit/01_versions_protocole.md`. Toute modification ultérieure donne une nouvelle version.
 - Les sections du cadrage qui concernent la presse (sources GDELT, RSS) ou YouTube ne s'appliquent qu'à partir de leur version. D'ici là, elles restent des brouillons.
+- Presse, brouillon pour V0.3 (décidé le 09/12/2026) : pour GDELT, le texte analysé est fait des **mots du titre repris dans l'adresse de l'article**, avec la même règle pour 2017, 2022 et 2027. GDELT ne fournit pas les titres en 2017 ; le vrai titre, quand il existe (2022, 2027), est gardé à part pour mesurer l'écart. Une adresse de moins de 4 mots n'est pas analysée. Premier contrôle sur deux petits échantillons : même thème dans 21 cas sur 23 quand les deux en donnent un.
+- Le téléchargement de F1 2017 du 09/12/2026 est un **essai exploratoire** (journal des collectes, n° 1) : il sert à découvrir les thèmes, aucun résultat publiable n'en est tiré.
+- **Comptages de mots dans la presse (09/12/2026)** : on n'a pas le texte des articles, mais GDELT publie, pour chaque article, des comptages de mots par dictionnaire calculés sur le texte entier (colonne GCAM). Seuls quelques dictionnaires sont gardés (liste dans `config/sources.json`) : certains tournent sur le texte français d'origine, d'autres sur la traduction anglaise de GDELT, ce qui sera signalé à chaque résultat. Pour F1 2017, ils sont récupérés par un second passage sur les mêmes fichiers publics. Les mesures analysées seront choisies à l'avance et figées, identiques pour tous les candidats.
 - Pas de source dont la provenance n'est pas vérifiable (agrégateurs tiers, scraping) : uniquement des accès officiels ou des archives publiques documentées.

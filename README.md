@@ -74,7 +74,7 @@ Pour l'activer après avoir copié le dépôt : `git config core.hooksPath .gith
 
 ## Utilisation (partie technique)
 
-Python 3.10 ou plus récent, bibliothèque standard seulement : rien à installer. Aucune commande ne fait d'appel réseau.
+Python 3.10 ou plus récent, bibliothèque standard seulement : rien à installer. Une seule commande accède au réseau : la collecte GDELT (`python -m electionxpress.collecte_gdelt`), gratuite, sans clé ni compte ; toutes les autres travaillent hors ligne.
 
 ```
 python -m electionxpress fenetres                       # dates des fenêtres d'analyse

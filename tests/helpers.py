@@ -20,7 +20,8 @@ def temp_config() -> Path:
 
 
 def gkg_row(rec_id: str, date: str, url: str, title: str = "", translation: str = "",
-            themes: str = "", persons: str = "", tone: str = "-2.5,1.0,3.5,4.5,20,0,300") -> str:
+            themes: str = "", persons: str = "", tone: str = "-2.5,1.0,3.5,4.5,20,0,300",
+            gcam: str = "") -> str:
     cols = [""] * 27
     cols[0] = rec_id
     cols[1] = date
@@ -30,6 +31,7 @@ def gkg_row(rec_id: str, date: str, url: str, title: str = "", translation: str 
     cols[8] = themes
     cols[12] = persons
     cols[15] = tone
+    cols[17] = gcam
     cols[25] = translation
     cols[26] = f"<PAGE_TITLE>{title}</PAGE_TITLE>" if title else ""
     return "\t".join(cols)

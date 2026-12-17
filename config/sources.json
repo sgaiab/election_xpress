@@ -11,7 +11,11 @@
       "la-croix.com", "mediapart.fr", "huffingtonpost.fr", "publicsenat.fr", "lcp.fr", "challenges.fr",
       "lopinion.fr", "lejdd.fr", "cnews.fr", "slate.fr"
     ],
-    "accept_translated_lang": "fra"
+    "accept_translated_lang": "fra",
+    "_mots_min_adresse": "Texte analysé = mots du titre repris dans l’adresse de l’article, même règle pour 2017, 2022 et 2027 (décision du 09/12/2026). En dessous de ce nombre de mots, l’article n’est pas analysé.",
+    "mots_min_adresse": 4,
+    "_gcam_garder": "Comptages de mots par dictionnaire calculés par GDELT sur le texte entier (colonne GCAM), décision du 09/12/2026. Seules ces entrées sont gardées, dans un fichier à part par jour. Une entrée garde la clé exacte ou toutes les clés « entrée.n ». Dictionnaires sur le texte français d'origine : c24.3 et v24.3 (Hedonometer), c28 (RID français), c36 (motifs de Hogenraad, version française), c38.1 et v38.1 (imagerie). Dictionnaires sur la traduction anglaise : c3 (Lexicoder, sentiment), c5 (LIWC, dont pronoms we/they, certitude, hésitation, colère, anxiété), c14 (WordNet Affect 1.0), c25 et c42/v42 (fondements moraux). wc et nwc : nombres de mots. Le choix des mesures analysées sera figé plus tard, comme les thèmes.",
+    "gcam_garder": ["wc", "nwc", "c3", "c5", "c14", "c25", "c42", "v42", "c24.3", "v24.3", "c28", "c36", "c38.1", "v38.1"]
   },
   "rss": {
     "_note": "Flux à interroger à partir de fin décembre 2026 (adresses à vérifier au moment de la collecte). On ne stocke que titre, résumé, date, lien.",

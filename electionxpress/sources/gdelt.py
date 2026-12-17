@@ -1,7 +1,13 @@
 """Lecture des fichiers GDELT GKG 2.1 (*.gkg.csv ou *.gkg.csv.zip, flux anglais et flux traduit).
 
-Le GKG ne contient pas le texte des articles : on garde l'adresse, le média, la date, le titre
-(champ <PAGE_TITLE> des extras) et les annotations GDELT (thèmes, ton, personnes, organisations).
+Le GKG ne contient pas le texte des articles : on garde l'adresse, le média, la date et les
+annotations GDELT (thèmes, ton, personnes, organisations).
+
+Texte analysé = les mots du titre repris dans l'adresse de l'article (décision du 09/12/2026).
+GDELT ne donne pas les titres en 2017 ; pour que 2017, 2022 et 2027 soient comparables, la même
+règle s'applique partout, même quand le vrai titre existe. Le vrai titre (<PAGE_TITLE>), quand il
+existe, est gardé à part (annotation « titre_page ») pour mesurer l'écart entre les deux.
+Une adresse qui contient moins de mots_min_adresse mots n'est pas analysée (text_kind 'none').
 """
 
 from __future__ import annotations
@@ -31,6 +37,41 @@ N_COLS = 27
 _TITLE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.S)
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
+
+_ELIDED = {"l", "d", "j", "n", "s", "c", "m", "t", "qu", "jusqu", "lorsqu", "puisqu"}
+_EXT = re.compile(r"\.(s?html?|php|aspx?|jsp|cms)$", re.I)
+_WORDISH = re.compile(r"^(?:[a-z]+|\d{1,4})$")
+
+
+def url_words(url: str) -> list[str]:
+    """Mots du titre dans l'adresse : le segment du chemin qui en contient le plus.
+
+    « /politique/article/2017/01/15/le-pouvoir-d-achat-au-coeur-du-debat_5062.html »
+    -> ["le", "pouvoir", "d'achat", "au", "coeur", "du", "debat"]
+    Les identifiants (longues suites de chiffres, codes mêlant lettres et chiffres) sont écartés,
+    et les élisions recollées (d-achat -> d'achat).
+    """
+    path = urlparse(url).path.lower()
+    best: list[str] = []
+    for seg in path.split("/"):
+        seg = _EXT.sub("", seg)
+        words = [w for w in re.split(r"[-_+]", seg) if w and _WORDISH.match(w)]
+        letters = [w for w in words if w.isalpha()]
+        if len(letters) >= 2 and len(letters) > len([x for x in best if x.isalpha()]):
+            best = words
+    while best and best[-1].isdigit():
+        best = best[:-1]
+    out: list[str] = []
+    i = 0
+    while i < len(best):
+        w = best[i]
+        if w in _ELIDED and i + 1 < len(best) and best[i + 1].isalpha():
+            out.append(f"{w}'{best[i + 1]}")
+            i += 2
+            continue
+        out.append(w)
+        i += 1
+    return out
 
 
 def _open_lines(path: Path) -> Iterator[str]:
@@ -67,6 +108,7 @@ def read_gkg(paths: Iterable[Path | str], sources_cfg: dict) -> Iterator[Documen
     cfg = sources_cfg["gdelt"]
     allowed = set(cfg["french_domains"])
     lang = cfg.get("accept_translated_lang", "fra")
+    min_words = cfg.get("mots_min_adresse", 4)
     for p in paths:
         reader = csv.reader(_open_lines(Path(p)), delimiter="\t", quoting=csv.QUOTE_NONE)
         for row in reader:
@@ -82,7 +124,9 @@ def read_gkg(paths: Iterable[Path | str], sources_cfg: dict) -> Iterator[Documen
             except ValueError:
                 continue
             m = _TITLE.search(row[COL["extras"]])
-            title = clean_html(m.group(1)) if m else None
+            page_title = clean_html(m.group(1)) if m else ""
+            words = url_words(url)
+            title = " ".join(words) if len([w for w in words if w.isalpha()]) >= min_words else None
             tone = row[COL["tone"]].split(",")
             yield Document(
                 source_id=SOURCE_ID,
@@ -93,12 +137,16 @@ def read_gkg(paths: Iterable[Path | str], sources_cfg: dict) -> Iterator[Documen
                 title=title,
                 url=url,
                 outlet=domain,
-                lang="fr" if (translated_fr or _domain_allowed(domain, allowed)) else None,
+                # Flux traduit avec langue source française : article en français. Sinon, flux
+                # principal de GDELT, donc article en anglais, même pour un média français.
+                lang="fr" if translated_fr else "en",
                 annotations={
                     "gdelt_themes": _strip_offsets(row[COL["v2themes"]]),
                     "gdelt_persons": _strip_offsets(row[COL["v2persons"]]),
                     "gdelt_orgs": _strip_offsets(row[COL["v2orgs"]]),
                     "gdelt_tone": tone[0] if tone and tone[0] else "",
                     "gdelt_polarity": tone[3] if len(tone) > 3 else "",
+                    "liste_medias": "1" if _domain_allowed(domain, allowed) else "0",
+                    "titre_page": page_title,
                 },
             )

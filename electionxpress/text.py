@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import re
 import unicodedata
 
@@ -67,5 +68,32 @@ def tokens(folded_text: str) -> list[str]:
     return _WORD.findall(folded_text)
 
 
+_RUN = re.compile(r"[\w-]+")
+_SIMPLE = re.compile(r"^[\w-]+$")
+
+
+@functools.lru_cache(maxsize=None)
+def _term_matcher(term: str) -> tuple[bool, str | re.Pattern]:
+    f = fold(term)
+    if _SIMPLE.match(f):
+        return True, f
+    return False, re.compile(rf"(?<![\w-]){re.escape(f)}(?![\w-])")
+
+
+@functools.lru_cache(maxsize=4)
+def _runs(folded_text: str) -> frozenset[str]:
+    return frozenset(_RUN.findall(folded_text))
+
+
 def contains_term(folded_text: str, term: str) -> bool:
-    return re.search(rf"(?<![\w-]){re.escape(fold(term))}(?![\w-])", folded_text) is not None
+    """Le terme apparaît comme mot entier : ni lettre, ni chiffre, ni trait d'union juste avant ou après.
+
+    Un terme d'un seul bloc (lettres, chiffres, traits d'union) est trouvé si et seulement s'il est
+    égal à l'un des blocs maximaux du texte : on teste donc l'appartenance à l'ensemble des blocs,
+    gardé en cache pour le texte courant, ce qui donne le même résultat que l'expression régulière,
+    en bien plus rapide. Les autres termes (espaces, apostrophes) passent par l'expression régulière.
+    """
+    simple, m = _term_matcher(term)
+    if simple:
+        return m in _runs(folded_text)
+    return m.search(folded_text) is not None

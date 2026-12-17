@@ -59,6 +59,15 @@ class IngestClassifyTest(unittest.TestCase):
         n = self.conn.execute("SELECT COUNT(DISTINCT config_sha256) FROM classifications").fetchone()[0]
         self.assertEqual(n, 2)
 
+    def test_energy_and_war_themes(self):
+        t = self.bundle["themes"]
+        pick = lambda s: classify.pick_themes(classify.theme_scores(s, t))[0]
+        self.assertEqual(pick("la sortie du nucleaire et les reacteurs epr"), 16)
+        self.assertEqual(pick("les profits de totalenergies et le prix du petrole"), 16)
+        self.assertEqual(pick("la guerre en ukraine et la russie"), 17)
+        self.assertEqual(pick("gaza, israel et la palestine"), 17)
+        self.assertNotEqual(pick("au total, les meetings se multiplient"), 16)  # « total » seul ne compte pas
+
     def test_corpus_a(self):
         lex = self.bundle["lexicons"]
         self.assertTrue(classify.is_corpus_a("le second tour approche", lex))
