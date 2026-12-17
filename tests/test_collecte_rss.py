@@ -112,3 +112,18 @@ class SitemapTest(unittest.TestCase):
         r = cr.poll(SMF, Path(tempfile.mkdtemp()), 600, fetch=lambda url: (200, idx),
                     now=dt.datetime(2026, 12, 17, 10, 0, tzinfo=dt.timezone.utc), write=False)
         self.assertIn("index de plans", r["detail"][0]["erreur"])
+
+
+class RepairTest(unittest.TestCase):
+    def test_truncated_sitemap_keeps_complete_blocks(self):
+        rec = {}
+        items = cr._read_items(SM2[:-40], SMF[0], rec)
+        self.assertEqual([i["title"] for i in items], ["discours a orleans", "plan pour le logement"])
+        self.assertIn("blocs <url>", rec["avertissement"])
+
+    def test_undeclared_prefix_in_feed(self):
+        bad = FEED1.replace(b"<pubDate>Sun", b'<media:content url="x"/><pubDate>Sun')
+        rec = {}
+        items = cr._read_items(bad, {"url": "u"}, rec)
+        self.assertEqual(len(items), 2)
+        self.assertIn("préfixes", rec["avertissement"])

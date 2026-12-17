@@ -388,14 +388,82 @@
     "summary_max_chars": 600,
     "flux": [
       {
+        "media": "attalpresident.fr",
+        "candidat": "Attal",
+        "organisation": "site de campagne",
+        "type": "actualites",
+        "url": "https://attalpresident.fr/flux/actualites.xml"
+      },
+      {
         "media": "marinelepen.com",
         "candidat": "Le Pen",
         "organisation": "site de campagne",
         "type": "actualites",
-        "format": "sitemap",
         "filtre": "/actualites/",
+        "format": "sitemap",
         "intervalle_minutes": 60,
         "url": "https://marinelepen.com/sitemap.xml"
+      },
+      {
+        "media": "melenchon2027.fr",
+        "candidat": "Mélenchon",
+        "organisation": "site de campagne",
+        "type": "actualites",
+        "url": "https://melenchon2027.fr/feed/"
+      },
+      {
+        "media": "edouardphilippe.fr",
+        "candidat": "Philippe",
+        "organisation": "site du candidat",
+        "type": "actualites",
+        "url": "https://www.edouardphilippe.fr/actualites/feed.xml"
+      },
+      {
+        "media": "avecretailleau.fr",
+        "candidat": "Retailleau",
+        "organisation": "site de campagne",
+        "type": "actualites",
+        "url": "https://www.avecretailleau.fr/feed.xml"
+      },
+      {
+        "media": "glucks2027.fr",
+        "candidat": "Glucksmann",
+        "organisation": "site de campagne",
+        "type": "actualites",
+        "format": "sitemap",
+        "intervalle_minutes": 60,
+        "url": "https://glucks2027.fr/wp-sitemap-posts-page-1.xml"
+      },
+      {
+        "media": "dupontaignan.fr",
+        "candidat": "Dupont-Aignan",
+        "organisation": "site du candidat",
+        "type": "actualites",
+        "url": "https://www.dupontaignan.fr/feed/"
+      },
+      {
+        "media": "delphinebatho.fr",
+        "candidat": "Batho",
+        "organisation": "site du candidat",
+        "type": "actualites",
+        "url": "https://www.delphinebatho.fr/feed/"
+      },
+      {
+        "media": "dominiquedevillepin.fr",
+        "candidat": "Villepin",
+        "organisation": "site du candidat",
+        "type": "actualites",
+        "url": "https://www.dominiquedevillepin.fr/feed"
+      },
+      {
+        "media": "npolony.fr",
+        "candidat": "Polony",
+        "organisation": "site de campagne",
+        "type": "actualites",
+        "filtre": "/actualites/",
+        "format": "sitemap",
+        "intervalle_minutes": 60,
+        "url": "https://www.npolony.fr/sitemap.xml"
       },
       {
         "media": "unenouvelleenergie.fr",
@@ -405,7 +473,132 @@
         "format": "sitemap",
         "intervalle_minutes": 60,
         "url": "https://www.unenouvelleenergie.fr/posts-sitemap.xml"
+      },
+      {
+        "media": "lutte-ouvriere.org",
+        "candidat": "Arthaud",
+        "organisation": "Lutte ouvrière",
+        "type": "actualites",
+        "url": "https://lutte-ouvriere.org/xml/rss/actualite.xml"
+      },
+      {
+        "media": "upr.fr",
+        "candidat": "Asselineau",
+        "organisation": "UPR",
+        "type": "actualites",
+        "url": "https://upr.fr/feed.xml"
+      },
+      {
+        "media": "parti-renaissance.fr",
+        "candidat": "Attal",
+        "organisation": "Renaissance",
+        "type": "actualites",
+        "format": "sitemap",
+        "intervalle_minutes": 60,
+        "url": "https://parti-renaissance.fr/sitemap.xml"
+      },
+      {
+        "media": "alice-ecologie.fr",
+        "candidat": "Batho",
+        "organisation": "Génération écologie",
+        "type": "actualites",
+        "url": "https://alice-ecologie.fr/feed/"
+      },
+      {
+        "media": "debout-la-france.fr",
+        "candidat": "Dupont-Aignan",
+        "organisation": "Debout la France",
+        "type": "actualites",
+        "url": "https://www.debout-la-france.fr/feed/"
+      },
+      {
+        "media": "place-publique.eu",
+        "candidat": "Glucksmann",
+        "organisation": "Place publique",
+        "type": "actualites",
+        "url": "https://www.place-publique.eu/rss.xml"
+      },
+      {
+        "media": "revolutionpermanente.fr",
+        "candidat": "Kazib",
+        "organisation": "Révolution permanente",
+        "type": "actualites",
+        "url": "https://www.revolutionpermanente.fr/spip.php?page=backend"
+      },
+      {
+        "media": "npa-revolutionnaires.org",
+        "candidat": "Labib",
+        "organisation": "NPA-Révolutionnaires",
+        "type": "actualites",
+        "url": "https://npa-revolutionnaires.org/rss.xml"
+      },
+      {
+        "media": "parti-animaliste.fr",
+        "candidat": "Markovic",
+        "organisation": "Parti animaliste",
+        "type": "actualites",
+        "url": "https://parti-animaliste.fr/feed"
+      },
+      {
+        "media": "lafranceinsoumise.fr",
+        "candidat": "Mélenchon",
+        "organisation": "La France insoumise",
+        "type": "actualites",
+        "url": "https://lafranceinsoumise.fr/feed/"
+      },
+      {
+        "media": "horizonsleparti.fr",
+        "candidat": "Philippe",
+        "organisation": "Horizons",
+        "type": "actualites",
+        "format": "sitemap",
+        "intervalle_minutes": 60,
+        "url": "https://horizonsleparti.fr/page-sitemap.xml"
+      },
+      {
+        "media": "les-patriotes.fr",
+        "candidat": "Philippot",
+        "organisation": "Les Patriotes",
+        "type": "actualites",
+        "url": "https://les-patriotes.fr/feed/"
+      },
+      {
+        "media": "republicains.fr",
+        "candidat": "Retailleau",
+        "organisation": "Les Républicains",
+        "type": "actualites",
+        "url": "https://republicains.fr/feed/"
+      },
+      {
+        "media": "pcf.fr",
+        "candidat": "Roussel",
+        "organisation": "PCF",
+        "type": "actualites",
+        "url": "https://www.pcf.fr/rss.xml"
+      },
+      {
+        "media": "mei-fr.org",
+        "candidat": "Rohou",
+        "organisation": "Mouvement écologiste indépendant",
+        "type": "actualites",
+        "url": "https://www.mei-fr.org/feed/"
+      },
+      {
+        "media": "nousfrance.fr",
+        "candidat": "Bertrand",
+        "organisation": "Nous France",
+        "type": "actualites",
+        "url": "https://www.nousfrance.fr/feed/"
+      },
+      {
+        "media": "lafrancehumaniste.fr",
+        "candidat": "Villepin",
+        "organisation": "La France humaniste",
+        "type": "actualites",
+        "url": "https://lafrancehumaniste.fr/rss.xml"
       }
-    ]
+    ],
+    "_filtre": "« filtre » ne sert qu'à écarter ce que le candidat ou le parti ne publie pas lui-même : pages légales, matériel de campagne, contributions de visiteurs (npolony.fr : plus de 5 000 pages « /cahier/ »). Même règle pour tous.",
+    "_en_attente": "Non collectés au 17/12/2026, faute de vérification : partis soutiens non encore vérifiés à la source (PS, GRS, Génération.s, L'Après, Les Écologistes, Parti de gauche, Identité-Libertés, UDR, Les Centristes, Écologie positive, MRC, Refondation républicaine, République souveraine) ; adresses non confirmées (xavierbertrand.fr, bernardcazeneuve.fr, teddyriner2027.fr, juanbranco.fr, laconvention.fr, lesruches.fr : nom du candidat absent de la page) ; sites injoignables (fabienroussel.fr, olivierbecht.fr) ; sans site trouvé (Becht, Durif, Egger, Lalanne, Mathieu, Mikolajczak, Mlekuz, Platret, Philippot, Riner). glucksmann2027.fr est un site parodique : exclu. Sans flux ni plan : Reconquête, rassemblementnational.fr (exige JavaScript), ericzemmour.fr (aucune actualité), nathalie-arthaud.info."
   }
 }

@@ -39,7 +39,9 @@ import argparse
 import datetime as _dt
 import hashlib
 import json
+import re
 import sys
+import xml.etree.ElementTree as ET
 import time
 import urllib.error
 import urllib.request
@@ -95,6 +97,45 @@ def _sitemap_items(data: bytes, f: dict) -> list[dict]:
             for e in entries if not filt or filt in e["loc"]]
 
 
+_PREFIX = re.compile(rb"<([A-Za-z_][\w.-]*):[A-Za-z_]")
+
+
+def _declare_prefixes(data: bytes) -> bytes:
+    """Flux dont un préfixe d'espace de noms n'est pas déclaré (ex. « media: » chez republicains.fr) :
+    déclare les préfixes manquants sur l'élément racine, sans rien changer d'autre."""
+    used = set(_PREFIX.findall(data)) - {b"xml"}
+    m = re.search(rb"<(rss|feed|rdf:RDF)\b", data)
+    if not m:
+        return data
+    head = data[m.start():data.index(b">", m.start())]
+    missing = [u for u in used if b"xmlns:" + u + b"=" not in head]
+    decl = b"".join(b' xmlns:' + u + b'="urn:election-xpress:prefixe-non-declare:' + u + b'"' for u in missing)
+    return data[:m.end()] + decl + data[m.end():]
+
+
+_URL_BLOCK = re.compile(rb"<url>(.*?)</url>", re.S)
+
+
+def _salvage_sitemap(data: bytes) -> bytes:
+    """Plan de site tronqué ou mal formé : ne garde que les blocs <url> complets."""
+    blocks = _URL_BLOCK.findall(data)
+    return (b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + b"".join(b"<url>" + x + b"</url>" for x in blocks) + b"</urlset>")
+
+
+def _read_items(data: bytes, f: dict, rec: dict) -> list[dict]:
+    is_sitemap = f.get("format") == "sitemap"
+    try:
+        return _sitemap_items(data, f) if is_sitemap else parse_feed(data)[1]
+    except ET.ParseError as e:
+        first = f"{type(e).__name__}: {str(e)[:80]}"
+    repaired = _salvage_sitemap(data) if is_sitemap else _declare_prefixes(data)
+    items = _sitemap_items(repaired, f) if is_sitemap else parse_feed(repaired)[1]
+    rec["avertissement"] = (f"réponse mal formée ({first}) ; "
+                            + ("blocs <url> complets gardés" if is_sitemap else "préfixes non déclarés ajoutés"))
+    return items
+
+
 def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=None, write: bool = True,
          force: bool = False) -> dict:
     now = now or _dt.datetime.now(_dt.timezone.utc)
@@ -114,7 +155,7 @@ def poll(feeds: list[dict], out_dir: Path, max_chars: int, fetch=_fetch, now=Non
         items = []
         if status == 200 and data:
             try:
-                items = _sitemap_items(data, f) if is_sitemap else parse_feed(data)[1]
+                items = _read_items(data, f, rec)
             except Exception as e:  # flux illisible : noté, la collecte continue
                 rec["erreur"] = f"{type(e).__name__}: {str(e)[:80]}"
         first_sitemap_read = is_sitemap and "erreur" not in rec and status == 200 and f["url"] not in initialised

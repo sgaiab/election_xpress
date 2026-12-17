@@ -153,3 +153,24 @@ Demande de l'utilisateur : impossible de laisser ces trois candidats hors champ.
 - Confirmer les adresses devinées (d) avant collecte ; refaire Retailleau, Roussel, Becht ; trouver Philippot, Egger et les partis sans adresse.
 - Vérifier chaque soutien de parti à sa source.
 - Étendre le collecteur RSS aux plans de site (titre tiré de l'adresse, marquage des pages antérieures).
+
+## Liste collectée au 17/12/2026 (28 sources, `config/sources.json`, section `sites_politiques`)
+
+- **Sites des candidats (10)** : Attal, Le Pen (plan), Mélenchon, Philippe, Retailleau (avecretailleau.fr), Glucksmann (glucks2027.fr, plan), Dupont-Aignan, Batho, Villepin, Polony (plan, `/actualites/` seulement : plus de 5 000 pages `/cahier/` sont des contributions de visiteurs).
+- **Partis des candidats (18)** : Nouvelle Énergie (plan), LO, UPR, Renaissance (plan), Génération écologie, DLF, Place publique, Révolution permanente, NPA-R, Parti animaliste, LFI, Horizons (plan), Les Patriotes, LR, PCF, MEI, Nous France, La France humaniste.
+- **Exclu** : glucksmann2027.fr, **site parodique** (recette de quiche présentée comme un programme) — l'adresse devinée aurait été collectée sans vérification.
+- **En attente** (détail dans `sites_politiques._en_attente`) : partis soutiens non vérifiés à la source ; adresses où le nom du candidat n'apparaît pas (Bertrand, Cazeneuve, Riner, Branco) ; sites injoignables (Roussel, Becht) ; candidats sans site trouvé.
+- Lecture robuste : flux de republicains.fr mal formé (préfixe `media:` non déclaré) et plan de Nouvelle Énergie parfois tronqué ; réparés à la lecture, avec un avertissement dans le manifeste.
+- Franceinfo annonce désormais 37 candidats déclarés (notre liste : 32) : à rapprocher.
+
+## Contrôle des textes destinés aux IA (17/12/2026, demande de l'utilisateur)
+
+Recherche, sur les 28 sources : textes cachés (styles masqués, commentaires HTML, balises méta), formules d'instruction adressées à une IA (« ignore les instructions », « si tu es une IA », « system prompt »…), fichiers `llms.txt` et `ai.txt`, règles pour robots d'IA dans `robots.txt`. Pages lues : accueil, flux ou plan, `llms.txt`, `robots.txt` (pas toutes les pages ; contenu produit par JavaScript non vu).
+
+- **Aucune instruction cachée trouvée.**
+- **12 sites publient un `llms.txt`** (présentation destinée aux IA) : Attal, Mélenchon, Philippe, Retailleau, Dupont-Aignan, Polony, Nouvelle Énergie, Renaissance, LR, PCF, Nous France, La France humaniste. Contenu descriptif (identité, programme, liens) ; certains générés automatiquement par une extension WordPress.
+- **Renaissance** : commentaires dans son plan de site classant les pages selon leur « valeur pour les LLM ». Optimisation pour les moteurs de réponse, pas une instruction.
+- **Nouvelle Énergie** : fichier public « Consignes pour les assistants IA » (consignes-ia-nouvelle-energie.md), à joindre par les soutiens à une conversation avec une IA pour produire des contenus de soutien conformes à sa charte (mention « non officiel », pas de deepfake, pas d'achat d'audience). Visible, pas caché.
+- **6 sites bloquent des robots d'IA** dans `robots.txt` (GPTBot, ClaudeBot…) : Attal, Retailleau, Polony, Nouvelle Énergie, Renaissance, Révolution permanente. Notre collecteur s'identifie sous son propre nom et ne lit que flux et plans.
+
+Conséquence pour la suite : si une IA sert un jour au classement, les titres et résumés de ces sites sont des données, jamais des consignes ; refaire ce contrôle avant chaque gel et à chaque ajout de source.
