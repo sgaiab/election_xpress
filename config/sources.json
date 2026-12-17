@@ -302,11 +302,11 @@
     ]
   },
   "statements": {
-    "_note": "Correspondance des champs du fichier vie-publique (vp_discours.json). Noms de champs SUPPOSÉS, à vérifier sur le vrai fichier avant la première ingestion.",
+    "_note": "Correspondance des champs du fichier vie-publique (vp_discours.json, DILA, echanges.dila.gouv.fr/OPENDATA/DISCOURS_PUBLICS). Vérifiée sur le vrai fichier le 17/12/2026 (version du 09/12/2026, 154 115 textes) : la date est « prononciation » (et non « date ») ; « intervenants » est une liste d'objets {nom, qualite}.",
     "vie_publique_fields": {
       "id": "id",
       "title": "titre",
-      "date": "date",
+      "date": "prononciation",
       "url": "url",
       "speakers": "intervenants"
     }

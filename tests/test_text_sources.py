@@ -131,9 +131,13 @@ class RssStatementsTest(unittest.TestCase):
     def test_vie_publique_filters_on_candidates_same_rule(self):
         tmp = Path(tempfile.mkdtemp()) / "vp.json"
         tmp.write_text(
-            '[{"id": 1, "titre": "Entretien", "date": "2022-03-02", "url": "u1", "intervenants": "Valérie Pécresse"},'
-            ' {"id": 2, "titre": "Entretien", "date": "2022-03-02", "url": "u2", "intervenants": "Un ministre"},'
-            ' {"id": 3, "titre": "Meeting", "date": "2022-03-03", "url": "u3", "intervenants": ["Fabien Roussel"]}]',
+            # Structure du vrai fichier DILA (vérifiée le 17/12/2026) : date « prononciation »,
+            # intervenants = liste d'objets {nom, qualite}.
+            '[{"id": 1, "titre": "Entretien", "prononciation": "2022-03-02", "url": "u1",'
+            ' "intervenants": [{"nom": "Valérie Pécresse", "qualite": "Candidate"}]},'
+            ' {"id": 2, "titre": "Entretien", "prononciation": "2022-03-02", "url": "u2",'
+            ' "intervenants": [{"nom": "Un ministre", "qualite": "Ministre"}]},'
+            ' {"id": 3, "titre": "Meeting", "prononciation": "2022-03-03", "url": "u3", "intervenants": ["Fabien Roussel"]}]',
             encoding="utf-8")
         docs = list(statements.read_vie_publique(tmp, self.cfg, self.lex, "2022"))
         self.assertEqual([d.external_id for d in docs], ["1", "3"])
