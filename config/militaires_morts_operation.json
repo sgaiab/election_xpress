@@ -44,5 +44,21 @@
     }
   ],
   "_deces": "Liste détaillée (date, opération) : à constituer si l'analyse a besoin de placer les décès dans les fenêtres de campagne ; même exception, même révision figée.",
-  "usage": "Question de l'utilisateur (17/12/2026) : l'engagement militaire de la France à l'étranger a-t-il un effet sur les campagnes ? Seule la tendance compte, pas une date de coupure précise : le total annuel suffit ; le détail par date n'est pas nécessaire. Lecture descriptive seulement (évolutions comparées, jamais une causalité) ; mesure exacte à fixer avant le gel de V0.2."
+  "usage": "Question de l'utilisateur (17/12/2026) : l'engagement militaire de la France à l'étranger a-t-il un effet sur les campagnes ? Seule la tendance compte, pas une date de coupure précise : le total annuel suffit ; le détail par date n'est pas nécessaire. Lecture descriptive seulement (évolutions comparées, jamais une causalité) ; mesure exacte à fixer avant le gel de V0.2.",
+  "ukraine": {
+    "_decision": "journal n° 34 (utilisateur, 17/12/2026)",
+    "premier_plan": [
+      "intensité de la guerre en Ukraine : UCDP (déjà téléchargé, CC BY 4.0)",
+      "place de l'Ukraine dans la campagne : presse (GDELT), déclarations, consultations Wikipédia",
+      "engagement de la France : données publiques à trouver (aide militaire, forces déployées sur le flanc est)"
+    ],
+    "second_plan": {
+      "donnee": "volontaires français tués en Ukraine (particuliers engagés dans la Légion internationale ukrainienne, pas des militaires français en opération)",
+      "usage": "tendance seulement, jamais un chiffre présenté comme exact ; jamais additionné aux pertes en opération extérieure",
+      "sources": "hors rang (presse, Wikipédia), décès confirmés par les autorités françaises ou ukrainiennes ; exception déclarée",
+      "exclu": "annonces russes de « mercenaires » ou de « soldats français » tués (invérifiables, propagande)",
+      "vie_privee": "particuliers : seuls des totaux par période sont publiés, jamais de noms ; aucune liste nominative dans le dépôt",
+      "statut": "à constituer"
+    }
+  }
 }
