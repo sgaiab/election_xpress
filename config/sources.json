@@ -404,7 +404,8 @@
         "candidat": "Attal",
         "organisation": "site de campagne",
         "type": "actualites",
-        "url": "https://attalpresident.fr/flux/actualites.xml"
+        "url": "https://attalpresident.fr/flux/actualites.xml",
+        "officiel": "mentions légales : édité par Renaissance, directeur de la publication Gabriel Attal (lu le 17/12/2026)"
       },
       {
         "media": "marinelepen.com",
@@ -414,14 +415,16 @@
         "filtre": "/actualites/",
         "format": "sitemap",
         "intervalle_minutes": 60,
-        "url": "https://marinelepen.com/sitemap.xml"
+        "url": "https://marinelepen.com/sitemap.xml",
+        "officiel": "mentions légales : édité par le Rassemblement national, directrice de la publication Marine Le Pen (lu le 17/12/2026)"
       },
       {
         "media": "melenchon2027.fr",
         "candidat": "Mélenchon",
         "organisation": "site de campagne",
         "type": "actualites",
-        "url": "https://melenchon2027.fr/feed/"
+        "url": "https://melenchon2027.fr/feed/",
+        "officiel": "mentions légales : édité par La France insoumise (lu le 17/12/2026)"
       },
       {
         "media": "edouardphilippe.fr",
@@ -435,7 +438,8 @@
         "candidat": "Retailleau",
         "organisation": "site de campagne",
         "type": "actualites",
-        "url": "https://www.avecretailleau.fr/feed.xml"
+        "url": "https://www.avecretailleau.fr/feed.xml",
+        "officiel": "mentions légales : édité par Les Républicains (lu le 17/12/2026)"
       },
       {
         "media": "glucks2027.fr",
@@ -444,14 +448,16 @@
         "type": "actualites",
         "format": "sitemap",
         "intervalle_minutes": 60,
-        "url": "https://glucks2027.fr/wp-sitemap-posts-page-1.xml"
+        "url": "https://glucks2027.fr/wp-sitemap-posts-page-1.xml",
+        "officiel": "mentions légales : éditeur « Campagne de Raphaël Glucksmann », directeur de la publication Raphaël Glucksmann (lu le 17/12/2026)"
       },
       {
         "media": "dupontaignan.fr",
         "candidat": "Dupont-Aignan",
         "organisation": "site du candidat",
         "type": "actualites",
-        "url": "https://www.dupontaignan.fr/feed/"
+        "url": "https://www.dupontaignan.fr/feed/",
+        "officiel": "mentions légales : édité par l'association de financement « AFE NDA 2027 » (lu le 17/12/2026)"
       },
       {
         "media": "delphinebatho.fr",
@@ -475,7 +481,8 @@
         "filtre": "/actualites/",
         "format": "sitemap",
         "intervalle_minutes": 60,
-        "url": "https://www.npolony.fr/sitemap.xml"
+        "url": "https://www.npolony.fr/sitemap.xml",
+        "officiel": "mentions légales : directrice de la publication Natacha Polony, édité par son association de financement électorale (lu le 17/12/2026)"
       },
       {
         "media": "unenouvelleenergie.fr",
@@ -484,21 +491,24 @@
         "type": "actualites",
         "format": "sitemap",
         "intervalle_minutes": 60,
-        "url": "https://www.unenouvelleenergie.fr/posts-sitemap.xml"
+        "url": "https://www.unenouvelleenergie.fr/posts-sitemap.xml",
+        "officiel": "mentions légales : éditeur Nouvelle Énergie (lu le 17/12/2026)"
       },
       {
         "media": "lutte-ouvriere.org",
         "candidat": "Arthaud",
         "organisation": "Lutte ouvrière",
         "type": "actualites",
-        "url": "https://lutte-ouvriere.org/xml/rss/actualite.xml"
+        "url": "https://lutte-ouvriere.org/xml/rss/actualite.xml",
+        "officiel": "mentions légales : directeur de publication Michel Rodinson (éditeur non nommé) (lu le 17/12/2026)"
       },
       {
         "media": "upr.fr",
         "candidat": "Asselineau",
         "organisation": "UPR",
         "type": "actualites",
-        "url": "https://upr.fr/feed.xml"
+        "url": "https://upr.fr/feed.xml",
+        "officiel": "site du parti (mentions légales présentes, éditeur non lu automatiquement) (lu le 17/12/2026)"
       },
       {
         "media": "parti-renaissance.fr",
@@ -507,7 +517,8 @@
         "type": "actualites",
         "format": "sitemap",
         "intervalle_minutes": 60,
-        "url": "https://parti-renaissance.fr/sitemap.xml"
+        "url": "https://parti-renaissance.fr/sitemap.xml",
+        "officiel": "mentions légales : éditeur Renaissance, parti politique (lu le 17/12/2026)"
       },
       {
         "media": "alice-ecologie.fr",
@@ -521,14 +532,16 @@
         "candidat": "Dupont-Aignan",
         "organisation": "Debout la France",
         "type": "actualites",
-        "url": "https://www.debout-la-france.fr/feed/"
+        "url": "https://www.debout-la-france.fr/feed/",
+        "officiel": "mentions légales : édité par l'association de financement de Debout la France (lu le 17/12/2026)"
       },
       {
         "media": "place-publique.eu",
         "candidat": "Glucksmann",
         "organisation": "Place publique",
         "type": "actualites",
-        "url": "https://www.place-publique.eu/rss.xml"
+        "url": "https://www.place-publique.eu/rss.xml",
+        "officiel": "mentions légales : directeurs de la publication Raphaël Glucksmann et Aurore Lalucq (lu le 17/12/2026)"
       },
       {
         "media": "revolutionpermanente.fr",
@@ -542,21 +555,24 @@
         "candidat": "Labib",
         "organisation": "NPA-Révolutionnaires",
         "type": "actualites",
-        "url": "https://npa-revolutionnaires.org/rss.xml"
+        "url": "https://npa-revolutionnaires.org/rss.xml",
+        "officiel": "mentions légales : édité par le NPA Révolutionnaires (lu le 17/12/2026)"
       },
       {
         "media": "parti-animaliste.fr",
         "candidat": "Markovic",
         "organisation": "Parti animaliste",
         "type": "actualites",
-        "url": "https://parti-animaliste.fr/feed"
+        "url": "https://parti-animaliste.fr/feed",
+        "officiel": "mentions légales : directeur de la publication Valentin Bernard (éditeur non nommé) (lu le 17/12/2026)"
       },
       {
         "media": "lafranceinsoumise.fr",
         "candidat": "Mélenchon",
         "organisation": "La France insoumise",
         "type": "actualites",
-        "url": "https://lafranceinsoumise.fr/feed/"
+        "url": "https://lafranceinsoumise.fr/feed/",
+        "officiel": "mentions légales : directeur de la publication Manuel Bompard, hébergé et administré par La France insoumise (lu le 17/12/2026)"
       },
       {
         "media": "horizonsleparti.fr",
@@ -565,28 +581,32 @@
         "type": "actualites",
         "format": "sitemap",
         "intervalle_minutes": 60,
-        "url": "https://horizonsleparti.fr/page-sitemap.xml"
+        "url": "https://horizonsleparti.fr/page-sitemap.xml",
+        "officiel": "mentions légales : édité par Horizons, directeur de la publication Édouard Philippe (lu le 17/12/2026)"
       },
       {
         "media": "les-patriotes.fr",
         "candidat": "Philippot",
         "organisation": "Les Patriotes",
         "type": "actualites",
-        "url": "https://les-patriotes.fr/feed/"
+        "url": "https://les-patriotes.fr/feed/",
+        "officiel": "mentions légales : édité par l'association Les Patriotes, directeur de la publication Florian Philippot (lu le 17/12/2026)"
       },
       {
         "media": "republicains.fr",
         "candidat": "Retailleau",
         "organisation": "Les Républicains",
         "type": "actualites",
-        "url": "https://republicains.fr/feed/"
+        "url": "https://republicains.fr/feed/",
+        "officiel": "site du parti (mentions légales : directeur de la publication Jean-François Dejean) (lu le 17/12/2026)"
       },
       {
         "media": "pcf.fr",
         "candidat": "Roussel",
         "organisation": "PCF",
         "type": "actualites",
-        "url": "https://www.pcf.fr/rss.xml"
+        "url": "https://www.pcf.fr/rss.xml",
+        "officiel": "mentions légales : éditeur Le Parti communiste français (lu le 17/12/2026)"
       },
       {
         "media": "mei-fr.org",
@@ -607,7 +627,8 @@
         "candidat": "Villepin",
         "organisation": "La France humaniste",
         "type": "actualites",
-        "url": "https://lafrancehumaniste.fr/rss.xml"
+        "url": "https://lafrancehumaniste.fr/rss.xml",
+        "officiel": "le site se présente comme « site officiel du mouvement » (llms.txt) (lu le 17/12/2026)"
       },
       {
         "media": "parti-socialiste.fr",
@@ -616,7 +637,8 @@
         "type": "actualites",
         "soutien": "primaire « Choisir 2027 » organisée par le PS, résultat du 11/10/2026 ; le site du PS fait campagne pour le candidat (meetings des 06/12/2026 et 31/01/2027)",
         "url": "https://parti-socialiste.fr/feed/",
-        "rang_preuve": 2
+        "rang_preuve": 2,
+        "officiel": "mentions légales : éditeur Parti socialiste (lu le 17/12/2026)"
       },
       {
         "media": "g-r-s.fr",
@@ -634,7 +656,8 @@
         "type": "actualites",
         "soutien": "communiqué du 23/11/2026 « Génération·s s'engage dans la campagne de Jean-Luc Mélenchon » (vote des adhérents)",
         "url": "https://www.generation-s.fr/feed/",
-        "rang_preuve": 2
+        "rang_preuve": 2,
+        "officiel": "mentions légales : éditeur Mouvement Génération•s (lu le 17/12/2026)"
       },
       {
         "media": "lesecologistes.fr",
@@ -643,7 +666,8 @@
         "type": "actualites",
         "soutien": "communiqué du 13/12/2026 « Les Écologistes approuvent l'accord de coalition avec La France insoumise » (vote des adhérents)",
         "url": "http://www.lesecologistes.fr/rss.xml",
-        "rang_preuve": 2
+        "rang_preuve": 2,
+        "officiel": "mentions légales : édité par Les Écologistes (lu le 17/12/2026)"
       },
       {
         "media": "lenouveaucentre.fr",
@@ -668,6 +692,7 @@
     ],
     "_filtre": "« filtre » ne sert qu'à écarter ce que le candidat ou le parti ne publie pas lui-même : pages légales, matériel de campagne, contributions de visiteurs (npolony.fr : plus de 5 000 pages « /cahier/ »). Même règle pour tous.",
     "_en_attente": "Non collectés au 17/12/2026. Soutiens sans preuve sur le site du parti : L'Après (site à l'arrêt depuis 2020) et Parti de gauche pour Mélenchon ; Identité-Libertés pour Le Pen ; UDR pour Le Pen (soutien annoncé par son président Éric Ciotti les 15/08 et 05/09/2026, aucune décision ni communiqué sur udr.fr) ; Écologie positive pour Philippe ; MRC et Refondation républicaine pour Polony (site du MRC sans recherche possible, site de Refondation républicaine injoignable ; communiqué de RR du 05/11/2026 cité par Wikipédia, non vu). Adresses non confirmées : xavierbertrand.fr, bernardcazeneuve.fr, juanbranco.fr, laconvention.fr, lesruches.fr (nom du candidat absent de la page). Injoignables : fabienroussel.fr, olivierbecht.fr. Sans site trouvé : Becht, Durif, Egger, Lalanne, Mathieu, Mikolajczak, Mlekuz, Platret, Philippot, Riner (teddyriner2027.fr est un domaine parqué). Exclu : glucksmann2027.fr (parodie). Sans flux ni plan : Reconquête, rassemblementnational.fr (exige JavaScript), ericzemmour.fr (aucune actualité), nathalie-arthaud.info.",
-    "_soutiens": "Un parti soutien n'entre qu'avec une preuve sur son propre site (décision de ses instances ou communiqué) ; champ « soutien ». Vérification du 17/12/2026. Le parti du candidat n'a pas besoin de preuve. Décision de l'utilisateur du 17/12/2026 : la parole du président d'un parti, dans la presse ou en meeting, ne suffit pas ; il faut une décision des instances ou un communiqué du parti (cas de l'UDR pour Le Pen). Rang de la preuve (cadrage §9 ter) : « rang_preuve », 2 = site du parti."
+    "_soutiens": "Un parti soutien n'entre qu'avec une preuve sur son propre site (décision de ses instances ou communiqué) ; champ « soutien ». Vérification du 17/12/2026. Le parti du candidat n'a pas besoin de preuve. Décision de l'utilisateur du 17/12/2026 : la parole du président d'un parti, dans la presse ou en meeting, ne suffit pas ; il faut une décision des instances ou un communiqué du parti (cas de l'UDR pour Le Pen). Rang de la preuve (cadrage §9 ter) : « rang_preuve », 2 = site du parti.",
+    "_officiel": "« officiel » : pourquoi le site est tenu pour officiel (hiérarchie des sources, règle 4), d'après ses mentions légales ou sa propre présentation, lues le 17/12/2026. Absent = à justifier : mentions légales introuvables ou illisibles automatiquement, à vérifier à la main."
   }
 }

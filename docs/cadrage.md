@@ -275,7 +275,7 @@ But : pouvoir défendre chaque résultat publié face à un contradicteur, preuv
 Règle générale, la même pour tous : **on ne se fonde que sur des déclarations officielles**, vues à leur source.
 
 - **Où doit figurer une déclaration structurante** (précisé le 17/12/2026, décision de l'utilisateur) : candidature, soutien, retrait ou changement de soutien ne sont retenus que s'ils figurent **sur le site du parti ou sur le site de campagne** du candidat. Ces sites ont un directeur de publication responsable : leur contenu ne peut pas être renié. Un message sur un réseau social (X, Facebook, Instagram, YouTube…), une vidéo ou une interview ne suffisent pas : un compte peut être renié (« ce n'est pas moi qui le tiens », « erreur de republication »). Ils servent d'indice pour chercher la déclaration sur un site.
-- **Hiérarchie des sources** (décidée le 17/12/2026 par l'utilisateur) : chaque preuve porte son rang.
+- **Hiérarchie des sources** (décidée le 17/12/2026 par l'utilisateur) : chaque preuve porte son rang. Document de référence, réutilisable pour d'autres analyses et ouvert au débat sur GitHub : [hiérarchie des sources](hierarchie_sources.md) ; tout ce qui fonde les listes (preuves, sites, soutiens, candidats écartés) est publié dans le [registre des preuves](registre_preuves.md).
 
   | Rang | Sources | Exemples |
   |---|---|---|
