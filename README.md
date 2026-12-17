@@ -40,7 +40,7 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 | **V0.5** | Presse + X + YouTube | conception du volet YouTube (API officielle) |
 | **Valpha** | Presse + X + YouTube | **figée** : première version complète |
 
-Ordre changé le 17/12/2026 : le projet commence par la presse, dont les données 2017 sont déjà collectées, plutôt que par X (raisons dans le cadrage, section 13).
+Ordre changé le 17/12/2026 : le projet commence par **la presse, parce qu'elle est accessible gratuitement**. Les archives de GDELT sont publiques, sans compte ni paiement, et celles de 2017 sont déjà collectées. **L'API de X, elle, est payante dès la première requête** (paiement à l'usage) : on ne l'ouvrira qu'après un test court et plafonné. Détails dans le cadrage, section 13.
 
 Une version « figée » est gelée **avant** la collecte qu'elle encadre ; toute modification ultérieure donne une nouvelle version. Version en cours : **V0.1**.
 
