@@ -60,6 +60,14 @@ class WikipediaTest(unittest.TestCase):
         man = [json.loads(l) for l in (out / "2017" / "manifeste.jsonl").read_text(encoding="utf-8").splitlines()]
         self.assertEqual({m["role"] for m in man}, {"page", "renvoi"})
 
+    def test_ongoing_election_stops_yesterday(self):
+        out = Path(tempfile.mkdtemp())
+        today = dt.date(2017, 3, 1)
+        s = cw.collect("2017", self.bundle(), out, get=fake_get, pause=0, log=lambda *_: None, today=today)
+        self.assertEqual(s["periode"][1], "2017-02-28")
+        rows = [json.loads(l) for l in (out / "2017" / "vues.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertTrue(all(r["jour"] < today.isoformat() for r in rows))
+
     def test_sum_on_known_days(self):
         v, _ = cw.daily_views("Renaissance (parti)", dt.date(2017, 1, 1), dt.date(2017, 1, 2), "fr.wikipedia.org", "user", get=fake_get)
         r, _ = cw.daily_views("En marche", dt.date(2017, 1, 1), dt.date(2017, 1, 2), "fr.wikipedia.org", "user", get=fake_get)

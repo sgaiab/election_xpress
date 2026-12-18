@@ -115,7 +115,7 @@ def daily_views(title: str, start: _dt.date, end: _dt.date, projet: str, agent: 
     return {it["timestamp"][:8]: int(it["views"]) for it in json.loads(data)["items"]}, trace
 
 
-def collect(election: str, bundle: dict, out_dir: Path, get=_get, pause: float = 0.5, log=print) -> dict:
+def collect(election: str, bundle: dict, out_dir: Path, get=_get, pause: float = 0.5, log=print, today: _dt.date | None = None) -> dict:
     wcfg = bundle["sources"]["wikipedia"]
     projet, agent = wcfg["projet"], wcfg.get("agent", "user")
     wins = [w for w in compute_windows(bundle["elections"]) if w.election == election]
@@ -123,6 +123,9 @@ def collect(election: str, bundle: dict, out_dir: Path, get=_get, pause: float =
         raise ValueError(f"élection inconnue : {election}")
     start = min(w.start for w in wins) - _dt.timedelta(days=wcfg.get("jours_avant_F1", 90))
     end = max(w.end for w in wins)
+    # Élection en cours : on s'arrête à la veille (dernier jour publié), jamais de zéros pour des jours à venir
+    today = today or _dt.datetime.now(_dt.timezone.utc).date()
+    end = min(end, today - _dt.timedelta(days=1))
     pages = pages_for(election, wcfg, bundle["lexicons"])
     resolved = resolve([p["titre"] for p in pages], projet, get=get)
     out = out_dir / election
