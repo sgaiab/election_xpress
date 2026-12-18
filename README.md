@@ -44,7 +44,7 @@ Ce projet étudie **les mots de la campagne présidentielle** et la façon dont 
 | **V0.5** | Presse + X + YouTube | conception du volet YouTube (API officielle) |
 | **Valpha** | Presse + X + YouTube | **figée** : première version complète |
 
-Ordre changé le 17/12/2026 : le projet commence par **la presse, parce qu'elle est accessible gratuitement**. Les archives de GDELT sont publiques, sans compte ni paiement, et celles de 2017 sont déjà collectées. **L'API de X, elle, est payante dès la première requête** (paiement à l'usage) : on ne l'ouvrira qu'après un test court et plafonné. Détails dans le cadrage, section 13.
+Ordre changé le 17/12/2026 : le projet commence par **la presse, parce qu'elle est accessible gratuitement**. Les archives de GDELT sont publiques, sans compte ni paiement, et celles de 2017 et 2022 sont déjà collectées. **L'API de X, elle, est payante dès la première requête** (paiement à l'usage) : on ne l'ouvrira qu'après un test court et plafonné. Détails dans le cadrage, section 13.
 
 Une version « figée » est gelée **avant** la collecte qu'elle encadre ; toute modification ultérieure donne une nouvelle version. Version en cours : **V0.1**.
 
@@ -52,7 +52,7 @@ Une version « figée » est gelée **avant** la collecte qu'elle encadre ; tout
 |---|---|
 | Cadrage (thèmes, ton, forme de l'argument, idées et comptes météores, audit) | brouillon (V0.1) |
 | Moteur d'analyse (presse, déclarations publiques, idées météores) | écrit ; tests automatiques sur données fictives, collectes réelles en cours (lignes suivantes) ; aucune analyse avant le gel du protocole |
-| Collecte presse GDELT | 2017, premier tiers (08/01 → 08/03/2017) collecté : 5 754 fichiers lus (95 Go), **1 533 758 articles en français** gardés ; suite de 2017 puis 2022 à venir |
+| Collecte presse GDELT | 2017 et 2022 collectés en entier (trois fenêtres chacune) : 22 421 fichiers lus (266 Go), **4 215 038 articles en français** gardés (2017 : 2 902 787 ; 2022 : 1 312 251) ; fin de campagne 2017 incomplète chez GDELT (environ 10 % des quarts d'heure absents) ; 2027 à collecter au fil de la campagne |
 | Collecte presse RSS 2027 | en continu depuis le 17/12/2026, toutes les 10 minutes : **2 573 éléments de 33 médias** le premier soir (dont 400 pages antérieures à la collecte) ; règles à figer avant le 03/01/2027 |
 | Sites des candidats et des partis 2027 | en continu depuis le 17/12/2026 : **34 sources, 2 587 éléments** le premier soir (dont 1 913 pages antérieures) ; preuves dans le [registre](docs/registre_preuves.md) |
 | Consultations Wikipédia | 2017 et 2022 collectés : **44 et 45 pages, 209 jours chacun, 9 196 et 9 405 relevés quotidiens** ; 2027 commencé : **48 pages, du 05/10/2026 à la veille**, relancé au fil de la campagne et de la liste des candidats |
@@ -136,7 +136,7 @@ Voir [CITATION.cff](CITATION.cff) (bouton « Cite this repository » de GitHub).
 - **Near-zero cost, standard library only.** Python 3.10+, no dependencies. Sources: GDELT GKG 2.1 (press, all three elections), RSS feeds and Google News sitemaps (press, 2027), candidates' and parties' websites, Wikimedia pageviews, public statements from vie-publique.fr; X and YouTube come later. No access refusal is ever circumvented, and no copyrighted text is republished.
 - **Safety by default.** A whitelist hook blocks any file outside expected locations, any file over 1 MB, any e-mail or IP address and any secret, locally and again in CI.
 
-Status: design phase (V0.1), with real data already being collected: 1.5 million French-language press articles for early 2017 (GDELT), continuous 2027 collection of 33 media and 34 political websites every 10 minutes, and daily Wikipedia pageviews for 2017, 2022 and, so far, 2027 (about 45 pages each). No analysis is run before the protocol is frozen. Collection rules are to be frozen before 3 January 2027; first results cover 2017 and 2022. Run the tests with `python -m unittest discover -s tests -t .`.
+Status: design phase (V0.1), with real data already being collected: 4.2 million French-language press articles for the 2017 and 2022 campaigns (GDELT), continuous 2027 collection of 33 media and 34 political websites every 10 minutes, and daily Wikipedia pageviews for 2017, 2022 and, so far, 2027 (about 45 pages each). No analysis is run before the protocol is frozen. Collection rules are to be frozen before 3 January 2027; first results cover 2017 and 2022. Run the tests with `python -m unittest discover -s tests -t .`.
 
 ## Licences
 
